@@ -52,7 +52,9 @@ export default {
         "soft-gray": "hsl(var(--soft-gray))",
       },
       fontFamily: {
-        sans: ['Space Grotesk', 'system-ui', 'sans-serif'],
+        sans: ['Neue Montreal', 'system-ui', 'sans-serif'],
+        heading: ['Visby CF', 'sans-serif'],
+        subheading: ['Neue Montreal', 'sans-serif'],
       },
       borderRadius: {
         lg: "var(--radius)",
