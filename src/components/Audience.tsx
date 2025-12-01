@@ -4,32 +4,32 @@ const audiences = [
   {
     icon: Sparkles,
     title: "Startups",
-    description: "Build scalable systems from day one"
+    description: "Businesses building from the ground up and needing smart systems from day one."
   },
   {
     icon: TrendingUp,
     title: "Growing Businesses",
-    description: "Automate as you expand"
+    description: "Teams expanding fast and looking to automate everyday work."
   },
   {
     icon: BarChart3,
     title: "Revenue Plateau Companies",
-    description: "Break through growth ceilings"
+    description: "Brands stuck at a ceiling and ready to unlock new growth."
   },
   {
     icon: RefreshCw,
     title: "Old-System Companies",
-    description: "Modernize outdated operations"
+    description: "Businesses running on outdated processes that need modernizing."
   },
   {
     icon: Store,
     title: "Local Service Businesses",
-    description: "Streamline salons, dentists, barbershops"
+    description: "Shops and service providers who want smoother, faster daily operations."
   },
   {
     icon: Clock,
     title: "Time-Drained Small Businesses",
-    description: "Get your time back"
+    description: "Owners who want to save hours and get their time back without hiring more people."
   }
 ];
 
