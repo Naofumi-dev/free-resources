@@ -160,44 +160,4 @@ All colors MUST be HSL.
       transform: translateY(0);
     }
   }
-
-  /* Premium mesh gradient background */
-  .mesh-gradient-bg {
-    position: fixed;
-    inset: 0;
-    overflow: hidden;
-    pointer-events: none;
-    z-index: 0;
-  }
-
-  .mesh-gradient-bg::before {
-    content: '';
-    position: absolute;
-    width: 200%;
-    height: 200%;
-    top: -50%;
-    left: -50%;
-    background: 
-      radial-gradient(at 27% 37%, hsl(225 100% 50% / 0.15) 0px, transparent 50%),
-      radial-gradient(at 97% 21%, hsl(354 52% 65% / 0.12) 0px, transparent 50%),
-      radial-gradient(at 52% 99%, hsl(225 100% 50% / 0.10) 0px, transparent 50%),
-      radial-gradient(at 10% 29%, hsl(354 52% 65% / 0.08) 0px, transparent 50%),
-      radial-gradient(at 97% 96%, hsl(225 100% 50% / 0.12) 0px, transparent 50%),
-      radial-gradient(at 33% 50%, hsl(354 52% 65% / 0.10) 0px, transparent 50%),
-      radial-gradient(at 79% 53%, hsl(225 100% 50% / 0.08) 0px, transparent 50%);
-    filter: blur(100px) saturate(150%);
-    animation: mesh-drift 30s ease-in-out infinite;
-  }
-
-  @keyframes mesh-drift {
-    0%, 100% {
-      transform: translate(0, 0);
-    }
-    33% {
-      transform: translate(2%, -2%);
-    }
-    66% {
-      transform: translate(-2%, 2%);
-    }
-  }
 }
