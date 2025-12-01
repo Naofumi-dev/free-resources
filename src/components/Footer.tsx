@@ -23,11 +23,8 @@ const Footer = () => {
           <div className="grid md:grid-cols-2 gap-8 items-center">
             {/* Brand */}
             <div>
-              <div className="text-2xl font-bold mb-2">
-                <span className="gradient-text">Scalgent</span>
-              </div>
               <p className="text-muted-foreground">
-                Scale faster. Work less. Win more.
+                Scaling made simple with Scalgent
               </p>
             </div>
 
