@@ -160,4 +160,48 @@ All colors MUST be HSL.
       transform: translateY(0);
     }
   }
+
+  /* Premium gradient stream background */
+  .gradient-stream {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .gradient-stream::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -10%;
+    width: 120%;
+    height: 200%;
+    background: radial-gradient(
+      ellipse at 30% 40%,
+      hsl(225 100% 50% / 0.12) 0%,
+      hsl(225 100% 50% / 0.08) 20%,
+      transparent 50%
+    ),
+    radial-gradient(
+      ellipse at 70% 60%,
+      hsl(354 52% 65% / 0.10) 0%,
+      hsl(354 52% 65% / 0.05) 20%,
+      transparent 50%
+    );
+    filter: blur(60px);
+    animation: gradient-drift 25s ease-in-out infinite;
+  }
+
+  @keyframes gradient-drift {
+    0%, 100% {
+      transform: translateX(0) translateY(0) rotate(0deg);
+    }
+    33% {
+      transform: translateX(-3%) translateY(2%) rotate(1deg);
+    }
+    66% {
+      transform: translateX(3%) translateY(-2%) rotate(-1deg);
+    }
+  }
 }

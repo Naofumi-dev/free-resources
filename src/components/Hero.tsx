@@ -3,8 +3,11 @@ import { Button } from "@/components/ui/button";
 const Hero = () => {
   return (
     <section className="relative min-h-[90vh] flex items-center justify-center overflow-hidden">
+      {/* Gradient Stream Background */}
+      <div className="gradient-stream" />
+      
       {/* Content */}
-      <div className="container mx-auto px-6 text-center max-w-5xl">
+      <div className="container mx-auto px-6 text-center max-w-5xl relative z-10">
         <h1 className="text-5xl md:text-7xl font-heading font-bold mb-6 leading-tight animate-fade-up">
           <span className="text-foreground block mb-2">Grow Faster and Work Less</span>
           <span className="gradient-hero-text block">With Modern AI-Powered Operations</span>

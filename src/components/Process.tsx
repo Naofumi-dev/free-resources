@@ -31,8 +31,11 @@ const steps = [
 
 const Process = () => {
   return (
-    <section className="py-24 bg-muted/30">
-      <div className="container mx-auto px-6">
+    <section className="relative py-24 bg-muted/30 overflow-hidden">
+      {/* Gradient Stream Background */}
+      <div className="gradient-stream" />
+      
+      <div className="container mx-auto px-6 relative z-10">
         <div className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-bold mb-4">
             How <span className="gradient-text">Scalgent Works</span>
