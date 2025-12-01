@@ -41,11 +41,8 @@ const ClientSuccessPage = () => {
     <div className="min-h-screen bg-background">
       <Navigation />
       
-      <main className="relative py-24 overflow-hidden">
-        {/* Gradient Stream Background */}
-        <div className="gradient-stream" />
-        
-        <div className="container mx-auto px-6 relative z-10">
+      <main className="py-24">
+        <div className="container mx-auto px-6">
           <div className="text-center mb-16">
             <h1 className="text-5xl md:text-6xl font-bold mb-6">
               <span className="gradient-text">Client Success</span> Stories
