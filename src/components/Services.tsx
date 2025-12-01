@@ -35,8 +35,11 @@ const services = [
 
 const Services = () => {
   return (
-    <section className="py-24 bg-background" id="services">
-      <div className="container mx-auto px-6">
+    <section className="relative py-24 bg-background overflow-hidden" id="services">
+      {/* Gradient Stream Background */}
+      <div className="gradient-stream" />
+      
+      <div className="container mx-auto px-6 relative z-10">
         <div className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-bold mb-4">
             What <span className="gradient-text">Scalgent</span> Does
