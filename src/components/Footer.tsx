@@ -2,13 +2,12 @@ import { Button } from "@/components/ui/button";
 import { Mail, Linkedin, Twitter } from "lucide-react";
 import { NavLink } from "@/components/NavLink";
 
+import scalgentLogo from "@/assets/scalgent-logo.png";
+
 const Footer = () => {
   return (
-    <footer className="relative bg-muted/30 border-t border-border/50 overflow-hidden">
-      {/* Gradient Stream Background */}
-      <div className="gradient-stream" />
-      
-      <div className="container mx-auto px-6 py-16 relative z-10">
+    <footer className="bg-muted/30 border-t border-border/50">
+      <div className="container mx-auto px-6 py-16">
         {/* Rhetorical Question Section */}
         <div className="text-center mb-12 max-w-3xl mx-auto">
           <h3 className="text-3xl md:text-4xl font-bold mb-6">
@@ -25,10 +24,14 @@ const Footer = () => {
         <div className="border-t border-border/50 pt-8 mt-12">
           <div className="grid md:grid-cols-2 gap-8 items-center">
             {/* Brand */}
-            <div>
-              <p className="text-muted-foreground">
-                Scaling made simple with Scalgent
-              </p>
+            <div className="flex items-center gap-3">
+              <img src={scalgentLogo} alt="Scalgent Logo" className="w-8 h-8" />
+              <div>
+                <div className="font-bold text-lg mb-1">Scalgent</div>
+                <p className="text-sm text-muted-foreground">
+                  Scaling made simple
+                </p>
+              </div>
             </div>
 
             {/* Links & Social */}

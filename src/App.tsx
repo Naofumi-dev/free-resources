@@ -13,6 +13,9 @@ const queryClient = new QueryClient();
 const App = () => (
   <QueryClientProvider client={queryClient}>
     <TooltipProvider>
+      {/* Global mesh gradient background */}
+      <div className="mesh-gradient-bg" />
+      
       <Toaster />
       <Sonner />
       <BrowserRouter>
