@@ -6,15 +6,16 @@ const Hero = () => {
       {/* Flowing Wave Background */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
         <div 
-          className="absolute inset-0 animate-wave-flow opacity-30"
+          className="absolute inset-0 animate-wave-flow"
           style={{
-            background: 'linear-gradient(135deg, rgba(186, 167, 255, 0.4) 0%, rgba(255, 182, 193, 0.4) 35%, rgba(135, 206, 235, 0.4) 70%, rgba(186, 167, 255, 0.3) 100%)',
-            filter: 'blur(60px)',
-            mixBlendMode: 'soft-light',
+            background: 'linear-gradient(135deg, rgba(186, 167, 255, 0.6) 0%, rgba(255, 182, 193, 0.6) 35%, rgba(135, 206, 235, 0.6) 70%, rgba(186, 167, 255, 0.5) 100%)',
+            filter: 'blur(80px)',
+            mixBlendMode: 'normal',
             width: '120%',
             height: '120%',
             left: '-10%',
             top: '-10%',
+            opacity: 0.5,
           }}
         />
       </div>
