@@ -160,4 +160,17 @@ All colors MUST be HSL.
       transform: translateY(0);
     }
   }
+
+  .animate-wave-flow {
+    animation: wave-flow 12s ease-in-out infinite;
+  }
+
+  @keyframes wave-flow {
+    0%, 100% {
+      transform: translateX(-2%) translateY(0px);
+    }
+    50% {
+      transform: translateX(2%) translateY(-10px);
+    }
+  }
 }
