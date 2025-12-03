@@ -25,7 +25,7 @@ const Footer = () => {
             {/* Brand Column */}
             <div className="flex flex-col gap-4">
               <NavLink to="/" className="flex items-center gap-2">
-                <img src={logo} alt="Scalgent Logo" className="h-10 w-auto" />
+                <img src={logo} alt="Scalgent Logo" className="h-12 w-auto" />
                 <span className="text-xl font-bold gradient-text">Scalgent</span>
               </NavLink>
               <p className="text-muted-foreground text-sm">
