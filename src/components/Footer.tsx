@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button";
-import { Mail, Linkedin, Twitter } from "lucide-react";
+import { Mail, Linkedin } from "lucide-react";
 import { NavLink } from "@/components/NavLink";
+import logo from "@/assets/logo.png";
 
 const Footer = () => {
   return (
@@ -20,53 +21,66 @@ const Footer = () => {
         </div>
 
         <div className="border-t border-border/50 pt-8 mt-12">
-          <div className="grid md:grid-cols-2 gap-8 items-center">
-            {/* Brand */}
-            <div>
-              <p className="text-muted-foreground">
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+            {/* Brand Column */}
+            <div className="flex flex-col gap-4">
+              <NavLink to="/" className="flex items-center gap-2">
+                <img src={logo} alt="Scalgent Logo" className="h-10 w-auto" />
+                <span className="text-xl font-bold gradient-text">Scalgent</span>
+              </NavLink>
+              <p className="text-muted-foreground text-sm">
                 Scaling made simple with Scalgent
               </p>
             </div>
 
-            {/* Links & Social */}
-            <div className="flex flex-col md:items-end gap-6">
-              <div className="flex flex-wrap gap-6">
-                <NavLink to="/" className="text-muted-foreground hover:text-foreground transition-colors">
+            {/* Scalgent Column */}
+            <div>
+              <h4 className="font-bold mb-4">Scalgent</h4>
+              <div className="flex flex-col gap-2">
+                <NavLink to="/" className="text-muted-foreground hover:text-foreground transition-colors text-sm">
                   Home
                 </NavLink>
-                <NavLink to="/case-studies" className="text-muted-foreground hover:text-foreground transition-colors">
+                <NavLink to="/case-studies" className="text-muted-foreground hover:text-foreground transition-colors text-sm">
                   Case Studies
                 </NavLink>
-                <NavLink to="/client-success" className="text-muted-foreground hover:text-foreground transition-colors">
+                <NavLink to="/client-success" className="text-muted-foreground hover:text-foreground transition-colors text-sm">
                   Client Success
                 </NavLink>
               </div>
+            </div>
 
+            {/* Contact Column */}
+            <div>
+              <h4 className="font-bold mb-4">Contact</h4>
+              <div className="flex flex-col gap-2">
+                <a 
+                  href="mailto:scalgent1@gmail.com" 
+                  className="text-muted-foreground hover:text-foreground transition-colors text-sm"
+                >
+                  scalgent1@gmail.com
+                </a>
+              </div>
+            </div>
+
+            {/* Social Column */}
+            <div>
+              <h4 className="font-bold mb-4">Follow Us</h4>
               <div className="flex gap-4">
                 <a 
-                  href="mailto:hello@scalgent.com" 
-                  className="p-2 rounded-lg hover:bg-muted transition-colors"
+                  href="mailto:scalgent1@gmail.com" 
+                  className="p-2 rounded-full bg-muted hover:bg-primary/20 transition-colors"
                   aria-label="Email"
                 >
                   <Mail className="w-5 h-5" />
                 </a>
                 <a 
-                  href="https://linkedin.com" 
+                  href="https://www.linkedin.com/company/scalgent/about/" 
                   target="_blank" 
                   rel="noopener noreferrer"
-                  className="p-2 rounded-lg hover:bg-muted transition-colors"
+                  className="p-2 rounded-full bg-muted hover:bg-primary/20 transition-colors"
                   aria-label="LinkedIn"
                 >
                   <Linkedin className="w-5 h-5" />
-                </a>
-                <a 
-                  href="https://twitter.com" 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  className="p-2 rounded-lg hover:bg-muted transition-colors"
-                  aria-label="Twitter"
-                >
-                  <Twitter className="w-5 h-5" />
                 </a>
               </div>
             </div>
