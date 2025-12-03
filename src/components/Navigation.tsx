@@ -8,7 +8,7 @@ const Navigation = () => {
       <div className="container mx-auto px-6 py-4">
         <div className="flex items-center justify-between">
           <NavLink to="/">
-            <img src={logo} alt="Scalgent Logo" className="h-12 w-auto" />
+            <img src={logo} alt="Scalgent Logo" className="h-[4.5rem] w-auto" />
           </NavLink>
           
           <div className="hidden md:flex items-center gap-8">
