@@ -4,18 +4,18 @@ import { Button } from "@/components/ui/button";
 const steps = [
   {
     icon: Phone,
-    title: "Discovery Call",
-    description: "We dive deep into your current operations and identify automation opportunities."
+    title: "Data Gathering",
+    description: "We collect and analyze your current processes to understand your unique needs."
   },
   {
     icon: FileSearch,
-    title: "System Blueprint",
-    description: "Get a clear roadmap of what we'll build and how it will transform your workflow."
+    title: "System Planning",
+    description: "We design a strategic roadmap tailored to optimize your workflow."
   },
   {
     icon: Wrench,
-    title: "Build & Integration",
-    description: "We build and implement your custom automation systems with minimal disruption."
+    title: "Development",
+    description: "We build your custom automation systems with precision and care."
   },
   {
     icon: TrendingUp,
@@ -24,8 +24,8 @@ const steps = [
   },
   {
     icon: Rocket,
-    title: "Scale With Ease",
-    description: "Watch your business grow without proportionally increasing workload or stress."
+    title: "Deployment",
+    description: "We launch your systems and ensure everything runs smoothly from day one."
   }
 ];
 
