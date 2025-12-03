@@ -7,9 +7,8 @@ const Navigation = () => {
     <nav className="sticky top-0 z-50 bg-background/80 backdrop-blur-md border-b border-border/50">
       <div className="container mx-auto px-6 py-4">
         <div className="flex items-center justify-between">
-          <NavLink to="/" className="flex items-center gap-2">
-            <img src={logo} alt="Scalgent Logo" className="h-16 w-auto" />
-            <span className="text-2xl font-bold gradient-text">Scalgent</span>
+          <NavLink to="/">
+            <img src={logo} alt="Scalgent Logo" className="h-12 w-auto" />
           </NavLink>
           
           <div className="hidden md:flex items-center gap-8">
