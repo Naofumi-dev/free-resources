@@ -24,9 +24,8 @@ const Footer = () => {
           <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
             {/* Brand Column */}
             <div className="flex flex-col gap-4">
-              <NavLink to="/" className="flex items-center gap-2">
-                <img src={logo} alt="Scalgent Logo" className="h-12 w-auto" />
-                <span className="text-xl font-bold gradient-text">Scalgent</span>
+              <NavLink to="/">
+                <img src={logo} alt="Scalgent Logo" className="h-10 w-auto" />
               </NavLink>
               <p className="text-muted-foreground text-sm">
                 Scaling made simple with Scalgent
