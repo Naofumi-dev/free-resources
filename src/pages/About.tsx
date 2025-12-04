@@ -61,10 +61,19 @@ const About = () => {
         {/* Hero Section */}
         <section className="container mx-auto px-6 py-20 text-center">
           <h1 className="text-4xl md:text-6xl font-bold mb-6">
-            About <span className="gradient-text">Scalgent</span>
+            How <span className="gradient-text">Scalgent</span> was born
           </h1>
-          <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-            We're operators building for operators. Our mission is to help businesses scale smarter through intelligent automation.
+          <p className="text-lg text-muted-foreground max-w-3xl mx-auto leading-relaxed">
+            Most traditional businesses still run their digital marketing and SOPs the slow, manual way. It wastes time, adds operational stress, and limits revenue — while AI-ready competitors move faster every day.
+          </p>
+          <p className="text-lg text-muted-foreground max-w-3xl mx-auto leading-relaxed mt-4">
+            Scalgent was built to close that gap.
+          </p>
+          <p className="text-lg text-muted-foreground max-w-3xl mx-auto leading-relaxed mt-4">
+            We design AI-powered marketing systems and automated SOPs that streamline work, remove repetitive tasks, and make scaling easier. With real operator experience, we focus on solutions that actually help teams grow in the real world.
+          </p>
+          <p className="text-lg text-muted-foreground max-w-3xl mx-auto leading-relaxed mt-4">
+            We partner with brands ready to modernize their processes, save hours every week, and scale confidently with AI. If growth is the goal, Scalgent makes it achievable.
           </p>
         </section>
 
@@ -127,31 +136,6 @@ const About = () => {
           </div>
         </section>
 
-        {/* Origin Story Section */}
-        <section className="container mx-auto px-6 py-20">
-          <div className="text-center mb-12">
-            <div className="flex items-center justify-center gap-2 mb-4">
-              <Lightbulb className="w-6 h-6 text-primary" />
-              <h2 className="text-3xl md:text-4xl font-bold">How Scalgent Was Born</h2>
-            </div>
-            <p className="text-muted-foreground max-w-xl mx-auto">
-              Before the team met — we were each already building our own empires.
-            </p>
-          </div>
-
-          <div className="max-w-4xl mx-auto bg-muted/30 rounded-3xl p-8 md:p-12 border border-border/50">
-            <div className="text-center">
-              <p className="text-lg leading-relaxed text-muted-foreground mb-6">
-                We started Scalgent because we experienced the pain firsthand. As operators running our own businesses, 
-                we spent countless hours on repetitive tasks that should have been automated. We knew there had to be a better way.
-              </p>
-              <p className="text-lg leading-relaxed text-muted-foreground">
-                Today, we bring that operator's perspective to every project. We don't just build systems — 
-                we build the kind of systems we wish we had when we were scaling our own ventures.
-              </p>
-            </div>
-          </div>
-        </section>
 
         {/* Vision Section */}
         <section className="container mx-auto px-6 py-20">
