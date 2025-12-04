@@ -39,11 +39,11 @@ const Footer = () => {
                 <NavLink to="/" className="text-muted-foreground hover:text-foreground transition-colors text-sm">
                   Home
                 </NavLink>
+                <NavLink to="/about" className="text-muted-foreground hover:text-foreground transition-colors text-sm">
+                  About
+                </NavLink>
                 <NavLink to="/case-studies" className="text-muted-foreground hover:text-foreground transition-colors text-sm">
                   Case Studies
-                </NavLink>
-                <NavLink to="/client-success" className="text-muted-foreground hover:text-foreground transition-colors text-sm">
-                  Client Success
                 </NavLink>
               </div>
             </div>
