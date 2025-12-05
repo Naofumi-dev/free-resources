@@ -1,27 +1,59 @@
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
-import { Users, Lightbulb, Target, Zap, Award } from "lucide-react";
+import { Users, Target, Zap, Award } from "lucide-react";
 import { useState } from "react";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 
-const founders = [
+import kierImage from "@/assets/team/kier-siquete.jpg";
+import robertImage from "@/assets/team/robert-cabras.jpg";
+import armageddonImage from "@/assets/team/armageddon-vivas.jpg";
+import dawnImage from "@/assets/team/dawn-solomon.jpg";
+import arthurImage from "@/assets/team/arthur-kim-pisano.jpg";
+
+interface TeamMember {
+  name: string;
+  role: string;
+  description: string;
+  image: string;
+}
+
+const team: TeamMember[] = [
   {
-    name: "Team Member 1",
-    role: "Co-Founder",
-    description: "Passionate about building systems that help businesses scale efficiently.",
+    name: "Kier Siquete",
+    role: "Founder & CEO",
+    description: "Kier is a visionary entrepreneur who began in digital marketing, helping businesses succeed online. He later recognized that manual, repetitive work slows growth, and launched Scalgent to bring smarter systems that free businesses to scale faster.",
+    image: kierImage,
   },
   {
-    name: "Team Member 2",
-    role: "Co-Founder",
-    description: "Focused on creating seamless automation solutions for growing companies.",
+    name: "Robert Cabras",
+    role: "AI Automation Specialist",
+    description: "Robert transforms complex, time-draining tasks into smooth automated workflows. With experience in real estate operations and technical VA roles, he is skilled at solving real business problems quickly. Outside work, he stays active through running, hiking, and outdoor adventures.",
+    image: robertImage,
   },
-];
-
-const team = [
-  { name: "Operations Lead", role: "Operations", description: "" },
-  { name: "Systems Architect", role: "Development", description: "" },
-  { name: "Client Success Manager", role: "Client Success", description: "" },
-  { name: "Automation Specialist", role: "Automation", description: "" },
+  {
+    name: "Armageddon Vivas",
+    role: "SEO Expert & AI Automation Specialist",
+    description: "Armageddon believes time is a company's most valuable asset. He builds automation and SEO systems that eliminate tedious work like data entry and follow-ups, enabling teams to focus on profit, performance, and rest.",
+    image: armageddonImage,
+  },
+  {
+    name: "Dawn Solomon",
+    role: "SEO Expert & AI Automation Specialist",
+    description: "Dawn develops AI-powered solutions that improve efficiency and simplify work. She specializes in boosting website performance through WordPress and Shopify optimization, along with strong SEO strategies that enhance digital visibility.",
+    image: dawnImage,
+  },
+  {
+    name: "Arthur Kim Pisano",
+    role: "AI Automation Specialist & GHL Specialist",
+    description: "Kim Arthur creates smart automations, API connections, and streamlined GHL funnels that help businesses operate cleaner and scale faster. Beyond tech, he enjoys camping, outdoor sports, cooking, brewing coffee, and spending time with family.",
+    image: arthurImage,
+  },
 ];
 
 const visionCards = [
@@ -51,7 +83,7 @@ const differentiators = [
 ];
 
 const About = () => {
-  const [activeTab, setActiveTab] = useState<"founders" | "team">("founders");
+  const [selectedMember, setSelectedMember] = useState<TeamMember | null>(null);
 
   return (
     <div className="min-h-screen bg-background">
@@ -82,7 +114,7 @@ const About = () => {
           <div className="text-center mb-12">
             <div className="flex items-center justify-center gap-2 mb-4">
               <Users className="w-6 h-6 text-primary" />
-              <h2 className="text-3xl md:text-4xl font-bold">Meet Our Team</h2>
+              <h2 className="text-3xl md:text-4xl font-bold">Our Team</h2>
             </div>
             <p className="text-muted-foreground max-w-xl mx-auto">
               Engineers, growth hackers, designers, strategists — built by operators, not just coders.
@@ -90,52 +122,52 @@ const About = () => {
             </p>
           </div>
 
-          {/* Tab Switcher */}
-          <div className="flex justify-center mb-12">
-            <div className="flex bg-muted/50 rounded-full p-1">
-              <button
-                onClick={() => setActiveTab("founders")}
-                className={`px-6 py-2 rounded-full transition-colors ${
-                  activeTab === "founders"
-                    ? "bg-background text-foreground font-semibold"
-                    : "text-muted-foreground hover:text-foreground"
-                }`}
-              >
-                The Founders
-              </button>
-              <button
-                onClick={() => setActiveTab("team")}
-                className={`px-6 py-2 rounded-full transition-colors ${
-                  activeTab === "team"
-                    ? "bg-background text-foreground font-semibold"
-                    : "text-muted-foreground hover:text-foreground"
-                }`}
-              >
-                Our Team
-              </button>
-            </div>
-          </div>
-
           {/* Team Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-5xl mx-auto">
-            {(activeTab === "founders" ? founders : team).map((member, index) => (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6 max-w-6xl mx-auto">
+            {team.map((member, index) => (
               <div
                 key={index}
-                className="group relative rounded-2xl overflow-hidden bg-gradient-to-b from-primary/10 to-primary/5 border border-border/50 aspect-[3/4] flex flex-col justify-end p-6 hover:border-primary/30 transition-all"
+                onClick={() => setSelectedMember(member)}
+                className="group relative rounded-2xl overflow-hidden bg-muted/30 border border-border/50 aspect-[3/4] cursor-pointer transition-all duration-300 hover:scale-105 hover:shadow-xl hover:border-primary/50 hover:shadow-primary/10"
               >
-                <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-background/50 to-transparent" />
-                <div className="relative z-10">
-                  <h3 className="font-bold text-lg">{member.name}</h3>
-                  <p className="text-muted-foreground text-sm">{member.role}</p>
-                  {member.description && (
-                    <p className="text-sm mt-2 text-muted-foreground">{member.description}</p>
-                  )}
+                <img
+                  src={member.image}
+                  alt={member.name}
+                  className="absolute inset-0 w-full h-full object-cover transition-transform duration-300 group-hover:scale-110"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-background via-background/20 to-transparent opacity-80 group-hover:opacity-90 transition-opacity" />
+                <div className="absolute bottom-0 left-0 right-0 p-4 z-10">
+                  <p className="text-sm text-primary font-medium">{member.role}</p>
                 </div>
               </div>
             ))}
           </div>
         </section>
 
+        {/* Team Member Dialog */}
+        <Dialog open={!!selectedMember} onOpenChange={() => setSelectedMember(null)}>
+          <DialogContent className="sm:max-w-md">
+            <DialogHeader>
+              <DialogTitle className="sr-only">{selectedMember?.name}</DialogTitle>
+            </DialogHeader>
+            {selectedMember && (
+              <div className="flex flex-col items-center text-center">
+                <div className="w-32 h-32 rounded-full overflow-hidden mb-4 border-2 border-primary/30">
+                  <img
+                    src={selectedMember.image}
+                    alt={selectedMember.name}
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <h3 className="text-xl font-bold mb-1">{selectedMember.name}</h3>
+                <p className="text-primary font-medium text-sm mb-4">{selectedMember.role}</p>
+                <p className="text-muted-foreground text-sm leading-relaxed">
+                  {selectedMember.description}
+                </p>
+              </div>
+            )}
+          </DialogContent>
+        </Dialog>
 
         {/* Vision Section */}
         <section className="container mx-auto px-6 py-20">
