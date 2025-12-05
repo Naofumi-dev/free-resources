@@ -99,22 +99,63 @@ const differentiators = [
 const About = () => {
   const [selectedMember, setSelectedMember] = useState<TeamMember | null>(null);
   const [currentIndex, setCurrentIndex] = useState(0);
+  const [isAnimating, setIsAnimating] = useState(false);
 
   const handlePrev = () => {
+    if (isAnimating) return;
+    setIsAnimating(true);
     setCurrentIndex((prev) => (prev === 0 ? team.length - 1 : prev - 1));
+    setTimeout(() => setIsAnimating(false), 400);
   };
 
   const handleNext = () => {
+    if (isAnimating) return;
+    setIsAnimating(true);
     setCurrentIndex((prev) => (prev === team.length - 1 ? 0 : prev + 1));
+    setTimeout(() => setIsAnimating(false), 400);
   };
 
-  const getVisibleMembers = () => {
-    const items = [];
-    for (let i = -1; i <= 1; i++) {
-      const index = (currentIndex + i + team.length) % team.length;
-      items.push({ member: team[index], position: i });
+  const getCardStyle = (position: number) => {
+    const baseTransition = "all 0.4s cubic-bezier(0.4, 0, 0.2, 1)";
+    
+    if (position === 0) {
+      return {
+        transform: "translateX(0) scale(1)",
+        opacity: 1,
+        zIndex: 10,
+        transition: baseTransition,
+      };
+    } else if (position === -1) {
+      return {
+        transform: "translateX(-120%) scale(0.85)",
+        opacity: 0.5,
+        zIndex: 5,
+        transition: baseTransition,
+      };
+    } else if (position === 1) {
+      return {
+        transform: "translateX(120%) scale(0.85)",
+        opacity: 0.5,
+        zIndex: 5,
+        transition: baseTransition,
+      };
     }
-    return items;
+    return {
+      transform: "translateX(0) scale(0.7)",
+      opacity: 0,
+      zIndex: 0,
+      transition: baseTransition,
+    };
+  };
+
+  const getPositionForMember = (memberIndex: number) => {
+    const diff = memberIndex - currentIndex;
+    const wrappedDiff = ((diff + team.length + Math.floor(team.length / 2)) % team.length) - Math.floor(team.length / 2);
+    
+    if (wrappedDiff === 0) return 0;
+    if (wrappedDiff === -1 || (wrappedDiff === team.length - 1)) return -1;
+    if (wrappedDiff === 1 || (wrappedDiff === -(team.length - 1))) return 1;
+    return wrappedDiff > 0 ? 2 : -2;
   };
 
   return (
@@ -155,28 +196,34 @@ const About = () => {
             </div>
 
             {/* Carousel */}
-            <div className="relative flex items-center justify-center">
+            <div className="relative flex items-center justify-center h-[420px]">
               {/* Left Arrow */}
               <button
                 onClick={handlePrev}
-                className="absolute left-0 md:left-8 z-20 w-12 h-12 rounded-full bg-muted border border-border flex items-center justify-center text-foreground hover:bg-muted/80 transition-all"
+                disabled={isAnimating}
+                className="absolute left-0 md:left-8 z-20 w-12 h-12 rounded-full bg-muted border border-border flex items-center justify-center text-foreground hover:bg-muted/80 transition-all disabled:opacity-50"
               >
                 <ChevronLeft className="w-6 h-6" />
               </button>
 
               {/* Cards Container */}
-              <div className="flex items-center justify-center gap-4 md:gap-6 px-16">
-                {getVisibleMembers().map(({ member, position }) => {
+              <div className="relative w-full max-w-4xl h-full flex items-center justify-center">
+                {team.map((member, index) => {
+                  const position = getPositionForMember(index);
                   const isCenter = position === 0;
+                  const isVisible = Math.abs(position) <= 1;
+                  
                   return (
                     <div
                       key={member.name}
                       onClick={() => isCenter && setSelectedMember(member)}
-                      className={`transition-all duration-500 ease-out cursor-pointer rounded-2xl overflow-hidden border border-border/50 ${
-                        isCenter
-                          ? "w-64 md:w-72 h-80 md:h-96 shadow-xl z-10"
-                          : "w-48 md:w-56 h-64 md:h-72 opacity-50 scale-90"
+                      className={`absolute cursor-pointer rounded-2xl overflow-hidden border border-border/50 ${
+                        isCenter ? "w-64 md:w-72 h-80 md:h-96 shadow-xl" : "w-48 md:w-56 h-64 md:h-72"
                       }`}
+                      style={{
+                        ...getCardStyle(position),
+                        pointerEvents: isVisible ? "auto" : "none",
+                      }}
                     >
                       <img
                         src={member.image}
@@ -191,7 +238,8 @@ const About = () => {
               {/* Right Arrow */}
               <button
                 onClick={handleNext}
-                className="absolute right-0 md:right-8 z-20 w-12 h-12 rounded-full bg-muted border border-border flex items-center justify-center text-foreground hover:bg-muted/80 transition-all"
+                disabled={isAnimating}
+                className="absolute right-0 md:right-8 z-20 w-12 h-12 rounded-full bg-muted border border-border flex items-center justify-center text-foreground hover:bg-muted/80 transition-all disabled:opacity-50"
               >
                 <ChevronRight className="w-6 h-6" />
               </button>
