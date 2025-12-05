@@ -142,54 +142,47 @@ const About = () => {
         </section>
 
         {/* Meet Our Team Section - Carousel Style */}
-        <section className="py-20 bg-[hsl(222,47%,11%)] overflow-hidden">
+        <section className="py-20 overflow-hidden">
           <div className="container mx-auto px-6">
             <div className="text-center mb-12">
               <div className="flex items-center justify-center gap-2 mb-4">
                 <Users className="w-6 h-6 text-primary" />
-                <h2 className="text-3xl md:text-4xl font-bold text-white">Our Team</h2>
+                <h2 className="text-3xl md:text-4xl font-bold">Our Team</h2>
               </div>
-              <p className="text-gray-400 max-w-xl mx-auto">
+              <p className="text-muted-foreground max-w-xl mx-auto">
                 Engineers, growth hackers, designers, strategists — built by operators, not just coders.
               </p>
             </div>
 
             {/* Carousel */}
-            <div className="relative flex items-center justify-center min-h-[500px]">
+            <div className="relative flex items-center justify-center">
               {/* Left Arrow */}
               <button
                 onClick={handlePrev}
-                className="absolute left-4 md:left-12 z-20 w-12 h-12 rounded-full bg-white/10 border border-white/20 flex items-center justify-center text-white hover:bg-white/20 transition-all"
+                className="absolute left-0 md:left-8 z-20 w-12 h-12 rounded-full bg-muted border border-border flex items-center justify-center text-foreground hover:bg-muted/80 transition-all"
               >
                 <ChevronLeft className="w-6 h-6" />
               </button>
 
               {/* Cards Container */}
-              <div className="relative w-full max-w-5xl h-[450px] flex items-center justify-center">
+              <div className="flex items-center justify-center gap-4 md:gap-6 px-16">
                 {getVisibleMembers().map(({ member, position }) => {
                   const isCenter = position === 0;
                   return (
                     <div
                       key={member.name}
                       onClick={() => isCenter && setSelectedMember(member)}
-                      className={`absolute transition-all duration-500 ease-out cursor-pointer rounded-2xl overflow-hidden ${
+                      className={`transition-all duration-500 ease-out cursor-pointer rounded-2xl overflow-hidden border border-border/50 ${
                         isCenter
-                          ? "z-10 w-72 md:w-80 h-96 md:h-[420px] shadow-2xl"
-                          : "z-0 w-56 md:w-64 h-72 md:h-80 opacity-60"
+                          ? "w-64 md:w-72 h-80 md:h-96 shadow-xl z-10"
+                          : "w-48 md:w-56 h-64 md:h-72 opacity-50 scale-90"
                       }`}
-                      style={{
-                        transform: `translateX(${position * (isCenter ? 0 : 140)}%) scale(${isCenter ? 1 : 0.85})`,
-                        left: position === -1 ? "5%" : position === 1 ? "auto" : "50%",
-                        right: position === 1 ? "5%" : "auto",
-                        marginLeft: isCenter ? "-10rem" : 0,
-                      }}
                     >
                       <img
                         src={member.image}
                         alt={member.firstName}
                         className="w-full h-full object-cover"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[hsl(222,47%,11%)] via-transparent to-transparent" />
                     </div>
                   );
                 })}
@@ -198,7 +191,7 @@ const About = () => {
               {/* Right Arrow */}
               <button
                 onClick={handleNext}
-                className="absolute right-4 md:right-12 z-20 w-12 h-12 rounded-full bg-white/10 border border-white/20 flex items-center justify-center text-white hover:bg-white/20 transition-all"
+                className="absolute right-0 md:right-8 z-20 w-12 h-12 rounded-full bg-muted border border-border flex items-center justify-center text-foreground hover:bg-muted/80 transition-all"
               >
                 <ChevronRight className="w-6 h-6" />
               </button>
@@ -206,10 +199,10 @@ const About = () => {
 
             {/* Current Member Info */}
             <div className="text-center mt-8">
-              <h3 className="text-2xl md:text-3xl font-bold text-white mb-2">
+              <h3 className="text-2xl md:text-3xl font-bold mb-2">
                 {team[currentIndex].firstName}
               </h3>
-              <p className="text-gray-400 max-w-lg mx-auto text-sm md:text-base">
+              <p className="text-muted-foreground max-w-lg mx-auto text-sm md:text-base">
                 {team[currentIndex].role}
               </p>
             </div>
