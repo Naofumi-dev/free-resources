@@ -1,7 +1,7 @@
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
-import { Users, Target, Zap, Award } from "lucide-react";
+import { Users, Target, Zap, Award, ChevronLeft, ChevronRight } from "lucide-react";
 import { useState } from "react";
 import {
   Dialog,
@@ -15,9 +15,11 @@ import robertImage from "@/assets/team/robert-cabras.jpg";
 import armageddonImage from "@/assets/team/armageddon-vivas.jpg";
 import dawnImage from "@/assets/team/dawn-solomon.jpg";
 import arthurImage from "@/assets/team/arthur-kim-pisano.jpg";
+import choloImage from "@/assets/team/cholo-mercado.jpg";
 
 interface TeamMember {
   name: string;
+  firstName: string;
   role: string;
   description: string;
   image: string;
@@ -26,33 +28,45 @@ interface TeamMember {
 const team: TeamMember[] = [
   {
     name: "Kier Siquete",
+    firstName: "Kier",
     role: "Founder & CEO",
     description: "Kier is a visionary entrepreneur who began in digital marketing, helping businesses succeed online. He later recognized that manual, repetitive work slows growth, and launched Scalgent to bring smarter systems that free businesses to scale faster.",
     image: kierImage,
   },
   {
     name: "Robert Cabras",
+    firstName: "Robert",
     role: "AI Automation Specialist",
     description: "Robert transforms complex, time-draining tasks into smooth automated workflows. With experience in real estate operations and technical VA roles, he is skilled at solving real business problems quickly. Outside work, he stays active through running, hiking, and outdoor adventures.",
     image: robertImage,
   },
   {
     name: "Armageddon Vivas",
+    firstName: "Armageddon",
     role: "SEO Expert & AI Automation Specialist",
     description: "Armageddon believes time is a company's most valuable asset. He builds automation and SEO systems that eliminate tedious work like data entry and follow-ups, enabling teams to focus on profit, performance, and rest.",
     image: armageddonImage,
   },
   {
     name: "Dawn Solomon",
+    firstName: "Dawn",
     role: "SEO Expert & AI Automation Specialist",
-    description: "Dawn develops AI-powered solutions that improve efficiency and simplify work. She specializes in boosting website performance through WordPress and Shopify optimization, along with strong SEO strategies that enhance digital visibility.",
+    description: "Dawn builds AI-driven systems that improve efficiency and strengthen online visibility. He specializes in WordPress, Shopify, and SEO strategies that help businesses grow faster.",
     image: dawnImage,
   },
   {
     name: "Arthur Kim Pisano",
+    firstName: "Arthur",
     role: "AI Automation Specialist & GHL Specialist",
     description: "Kim Arthur creates smart automations, API connections, and streamlined GHL funnels that help businesses operate cleaner and scale faster. Beyond tech, he enjoys camping, outdoor sports, cooking, brewing coffee, and spending time with family.",
     image: arthurImage,
+  },
+  {
+    name: "Cholo Mercado",
+    firstName: "Cholo",
+    role: "IT & AI Automation Specialist",
+    description: "Cholo streamlines business operations by replacing repetitive tasks with smart automations. Currently studying BSIT, he applies his skills using tools like n8n, Make, Zapier, and GoHighLevel. Outside work, he enjoys basketball, cooking, gaming, and singing.",
+    image: choloImage,
   },
 ];
 
@@ -84,6 +98,24 @@ const differentiators = [
 
 const About = () => {
   const [selectedMember, setSelectedMember] = useState<TeamMember | null>(null);
+  const [currentIndex, setCurrentIndex] = useState(0);
+
+  const handlePrev = () => {
+    setCurrentIndex((prev) => (prev === 0 ? team.length - 1 : prev - 1));
+  };
+
+  const handleNext = () => {
+    setCurrentIndex((prev) => (prev === team.length - 1 ? 0 : prev + 1));
+  };
+
+  const getVisibleMembers = () => {
+    const items = [];
+    for (let i = -1; i <= 1; i++) {
+      const index = (currentIndex + i + team.length) % team.length;
+      items.push({ member: team[index], position: i });
+    }
+    return items;
+  };
 
   return (
     <div className="min-h-screen bg-background">
@@ -109,38 +141,78 @@ const About = () => {
           </p>
         </section>
 
-        {/* Meet Our Team Section */}
-        <section className="container mx-auto px-6 py-20">
-          <div className="text-center mb-12">
-            <div className="flex items-center justify-center gap-2 mb-4">
-              <Users className="w-6 h-6 text-primary" />
-              <h2 className="text-3xl md:text-4xl font-bold">Our Team</h2>
-            </div>
-            <p className="text-muted-foreground max-w-xl mx-auto">
-              Engineers, growth hackers, designers, strategists — built by operators, not just coders.
-              Get to know the people behind the build.
-            </p>
-          </div>
-
-          {/* Team Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6 max-w-6xl mx-auto">
-            {team.map((member, index) => (
-              <div
-                key={index}
-                onClick={() => setSelectedMember(member)}
-                className="group relative rounded-2xl overflow-hidden bg-muted/30 border border-border/50 aspect-[3/4] cursor-pointer transition-all duration-300 hover:scale-105 hover:shadow-xl hover:border-primary/50 hover:shadow-primary/10"
-              >
-                <img
-                  src={member.image}
-                  alt={member.name}
-                  className="absolute inset-0 w-full h-full object-cover transition-transform duration-300 group-hover:scale-110"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-background via-background/20 to-transparent opacity-80 group-hover:opacity-90 transition-opacity" />
-                <div className="absolute bottom-0 left-0 right-0 p-4 z-10">
-                  <p className="text-sm text-primary font-medium">{member.role}</p>
-                </div>
+        {/* Meet Our Team Section - Carousel Style */}
+        <section className="py-20 bg-[hsl(222,47%,11%)] overflow-hidden">
+          <div className="container mx-auto px-6">
+            <div className="text-center mb-12">
+              <div className="flex items-center justify-center gap-2 mb-4">
+                <Users className="w-6 h-6 text-primary" />
+                <h2 className="text-3xl md:text-4xl font-bold text-white">Our Team</h2>
               </div>
-            ))}
+              <p className="text-gray-400 max-w-xl mx-auto">
+                Engineers, growth hackers, designers, strategists — built by operators, not just coders.
+              </p>
+            </div>
+
+            {/* Carousel */}
+            <div className="relative flex items-center justify-center min-h-[500px]">
+              {/* Left Arrow */}
+              <button
+                onClick={handlePrev}
+                className="absolute left-4 md:left-12 z-20 w-12 h-12 rounded-full bg-white/10 border border-white/20 flex items-center justify-center text-white hover:bg-white/20 transition-all"
+              >
+                <ChevronLeft className="w-6 h-6" />
+              </button>
+
+              {/* Cards Container */}
+              <div className="relative w-full max-w-5xl h-[450px] flex items-center justify-center">
+                {getVisibleMembers().map(({ member, position }) => {
+                  const isCenter = position === 0;
+                  return (
+                    <div
+                      key={member.name}
+                      onClick={() => isCenter && setSelectedMember(member)}
+                      className={`absolute transition-all duration-500 ease-out cursor-pointer rounded-2xl overflow-hidden ${
+                        isCenter
+                          ? "z-10 w-72 md:w-80 h-96 md:h-[420px] shadow-2xl"
+                          : "z-0 w-56 md:w-64 h-72 md:h-80 opacity-60"
+                      }`}
+                      style={{
+                        transform: `translateX(${position * (isCenter ? 0 : 140)}%) scale(${isCenter ? 1 : 0.85})`,
+                        left: position === -1 ? "5%" : position === 1 ? "auto" : "50%",
+                        right: position === 1 ? "5%" : "auto",
+                        marginLeft: isCenter ? "-10rem" : 0,
+                      }}
+                    >
+                      <img
+                        src={member.image}
+                        alt={member.firstName}
+                        className="w-full h-full object-cover"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[hsl(222,47%,11%)] via-transparent to-transparent" />
+                    </div>
+                  );
+                })}
+              </div>
+
+              {/* Right Arrow */}
+              <button
+                onClick={handleNext}
+                className="absolute right-4 md:right-12 z-20 w-12 h-12 rounded-full bg-white/10 border border-white/20 flex items-center justify-center text-white hover:bg-white/20 transition-all"
+              >
+                <ChevronRight className="w-6 h-6" />
+              </button>
+            </div>
+
+            {/* Current Member Info */}
+            <div className="text-center mt-8">
+              <h3 className="text-2xl md:text-3xl font-bold text-white mb-2">
+                {team[currentIndex].firstName}
+              </h3>
+              <p className="text-gray-400 max-w-lg mx-auto text-sm md:text-base">
+                {team[currentIndex].role}
+              </p>
+            </div>
           </div>
         </section>
 
