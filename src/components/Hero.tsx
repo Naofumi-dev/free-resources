@@ -1,10 +1,34 @@
 import { Button } from "@/components/ui/button";
-import TechTexture from "@/components/TechTexture";
 
 const Hero = () => {
   return (
     <section className="relative min-h-[90vh] flex items-center justify-center overflow-hidden bg-background">
-      <TechTexture />
+      {/* Horizontal Color Wave */}
+      <div className="absolute inset-0 pointer-events-none overflow-hidden">
+        <div 
+          className="absolute w-[200%] h-32 top-1/2 -translate-y-1/2 left-0 animate-wave-horizontal"
+          style={{
+            background: 'linear-gradient(90deg, transparent 0%, hsl(var(--primary) / 0.15) 15%, hsl(var(--warm-pink) / 0.2) 30%, hsl(var(--primary) / 0.15) 45%, transparent 50%, hsl(var(--primary) / 0.15) 55%, hsl(var(--warm-pink) / 0.2) 70%, hsl(var(--primary) / 0.15) 85%, transparent 100%)',
+            filter: 'blur(60px)',
+          }}
+        />
+        <div 
+          className="absolute w-[200%] h-24 top-[45%] -translate-y-1/2 left-0 animate-wave-horizontal-reverse"
+          style={{
+            background: 'linear-gradient(90deg, transparent 0%, hsl(var(--warm-pink) / 0.1) 20%, hsl(var(--primary) / 0.15) 40%, transparent 50%, hsl(var(--warm-pink) / 0.1) 60%, hsl(var(--primary) / 0.15) 80%, transparent 100%)',
+            filter: 'blur(50px)',
+            animationDelay: '-3s',
+          }}
+        />
+        <div 
+          className="absolute w-[200%] h-20 top-[55%] -translate-y-1/2 left-0 animate-wave-horizontal"
+          style={{
+            background: 'linear-gradient(90deg, transparent 0%, hsl(var(--primary) / 0.1) 25%, hsl(var(--warm-pink) / 0.15) 50%, hsl(var(--primary) / 0.1) 75%, transparent 100%)',
+            filter: 'blur(40px)',
+            animationDelay: '-5s',
+          }}
+        />
+      </div>
 
       {/* Content */}
       <div className="container mx-auto px-6 text-center max-w-5xl relative z-10">
