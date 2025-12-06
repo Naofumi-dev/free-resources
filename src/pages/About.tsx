@@ -16,6 +16,7 @@ import armageddonImage from "@/assets/team/armageddon-vivas.jpg";
 import dawnImage from "@/assets/team/dawn-solomon.jpg";
 import arthurImage from "@/assets/team/arthur-kim-pisano.jpg";
 import choloImage from "@/assets/team/cholo-mercado.jpg";
+import jaysonImage from "@/assets/team/jayson-ramos.jpg";
 
 interface TeamMember {
   name: string;
@@ -67,6 +68,13 @@ const team: TeamMember[] = [
     role: "IT & AI Automation Specialist",
     description: "Cholo streamlines business operations by replacing repetitive tasks with smart automations. Currently studying BSIT, he applies his skills using tools like n8n, Make, Zapier, and GoHighLevel. Outside work, he enjoys basketball, cooking, gaming, and singing.",
     image: choloImage,
+  },
+  {
+    name: "Jayson Ramos",
+    firstName: "Jayson",
+    role: "Workflow Critic | AI Automation Specialist",
+    description: "Creates automated workflows that eliminate repetitive tasks and improve how businesses operate. Skilled in building practical AI-powered systems that support growth and efficiency. He enjoys playing basketball and watching movies with his wife and daughter.",
+    image: jaysonImage,
   },
 ];
 
