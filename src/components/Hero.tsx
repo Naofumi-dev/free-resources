@@ -1,8 +1,10 @@
 import { Button } from "@/components/ui/button";
+import TechTexture from "@/components/TechTexture";
 
 const Hero = () => {
   return (
     <section className="relative min-h-[90vh] flex items-center justify-center overflow-hidden bg-background">
+      <TechTexture />
 
       {/* Content */}
       <div className="container mx-auto px-6 text-center max-w-5xl relative z-10">
