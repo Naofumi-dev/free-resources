@@ -1,4 +1,5 @@
 import { Sparkles, TrendingUp, BarChart3, RefreshCw, Store, Clock } from "lucide-react";
+import TechTexture from "@/components/TechTexture";
 
 const audiences = [
   {
@@ -35,8 +36,9 @@ const audiences = [
 
 const Audience = () => {
   return (
-    <section className="py-24 bg-background">
-      <div className="container mx-auto px-6">
+    <section className="relative py-24 bg-background overflow-hidden">
+      <TechTexture />
+      <div className="container mx-auto px-6 relative z-10">
         <div className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-bold mb-4">
             Who We <span className="gradient-text">Work With</span>

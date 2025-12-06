@@ -1,10 +1,12 @@
 import { Play, TrendingUp } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import TechTexture from "@/components/TechTexture";
 
 const ClientSuccess = () => {
   return (
-    <section className="py-24 bg-muted/30">
-      <div className="container mx-auto px-6">
+    <section className="relative py-24 bg-muted/30 overflow-hidden">
+      <TechTexture />
+      <div className="container mx-auto px-6 relative z-10">
         <div className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-bold mb-4">
             <span className="gradient-text">Client Success</span> Stories
