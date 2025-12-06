@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
-import { Mail, Linkedin } from "lucide-react";
+import { Mail, Linkedin, Phone } from "lucide-react";
 import { NavLink } from "@/components/NavLink";
-import logo from "@/assets/logo.png";
+import logo from "@/assets/logo-new.png";
 
 const Footer = () => {
   return (
@@ -57,6 +57,12 @@ const Footer = () => {
                   className="text-muted-foreground hover:text-foreground transition-colors text-sm"
                 >
                   scalgent1@gmail.com
+                </a>
+                <a 
+                  href="tel:+639939092732" 
+                  className="text-muted-foreground hover:text-foreground transition-colors text-sm"
+                >
+                  +63 993 909 2732
                 </a>
               </div>
             </div>
