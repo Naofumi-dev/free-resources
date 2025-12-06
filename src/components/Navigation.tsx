@@ -8,7 +8,7 @@ const Navigation = () => {
       <div className="container mx-auto px-6 py-4">
         <div className="flex items-center justify-between">
           <NavLink to="/">
-            <img src={logo} alt="Scalgent Logo" className="h-10 w-auto" />
+            <img src={logo} alt="Scalgent Logo" className="h-[60px] w-auto" />
           </NavLink>
           
           {/* Centered nav links in pill container */}

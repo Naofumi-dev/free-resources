@@ -3,22 +3,6 @@ import { Button } from "@/components/ui/button";
 const Hero = () => {
   return (
     <section className="relative min-h-[90vh] flex items-center justify-center overflow-hidden bg-background">
-      {/* Flowing Wave Background */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        <div 
-          className="absolute inset-0 animate-wave-flow"
-          style={{
-            background: 'linear-gradient(135deg, rgba(186, 167, 255, 0.6) 0%, rgba(255, 182, 193, 0.6) 35%, rgba(135, 206, 235, 0.6) 70%, rgba(186, 167, 255, 0.5) 100%)',
-            filter: 'blur(80px)',
-            mixBlendMode: 'normal',
-            width: '120%',
-            height: '120%',
-            left: '-10%',
-            top: '-10%',
-            opacity: 0.5,
-          }}
-        />
-      </div>
 
       {/* Content */}
       <div className="container mx-auto px-6 text-center max-w-5xl relative z-10">
