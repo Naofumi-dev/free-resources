@@ -2,10 +2,8 @@ import { Button } from "@/components/ui/button";
 import { Mail, Linkedin, Phone } from "lucide-react";
 import { NavLink } from "@/components/NavLink";
 import logo from "@/assets/logo-new.png";
-
 const Footer = () => {
-  return (
-    <footer className="bg-muted/30 border-t border-border/50">
+  return <footer className="bg-muted/30 border-t border-border/50">
       <div className="container mx-auto px-6 py-16">
         {/* Rhetorical Question Section */}
         <div className="text-center mb-12 max-w-3xl mx-auto">
@@ -52,18 +50,10 @@ const Footer = () => {
             <div>
               <h4 className="font-bold mb-4">Contact</h4>
               <div className="flex flex-col gap-2">
-                <a 
-                  href="mailto:scalgent1@gmail.com" 
-                  className="text-muted-foreground hover:text-foreground transition-colors text-sm"
-                >
+                <a href="mailto:scalgent1@gmail.com" className="text-muted-foreground hover:text-foreground transition-colors text-sm">
                   scalgent1@gmail.com
                 </a>
-                <a 
-                  href="tel:+639939092732" 
-                  className="text-muted-foreground hover:text-foreground transition-colors text-sm"
-                >
-                  +63 993 909 2732
-                </a>
+                
               </div>
             </div>
 
@@ -71,20 +61,10 @@ const Footer = () => {
             <div>
               <h4 className="font-bold mb-4">Follow Us</h4>
               <div className="flex gap-4">
-                <a 
-                  href="mailto:scalgent1@gmail.com" 
-                  className="p-2 rounded-full bg-muted hover:bg-primary/20 transition-colors"
-                  aria-label="Email"
-                >
+                <a href="mailto:scalgent1@gmail.com" className="p-2 rounded-full bg-muted hover:bg-primary/20 transition-colors" aria-label="Email">
                   <Mail className="w-5 h-5" />
                 </a>
-                <a 
-                  href="https://www.linkedin.com/company/scalgent/about/" 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  className="p-2 rounded-full bg-muted hover:bg-primary/20 transition-colors"
-                  aria-label="LinkedIn"
-                >
+                <a href="https://www.linkedin.com/company/scalgent/about/" target="_blank" rel="noopener noreferrer" className="p-2 rounded-full bg-muted hover:bg-primary/20 transition-colors" aria-label="LinkedIn">
                   <Linkedin className="w-5 h-5" />
                 </a>
               </div>
@@ -98,8 +78,6 @@ const Footer = () => {
           </div>
         </div>
       </div>
-    </footer>
-  );
+    </footer>;
 };
-
 export default Footer;
