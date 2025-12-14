@@ -28,7 +28,7 @@ const Hero = () => {
         
         <p className="text-xl md:text-2xl font-subheading text-muted-foreground mb-12 max-w-3xl mx-auto animate-fade-up" style={{
         animationDelay: '0.2s'
-      }}>We help businesses operate like the top 5% by running on AI-powered systems used by companies seeing up to 3× more revenue per employee.</p>
+      }}>We help businesses operate like the top 5% by running on AI-powered systems used by companies seeing up to 3× more revenue.</p>
         
         <div className="animate-fade-up" style={{
         animationDelay: '0.4s'
