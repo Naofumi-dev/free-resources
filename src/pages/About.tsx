@@ -78,29 +78,16 @@ const team: TeamMember[] = [
   },
 ];
 
-const visionCards = [
-  {
-    title: "Systemize Every Business",
-    description: "From startups to established enterprises, we build the operational backbone you need.",
-    icon: Target,
-  },
-  {
-    title: "Be the Tech Backbone",
-    description: "Supporting the boldest brands with infrastructure that scales with their ambition.",
-    icon: Zap,
-  },
-  {
-    title: "Turn Founders Into Operators",
-    description: "Empowering business owners to focus on growth while systems handle the rest.",
-    icon: Users,
-  },
-];
+const visionMission = {
+  mission: "Scalgent helps businesses work faster and smarter by fixing broken processes, removing manual work, and building simple AI-powered systems.",
+  vision: "A world where businesses spend less time on chaos and more time growing, with systems that run smoothly, clearly, and efficiently.",
+};
 
 const differentiators = [
+  { title: "Goal-Focused, Not Just Tech-Focused", description: "We don't just build AI systems—we help you reach your goals and dreams using AI as the vehicle." },
   { title: "Strategy + Execution", description: "We don't just plan—we build and implement." },
   { title: "Scale-Ready Architecture", description: "Systems designed to grow with your business." },
   { title: "Optimization Never Ends", description: "Continuous improvement is built into our process." },
-  { title: "Local Insight, Global Standards", description: "Understanding local needs with world-class execution." },
   { title: "You Own Everything", description: "Full ownership of all systems and processes we create." },
 ];
 
@@ -172,22 +159,26 @@ const About = () => {
       
       <main className="pt-16">
         {/* Hero Section */}
-        <section className="container mx-auto px-6 py-20 text-center">
-          <h1 className="text-4xl md:text-6xl font-bold mb-6">
-            How <span className="gradient-text">Scalgent</span> was born
-          </h1>
-          <p className="text-lg text-muted-foreground max-w-3xl mx-auto leading-relaxed">
-            Most traditional businesses still run their digital marketing and SOPs the slow, manual way. It wastes time, adds operational stress, and limits revenue — while AI-ready competitors move faster every day.
-          </p>
-          <p className="text-lg text-muted-foreground max-w-3xl mx-auto leading-relaxed mt-4">
-            Scalgent was built to close that gap.
-          </p>
-          <p className="text-lg text-muted-foreground max-w-3xl mx-auto leading-relaxed mt-4">
-            We design AI-powered marketing systems and automated SOPs that streamline work, remove repetitive tasks, and make scaling easier. With real operator experience, we focus on solutions that actually help teams grow in the real world.
-          </p>
-          <p className="text-lg text-muted-foreground max-w-3xl mx-auto leading-relaxed mt-4">
-            We partner with brands ready to modernize their processes, save hours every week, and scale confidently with AI. If growth is the goal, Scalgent makes it achievable.
-          </p>
+        <section className="container mx-auto px-6 py-20">
+          <div className="max-w-4xl mx-auto">
+            <h1 className="text-4xl md:text-6xl font-bold mb-10 text-center">
+              How <span className="gradient-text">Scalgent</span> was born
+            </h1>
+            <div className="space-y-6 text-lg text-muted-foreground leading-relaxed">
+              <p>
+                Most traditional businesses still run their digital marketing and SOPs the slow, manual way. It wastes time, adds operational stress, and limits revenue—while AI-ready competitors move faster every day.
+              </p>
+              <p className="font-semibold text-foreground">
+                Scalgent was built to close that gap.
+              </p>
+              <p>
+                We design AI-powered marketing systems and automated SOPs that streamline work, remove repetitive tasks, and make scaling easier. With real operator experience, we focus on solutions that actually help teams grow in the real world.
+              </p>
+              <p>
+                We partner with brands ready to modernize their processes, save hours every week, and scale confidently with AI. If growth is the goal, Scalgent makes it achievable.
+              </p>
+            </div>
+          </div>
         </section>
 
         {/* Meet Our Team Section - Carousel Style */}
@@ -290,29 +281,27 @@ const About = () => {
           </DialogContent>
         </Dialog>
 
-        {/* Vision Section */}
+        {/* Vision & Mission Section */}
         <section className="container mx-auto px-6 py-20">
-          <div className="text-center mb-12">
-            <div className="flex items-center justify-center gap-2 mb-4">
-              <Target className="w-6 h-6 text-primary" />
-              <h2 className="text-3xl md:text-4xl font-bold">The Vision</h2>
-            </div>
-            <p className="text-muted-foreground max-w-xl mx-auto">
-              From startups needing streamlined operations... to established businesses ready to scale bigger and faster.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
-            {visionCards.map((card, index) => (
-              <div
-                key={index}
-                className="bg-muted/30 rounded-2xl p-8 border border-border/50 hover:border-primary/30 transition-all group"
-              >
-                <card.icon className="w-10 h-10 text-primary mb-4 group-hover:scale-110 transition-transform" />
-                <h3 className="font-bold text-xl mb-3">{card.title}</h3>
-                <p className="text-muted-foreground">{card.description}</p>
+          <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div className="bg-muted/30 rounded-2xl p-8 border border-border/50 hover:border-primary/30 transition-all">
+              <div className="flex items-center gap-3 mb-4">
+                <Target className="w-8 h-8 text-primary" />
+                <h2 className="text-2xl md:text-3xl font-bold">Our Mission</h2>
               </div>
-            ))}
+              <p className="text-muted-foreground text-lg leading-relaxed">
+                {visionMission.mission}
+              </p>
+            </div>
+            <div className="bg-muted/30 rounded-2xl p-8 border border-border/50 hover:border-primary/30 transition-all">
+              <div className="flex items-center gap-3 mb-4">
+                <Zap className="w-8 h-8 text-primary" />
+                <h2 className="text-2xl md:text-3xl font-bold">Our Vision</h2>
+              </div>
+              <p className="text-muted-foreground text-lg leading-relaxed">
+                {visionMission.vision}
+              </p>
+            </div>
           </div>
         </section>
 
@@ -340,12 +329,9 @@ const About = () => {
 
         {/* CTA Section */}
         <section className="container mx-auto px-6 py-20 text-center">
-          <h2 className="text-3xl md:text-4xl font-bold mb-6">
+          <h2 className="text-3xl md:text-4xl font-bold mb-8">
             Ready to <span className="gradient-text">Scale Smarter</span>?
           </h2>
-          <p className="text-muted-foreground text-lg mb-8 max-w-xl mx-auto">
-            Let's talk about how we can help streamline your operations and unlock growth.
-          </p>
           <Button variant="hero" size="lg" className="text-lg px-12" asChild>
             <a href="#contact">Let's Talk About Your Business</a>
           </Button>
