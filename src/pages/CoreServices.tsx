@@ -3,77 +3,98 @@ import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { 
-  Search, Code, Megaphone, Bot, Layers, Wrench, Phone, FileSearch, 
-  Settings, Rocket, CheckCircle, Quote, ChevronLeft, ChevronRight,
-  Check
+  Phone, FileSearch, Settings, Rocket, CheckCircle, Quote, 
+  ChevronLeft, ChevronRight, Cog, DollarSign, TrendingUp, Maximize
 } from "lucide-react";
+import ServiceModal from "@/components/ServiceModal";
+
+// Service images
+import seoImg from "@/assets/services/seo.jpg";
+import webDevImg from "@/assets/services/web-dev.jpg";
+import digitalMarketingImg from "@/assets/services/digital-marketing.jpg";
+import aiAutomationImg from "@/assets/services/ai-automation.jpg";
+import integrationImg from "@/assets/services/integration.jpg";
+import customSolutionsImg from "@/assets/services/custom-solutions.jpg";
+
+const flowSteps = [
+  { icon: Cog, label: "Automate Workflow" },
+  { icon: DollarSign, label: "Reduce Cost" },
+  { icon: TrendingUp, label: "Revenue Gain" },
+  { icon: Maximize, label: "Scale Efficiently" }
+];
 
 const services = [
   {
-    icon: Search,
+    image: seoImg,
     title: "SEO",
     description: "We use proprietary keyword gap analysis and AI content optimization to rank your service pages in the top 3 positions within 4-6 months. Perfect for B2B service companies ready to scale organic lead generation.",
     features: ["Technical SEO Audits", "Keyword Research", "Content Optimization", "Link Building"],
-    details: {
-      techStack: "SEMrush, Clearscope, Custom Python Scripts",
-      bestFor: "B2B companies with 30+ pages",
-      deliverables: "Monthly reports, content briefs, technical audits"
-    }
+    projects: [
+      { title: "E-commerce SEO Overhaul", description: "Increased organic traffic by 340% for a retail client in 6 months.", image: seoImg },
+      { title: "B2B Lead Generation", description: "Ranked 15 high-value keywords on page 1 for a SaaS company.", image: seoImg },
+      { title: "Local SEO Campaign", description: "Dominated local search results for a multi-location service business.", image: seoImg },
+      { title: "Content Strategy", description: "Built a content hub that generates 50K monthly organic visitors.", image: seoImg }
+    ]
   },
   {
-    icon: Code,
+    image: webDevImg,
     title: "Web Development",
     description: "We build conversion-optimized websites using React/Next.js that load in under 2 seconds and convert 35% better than industry averages. Each project includes mobile-first design, SEO foundation, and 6 months of performance monitoring.",
     features: ["Custom Websites", "Landing Pages", "E-commerce", "Web Applications"],
-    details: {
-      techStack: "React, Next.js, TailwindCSS",
-      bestFor: "B2B companies needing their website as a sales tool",
-      deliverables: "Responsive design, CMS integration, analytics setup"
-    }
+    projects: [
+      { title: "SaaS Platform Rebuild", description: "Redesigned platform that reduced bounce rate by 45%.", image: webDevImg },
+      { title: "E-commerce Store", description: "Built a high-converting store with 2.5x improvement in sales.", image: webDevImg },
+      { title: "Corporate Website", description: "Modern website with CMS that increased inquiries by 80%.", image: webDevImg },
+      { title: "Web Application", description: "Custom dashboard that streamlined client operations.", image: webDevImg }
+    ]
   },
   {
-    icon: Megaphone,
+    image: digitalMarketingImg,
     title: "Digital Marketing",
     description: "Data-driven campaigns across Google Ads, Meta, and LinkedIn that generate qualified leads at 60% lower cost than traditional agencies. Real-time dashboard tracking and weekly optimization calls included.",
     features: ["Paid Advertising", "Social Media", "Email Marketing", "Analytics & Reporting"],
-    details: {
-      platforms: "Google Ads, Meta, LinkedIn, Email",
-      bestFor: "Companies spending $5K+ monthly on ads",
-      deliverables: "Campaign strategy, ad creative, conversion tracking"
-    }
+    projects: [
+      { title: "Lead Gen Campaign", description: "Generated 500+ qualified leads per month at $12 CPL.", image: digitalMarketingImg },
+      { title: "Brand Awareness", description: "Increased brand recognition by 200% in target market.", image: digitalMarketingImg },
+      { title: "Retargeting Strategy", description: "Recovered 35% of abandoned carts through smart retargeting.", image: digitalMarketingImg },
+      { title: "Social Media Growth", description: "Grew social following by 10x with engaged audience.", image: digitalMarketingImg }
+    ]
   },
   {
-    icon: Bot,
+    image: aiAutomationImg,
     title: "AI Powered Automations",
     description: "Custom AI workflows that handle repetitive tasks automatically—from lead qualification to customer onboarding to data entry. Save 15-20 hours per employee per week while eliminating human error.",
     features: ["Workflow Automation", "AI Chatbots", "Lead Scoring", "Process Optimization"],
-    details: {
-      techStack: "Make.com, Zapier, Custom APIs, OpenAI",
-      bestFor: "Teams doing repetitive tasks daily",
-      deliverables: "Workflow documentation, training, ongoing support"
-    }
+    projects: [
+      { title: "Customer Onboarding", description: "Reduced onboarding time from 6 hours to 45 minutes.", image: aiAutomationImg },
+      { title: "Lead Qualification Bot", description: "AI that qualifies leads 24/7 with 95% accuracy.", image: aiAutomationImg },
+      { title: "Data Entry Automation", description: "Eliminated manual data entry saving 100+ hours monthly.", image: aiAutomationImg },
+      { title: "Support Automation", description: "AI chatbot handling 70% of support tickets autonomously.", image: aiAutomationImg }
+    ]
   },
   {
-    icon: Layers,
+    image: integrationImg,
     title: "Integrated Solutions",
     description: "Connect all your tools into one unified system where data flows automatically between your CRM, marketing platform, website, and analytics. Get a single source of truth for your business metrics.",
     features: ["Multi-Channel Strategy", "Unified Analytics", "Cross-Platform Integration", "Holistic Optimization"],
-    details: {
-      integrations: "HubSpot, Salesforce, Google Analytics, custom APIs",
-      bestFor: "Companies using 5+ disconnected tools",
-      deliverables: "Integration documentation, data mapping, dashboards"
-    }
+    projects: [
+      { title: "CRM Integration", description: "Connected 12 tools into unified system with real-time sync.", image: integrationImg },
+      { title: "Analytics Dashboard", description: "Single dashboard showing all business metrics live.", image: integrationImg },
+      { title: "Marketing Automation", description: "Unified marketing stack that increased efficiency by 60%.", image: integrationImg },
+      { title: "Data Pipeline", description: "Custom data pipeline processing 1M+ records daily.", image: integrationImg }
+    ]
   },
   {
-    icon: Wrench,
+    image: customSolutionsImg,
     title: "Custom Solutions",
     description: "Unique challenges need unique solutions. We design and build bespoke automation systems, custom web applications, and specialized integrations that solve problems off-the-shelf software can't touch.",
     features: ["Custom Development", "Bespoke Automations", "Specialized Integrations", "Unique Workflows"],
-    details: {
-      approach: "Discovery → Design → Development → Testing",
-      bestFor: "Businesses with specific, unique requirements",
-      deliverables: "Custom built to your needs"
-    }
+    projects: [
+      { title: "Industry-Specific Tool", description: "Built custom software that became client's competitive edge.", image: customSolutionsImg },
+      { title: "Proprietary System", description: "Developed unique automation system saving $500K annually.", image: customSolutionsImg },
+      { title: "Custom Integration", description: "Connected legacy systems with modern tools seamlessly.", image: customSolutionsImg },
+      { title: "Bespoke Application", description: "Created tailored solution for unique business requirements.", image: customSolutionsImg }
+    ]
   }
 ];
 
@@ -110,13 +131,6 @@ const processSteps = [
   }
 ];
 
-const metrics = [
-  { value: 127, suffix: "+", label: "Businesses Automated" },
-  { value: 12, prefix: "$", suffix: "M+", label: "in Client Cost Savings" },
-  { value: 89, suffix: "%", label: "Average Efficiency Gain" },
-  { value: 4.9, suffix: "/5", label: "Client Satisfaction" }
-];
-
 const testimonials = [
   {
     quote: "Scalgent's automation cut our customer onboarding time from 6 hours to 45 minutes. That's not an exaggeration—we tracked every step. The ROI paid for itself in the first month.",
@@ -137,59 +151,6 @@ const testimonials = [
     badge: "15hrs/week Saved"
   }
 ];
-
-const trustIndicators = [
-  "No obligation, no pressure",
-  "45-minute strategy session",
-  "Custom roadmap included",
-  "Same-day response guaranteed"
-];
-
-// Counter animation hook
-const useCountUp = (end: number, duration: number = 2000, startOnView: boolean = true) => {
-  const [count, setCount] = useState(0);
-  const [hasStarted, setHasStarted] = useState(false);
-  const ref = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (!startOnView) {
-      animateCount();
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting && !hasStarted) {
-          setHasStarted(true);
-          animateCount();
-        }
-      },
-      { threshold: 0.5 }
-    );
-
-    if (ref.current) {
-      observer.observe(ref.current);
-    }
-
-    return () => observer.disconnect();
-  }, [hasStarted]);
-
-  const animateCount = () => {
-    const startTime = Date.now();
-    const animate = () => {
-      const now = Date.now();
-      const progress = Math.min((now - startTime) / duration, 1);
-      const easeOut = 1 - Math.pow(1 - progress, 3);
-      setCount(end * easeOut);
-      if (progress < 1) {
-        requestAnimationFrame(animate);
-      }
-    };
-    requestAnimationFrame(animate);
-  };
-
-  return { count, ref };
-};
 
 // Fade in on scroll hook
 const useFadeInOnScroll = () => {
@@ -216,22 +177,9 @@ const useFadeInOnScroll = () => {
   return { ref, isVisible };
 };
 
-const MetricCounter = ({ metric }: { metric: typeof metrics[0] }) => {
-  const { count, ref } = useCountUp(metric.value);
-  const displayValue = metric.value % 1 === 0 ? Math.floor(count) : count.toFixed(1);
-  
-  return (
-    <div ref={ref} className="text-center px-4 py-6">
-      <div className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground">
-        {metric.prefix}{displayValue}{metric.suffix}
-      </div>
-      <div className="text-sm md:text-base text-muted-foreground mt-2">{metric.label}</div>
-    </div>
-  );
-};
-
 const CoreServices = () => {
   const [currentTestimonial, setCurrentTestimonial] = useState(0);
+  const [selectedService, setSelectedService] = useState<typeof services[0] | null>(null);
   const socialProofRef = useFadeInOnScroll();
 
   const nextTestimonial = () => {
@@ -262,12 +210,22 @@ const CoreServices = () => {
         </div>
       </section>
 
-      {/* Results Metrics Bar */}
+      {/* Flow Steps Bar */}
       <section className="py-8 md:py-12 bg-muted/50 border-y border-border/50">
         <div className="container mx-auto px-6">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-8">
-            {metrics.map((metric, index) => (
-              <MetricCounter key={index} metric={metric} />
+          <div className="flex flex-wrap items-center justify-center gap-4 md:gap-8">
+            {flowSteps.map((step, index) => (
+              <div key={step.label} className="flex items-center gap-4">
+                <div className="flex flex-col items-center gap-2">
+                  <div className="p-3 rounded-full bg-gradient-to-br from-primary/10 to-accent/10">
+                    <step.icon className="w-6 h-6 text-primary" />
+                  </div>
+                  <span className="text-sm font-medium text-foreground">{step.label}</span>
+                </div>
+                {index < flowSteps.length - 1 && (
+                  <div className="hidden md:block w-12 h-px bg-border" />
+                )}
+              </div>
             ))}
           </div>
         </div>
@@ -289,63 +247,37 @@ const CoreServices = () => {
             {services.map((service, index) => (
               <div 
                 key={service.title}
-                className="bg-card p-8 rounded-2xl border border-border/50 hover:border-primary/30 transition-all duration-300 hover:shadow-xl hover:-translate-y-1 flex flex-col group"
+                className="bg-card rounded-2xl border border-border/50 hover:border-primary/30 transition-all duration-300 hover:shadow-xl hover:-translate-y-1 flex flex-col group overflow-hidden"
                 style={{ animationDelay: `${index * 0.1}s` }}
               >
-                <div className="mb-5 inline-flex p-3 rounded-xl bg-gradient-to-br from-primary/10 to-accent/10 w-fit group-hover:from-primary/20 group-hover:to-accent/20 transition-all duration-300">
-                  <service.icon className="w-7 h-7 text-primary" />
+                <div className="aspect-video w-full overflow-hidden">
+                  <img 
+                    src={service.image} 
+                    alt={service.title}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                  />
                 </div>
-                <h3 className="text-2xl font-bold mb-3">{service.title}</h3>
-                <p className="text-muted-foreground leading-relaxed mb-5 text-sm">{service.description}</p>
-                
-                <ul className="space-y-2 mb-5">
-                  {service.features.map((feature) => (
-                    <li key={feature} className="flex items-center gap-2 text-sm text-muted-foreground">
-                      <CheckCircle className="w-4 h-4 text-primary flex-shrink-0" />
-                      {feature}
-                    </li>
-                  ))}
-                </ul>
-
-                {/* Service Details */}
-                <div className="bg-muted/50 rounded-xl p-4 mb-6 space-y-2 text-sm flex-grow">
-                  {service.details.techStack && (
-                    <div>
-                      <span className="font-semibold text-foreground">Tech Stack:</span>{" "}
-                      <span className="text-muted-foreground">{service.details.techStack}</span>
-                    </div>
-                  )}
-                  {service.details.platforms && (
-                    <div>
-                      <span className="font-semibold text-foreground">Platforms:</span>{" "}
-                      <span className="text-muted-foreground">{service.details.platforms}</span>
-                    </div>
-                  )}
-                  {service.details.integrations && (
-                    <div>
-                      <span className="font-semibold text-foreground">Integrations:</span>{" "}
-                      <span className="text-muted-foreground">{service.details.integrations}</span>
-                    </div>
-                  )}
-                  {service.details.approach && (
-                    <div>
-                      <span className="font-semibold text-foreground">Approach:</span>{" "}
-                      <span className="text-muted-foreground">{service.details.approach}</span>
-                    </div>
-                  )}
-                  <div>
-                    <span className="font-semibold text-foreground">Best For:</span>{" "}
-                    <span className="text-muted-foreground">{service.details.bestFor}</span>
-                  </div>
-                  <div>
-                    <span className="font-semibold text-foreground">Deliverables:</span>{" "}
-                    <span className="text-muted-foreground">{service.details.deliverables}</span>
-                  </div>
+                <div className="p-8 flex flex-col flex-grow">
+                  <h3 className="text-2xl font-bold mb-3">{service.title}</h3>
+                  <p className="text-muted-foreground leading-relaxed mb-5 text-sm">{service.description}</p>
+                  
+                  <ul className="space-y-2 mb-5">
+                    {service.features.map((feature) => (
+                      <li key={feature} className="flex items-center gap-2 text-sm text-muted-foreground">
+                        <CheckCircle className="w-4 h-4 text-primary flex-shrink-0" />
+                        {feature}
+                      </li>
+                    ))}
+                  </ul>
+                  
+                  <Button 
+                    variant="outline" 
+                    className="w-full mt-auto group-hover:bg-primary group-hover:text-primary-foreground transition-all duration-300"
+                    onClick={() => setSelectedService(service)}
+                  >
+                    View more
+                  </Button>
                 </div>
-                
-                <Button variant="outline" className="w-full mt-auto group-hover:bg-primary group-hover:text-primary-foreground transition-all duration-300" asChild>
-                  <a href="#contact">Get Free Consultation</a>
-                </Button>
               </div>
             ))}
           </div>
@@ -516,40 +448,14 @@ const CoreServices = () => {
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section className="py-16 md:py-24 bg-muted/30" id="contact">
-        <div className="container mx-auto px-6">
-          <div className="max-w-3xl mx-auto text-center">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">
-              Ready to Transform Your Business?
-            </h2>
-            <p className="text-lg text-muted-foreground mb-8">
-              Let's discuss how our services can help you scale faster and work smarter
-            </p>
-            
-            <div className="flex flex-col sm:flex-row gap-4 justify-center mb-10">
-              <Button variant="hero" size="lg" asChild>
-                <a href="mailto:scalgent1@gmail.com">Schedule Your Free Consultation</a>
-              </Button>
-              <Button variant="outline" size="lg" asChild>
-                <a href="mailto:scalgent1@gmail.com?subject=ROI%20Calculation%20Request">Calculate Your Potential ROI</a>
-              </Button>
-            </div>
-
-            {/* Trust Indicators */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-xl mx-auto">
-              {trustIndicators.map((indicator, index) => (
-                <div key={index} className="flex items-center gap-2 justify-center sm:justify-start text-sm text-muted-foreground">
-                  <Check className="w-4 h-4 text-primary flex-shrink-0" />
-                  {indicator}
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
       <Footer />
+
+      {/* Service Modal */}
+      <ServiceModal 
+        isOpen={!!selectedService}
+        onClose={() => setSelectedService(null)}
+        service={selectedService}
+      />
     </div>
   );
 };

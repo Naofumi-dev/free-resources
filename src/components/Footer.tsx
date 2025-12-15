@@ -1,12 +1,58 @@
-import { Button } from "@/components/ui/button";
-import { Mail, Linkedin, Phone } from "lucide-react";
+import { Mail, Linkedin, Check } from "lucide-react";
 import { NavLink } from "@/components/NavLink";
+import { Button } from "@/components/ui/button";
 import logo from "@/assets/logo-new.png";
+
+const trustIndicators = [
+  "No obligation, no pressure",
+  "30-minute strategy session",
+  "Custom roadmap included",
+  "Same-day response guaranteed"
+];
+
 const Footer = () => {
   return (
     <footer className="bg-muted/30 border-t border-border/50">
-      <div className="container mx-auto px-6 py-16">
-        <div className="">
+      {/* CTA Section */}
+      <div className="container mx-auto px-6 py-16 md:py-20">
+        <div className="grid lg:grid-cols-2 gap-12 items-start">
+          {/* Left Column - CTA Content */}
+          <div>
+            <h2 className="text-3xl md:text-4xl font-bold mb-4">
+              Ready to Transform Your Business?
+            </h2>
+            <p className="text-lg text-muted-foreground mb-8">
+              Let's discuss how our services can help you scale faster and work smarter
+            </p>
+            
+            {/* Trust Indicators */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {trustIndicators.map((indicator, index) => (
+                <div key={index} className="flex items-center gap-2 text-sm text-muted-foreground">
+                  <Check className="w-4 h-4 text-primary flex-shrink-0" />
+                  {indicator}
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Right Column - Calendly */}
+          <div className="bg-card rounded-2xl border border-border/50 overflow-hidden">
+            <iframe
+              src="https://calendly.com/scalgent1/30min?hide_gdpr_banner=1"
+              width="100%"
+              height="600"
+              frameBorder="0"
+              title="Schedule a consultation"
+              className="min-h-[600px]"
+            />
+          </div>
+        </div>
+      </div>
+
+      {/* Footer Links */}
+      <div className="border-t border-border/50">
+        <div className="container mx-auto px-6 py-12">
           <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
             {/* Brand Column */}
             <div className="flex flex-col gap-4">
@@ -82,4 +128,5 @@ const Footer = () => {
     </footer>
   );
 };
+
 export default Footer;
