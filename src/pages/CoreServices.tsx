@@ -4,98 +4,85 @@ import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { 
   Phone, FileSearch, Settings, Rocket, CheckCircle, Quote, 
-  ChevronLeft, ChevronRight, Cog, DollarSign, TrendingUp, Maximize
+  ChevronLeft, ChevronRight, Check
 } from "lucide-react";
 import ServiceModal from "@/components/ServiceModal";
-
-// Service images
-import seoImg from "@/assets/services/seo.jpg";
-import webDevImg from "@/assets/services/web-dev.jpg";
-import digitalMarketingImg from "@/assets/services/digital-marketing.jpg";
-import aiAutomationImg from "@/assets/services/ai-automation.jpg";
-import integrationImg from "@/assets/services/integration.jpg";
-import customSolutionsImg from "@/assets/services/custom-solutions.jpg";
-
-const flowSteps = [
-  { icon: Cog, label: "Automate Workflow" },
-  { icon: DollarSign, label: "Reduce Cost" },
-  { icon: TrendingUp, label: "Revenue Gain" },
-  { icon: Maximize, label: "Scale Efficiently" }
-];
+import CalendlyModal from "@/components/CalendlyModal";
 
 const services = [
   {
-    image: seoImg,
     title: "SEO",
     description: "We use proprietary keyword gap analysis and AI content optimization to rank your service pages in the top 3 positions within 4-6 months. Perfect for B2B service companies ready to scale organic lead generation.",
     features: ["Technical SEO Audits", "Keyword Research", "Content Optimization", "Link Building"],
     projects: [
-      { title: "E-commerce SEO Overhaul", description: "Increased organic traffic by 340% for a retail client in 6 months.", image: seoImg },
-      { title: "B2B Lead Generation", description: "Ranked 15 high-value keywords on page 1 for a SaaS company.", image: seoImg },
-      { title: "Local SEO Campaign", description: "Dominated local search results for a multi-location service business.", image: seoImg },
-      { title: "Content Strategy", description: "Built a content hub that generates 50K monthly organic visitors.", image: seoImg }
+      { title: "E-commerce SEO Overhaul", description: "Increased organic traffic by 340% for a retail client in 6 months.", image: "/placeholder.svg" },
+      { title: "B2B Lead Generation", description: "Ranked 15 high-value keywords on page 1 for a SaaS company.", image: "/placeholder.svg" },
+      { title: "Local SEO Campaign", description: "Dominated local search results for a multi-location service business.", image: "/placeholder.svg" },
+      { title: "Content Strategy", description: "Built a content hub that generates 50K monthly organic visitors.", image: "/placeholder.svg" }
     ]
   },
   {
-    image: webDevImg,
     title: "Web Development",
     description: "We build conversion-optimized websites using React/Next.js that load in under 2 seconds and convert 35% better than industry averages. Each project includes mobile-first design, SEO foundation, and 6 months of performance monitoring.",
     features: ["Custom Websites", "Landing Pages", "E-commerce", "Web Applications"],
     projects: [
-      { title: "SaaS Platform Rebuild", description: "Redesigned platform that reduced bounce rate by 45%.", image: webDevImg },
-      { title: "E-commerce Store", description: "Built a high-converting store with 2.5x improvement in sales.", image: webDevImg },
-      { title: "Corporate Website", description: "Modern website with CMS that increased inquiries by 80%.", image: webDevImg },
-      { title: "Web Application", description: "Custom dashboard that streamlined client operations.", image: webDevImg }
+      { title: "SaaS Platform Rebuild", description: "Redesigned platform that reduced bounce rate by 45%.", image: "/placeholder.svg" },
+      { title: "E-commerce Store", description: "Built a high-converting store with 2.5x improvement in sales.", image: "/placeholder.svg" },
+      { title: "Corporate Website", description: "Modern website with CMS that increased inquiries by 80%.", image: "/placeholder.svg" },
+      { title: "Web Application", description: "Custom dashboard that streamlined client operations.", image: "/placeholder.svg" }
     ]
   },
   {
-    image: digitalMarketingImg,
     title: "Digital Marketing",
     description: "Data-driven campaigns across Google Ads, Meta, and LinkedIn that generate qualified leads at 60% lower cost than traditional agencies. Real-time dashboard tracking and weekly optimization calls included.",
     features: ["Paid Advertising", "Social Media", "Email Marketing", "Analytics & Reporting"],
     projects: [
-      { title: "Lead Gen Campaign", description: "Generated 500+ qualified leads per month at $12 CPL.", image: digitalMarketingImg },
-      { title: "Brand Awareness", description: "Increased brand recognition by 200% in target market.", image: digitalMarketingImg },
-      { title: "Retargeting Strategy", description: "Recovered 35% of abandoned carts through smart retargeting.", image: digitalMarketingImg },
-      { title: "Social Media Growth", description: "Grew social following by 10x with engaged audience.", image: digitalMarketingImg }
+      { title: "Lead Gen Campaign", description: "Generated 500+ qualified leads per month at $12 CPL.", image: "/placeholder.svg" },
+      { title: "Brand Awareness", description: "Increased brand recognition by 200% in target market.", image: "/placeholder.svg" },
+      { title: "Retargeting Strategy", description: "Recovered 35% of abandoned carts through smart retargeting.", image: "/placeholder.svg" },
+      { title: "Social Media Growth", description: "Grew social following by 10x with engaged audience.", image: "/placeholder.svg" }
     ]
   },
   {
-    image: aiAutomationImg,
     title: "AI Powered Automations",
     description: "Custom AI workflows that handle repetitive tasks automatically—from lead qualification to customer onboarding to data entry. Save 15-20 hours per employee per week while eliminating human error.",
     features: ["Workflow Automation", "AI Chatbots", "Lead Scoring", "Process Optimization"],
     projects: [
-      { title: "Customer Onboarding", description: "Reduced onboarding time from 6 hours to 45 minutes.", image: aiAutomationImg },
-      { title: "Lead Qualification Bot", description: "AI that qualifies leads 24/7 with 95% accuracy.", image: aiAutomationImg },
-      { title: "Data Entry Automation", description: "Eliminated manual data entry saving 100+ hours monthly.", image: aiAutomationImg },
-      { title: "Support Automation", description: "AI chatbot handling 70% of support tickets autonomously.", image: aiAutomationImg }
+      { title: "Customer Onboarding", description: "Reduced onboarding time from 6 hours to 45 minutes.", image: "/placeholder.svg" },
+      { title: "Lead Qualification Bot", description: "AI that qualifies leads 24/7 with 95% accuracy.", image: "/placeholder.svg" },
+      { title: "Data Entry Automation", description: "Eliminated manual data entry saving 100+ hours monthly.", image: "/placeholder.svg" },
+      { title: "Support Automation", description: "AI chatbot handling 70% of support tickets autonomously.", image: "/placeholder.svg" }
     ]
   },
   {
-    image: integrationImg,
     title: "Integrated Solutions",
     description: "Connect all your tools into one unified system where data flows automatically between your CRM, marketing platform, website, and analytics. Get a single source of truth for your business metrics.",
     features: ["Multi-Channel Strategy", "Unified Analytics", "Cross-Platform Integration", "Holistic Optimization"],
     projects: [
-      { title: "CRM Integration", description: "Connected 12 tools into unified system with real-time sync.", image: integrationImg },
-      { title: "Analytics Dashboard", description: "Single dashboard showing all business metrics live.", image: integrationImg },
-      { title: "Marketing Automation", description: "Unified marketing stack that increased efficiency by 60%.", image: integrationImg },
-      { title: "Data Pipeline", description: "Custom data pipeline processing 1M+ records daily.", image: integrationImg }
+      { title: "CRM Integration", description: "Connected 12 tools into unified system with real-time sync.", image: "/placeholder.svg" },
+      { title: "Analytics Dashboard", description: "Single dashboard showing all business metrics live.", image: "/placeholder.svg" },
+      { title: "Marketing Automation", description: "Unified marketing stack that increased efficiency by 60%.", image: "/placeholder.svg" },
+      { title: "Data Pipeline", description: "Custom data pipeline processing 1M+ records daily.", image: "/placeholder.svg" }
     ]
   },
   {
-    image: customSolutionsImg,
     title: "Custom Solutions",
     description: "Unique challenges need unique solutions. We design and build bespoke automation systems, custom web applications, and specialized integrations that solve problems off-the-shelf software can't touch.",
     features: ["Custom Development", "Bespoke Automations", "Specialized Integrations", "Unique Workflows"],
     projects: [
-      { title: "Industry-Specific Tool", description: "Built custom software that became client's competitive edge.", image: customSolutionsImg },
-      { title: "Proprietary System", description: "Developed unique automation system saving $500K annually.", image: customSolutionsImg },
-      { title: "Custom Integration", description: "Connected legacy systems with modern tools seamlessly.", image: customSolutionsImg },
-      { title: "Bespoke Application", description: "Created tailored solution for unique business requirements.", image: customSolutionsImg }
+      { title: "Industry-Specific Tool", description: "Built custom software that became client's competitive edge.", image: "/placeholder.svg" },
+      { title: "Proprietary System", description: "Developed unique automation system saving $500K annually.", image: "/placeholder.svg" },
+      { title: "Custom Integration", description: "Connected legacy systems with modern tools seamlessly.", image: "/placeholder.svg" },
+      { title: "Bespoke Application", description: "Created tailored solution for unique business requirements.", image: "/placeholder.svg" }
     ]
   }
+];
+
+const heroChecklist = [
+  "No obligation, no pressure",
+  "30-minute strategy session",
+  "Custom roadmap included",
+  "Same-day response guaranteed"
 ];
 
 const processSteps = [
@@ -180,6 +167,7 @@ const useFadeInOnScroll = () => {
 const CoreServices = () => {
   const [currentTestimonial, setCurrentTestimonial] = useState(0);
   const [selectedService, setSelectedService] = useState<typeof services[0] | null>(null);
+  const [isCalendlyOpen, setIsCalendlyOpen] = useState(false);
   const socialProofRef = useFadeInOnScroll();
 
   const nextTestimonial = () => {
@@ -202,31 +190,27 @@ const CoreServices = () => {
               We build intelligent automation systems that cut operational costs by{" "}
               <span className="gradient-text">40%</span> while scaling your revenue—without hiring more staff
             </h1>
-            <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto">
+            <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto mb-8">
               Comprehensive solutions combining AI automation, web development, SEO, and digital marketing 
               to transform growing businesses into industry leaders
             </p>
-          </div>
-        </div>
-      </section>
-
-      {/* Flow Steps Bar */}
-      <section className="py-8 md:py-12 bg-muted/50 border-y border-border/50">
-        <div className="container mx-auto px-6">
-          <div className="flex flex-wrap items-center justify-center gap-4 md:gap-8">
-            {flowSteps.map((step, index) => (
-              <div key={step.label} className="flex items-center gap-4">
-                <div className="flex flex-col items-center gap-2">
-                  <div className="p-3 rounded-full bg-gradient-to-br from-primary/10 to-accent/10">
-                    <step.icon className="w-6 h-6 text-primary" />
-                  </div>
-                  <span className="text-sm font-medium text-foreground">{step.label}</span>
+            
+            <Button 
+              size="lg" 
+              className="mb-8"
+              onClick={() => setIsCalendlyOpen(true)}
+            >
+              Schedule Your Free Consultation
+            </Button>
+            
+            <div className="grid grid-cols-2 gap-3 max-w-md mx-auto">
+              {heroChecklist.map((item, index) => (
+                <div key={index} className="flex items-center gap-2 text-sm text-muted-foreground">
+                  <Check className="w-4 h-4 text-primary flex-shrink-0" />
+                  {item}
                 </div>
-                {index < flowSteps.length - 1 && (
-                  <div className="hidden md:block w-12 h-px bg-border" />
-                )}
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
         </div>
       </section>
@@ -247,37 +231,25 @@ const CoreServices = () => {
             {services.map((service, index) => (
               <div 
                 key={service.title}
-                className="bg-card rounded-2xl border border-border/50 hover:border-primary/30 transition-all duration-300 hover:shadow-xl hover:-translate-y-1 flex flex-col group overflow-hidden"
+                className="bg-card rounded-2xl border border-border/50 hover:border-primary/30 transition-all duration-300 hover:shadow-xl hover:-translate-y-1 flex flex-col group cursor-pointer p-8"
                 style={{ animationDelay: `${index * 0.1}s` }}
+                onClick={() => setSelectedService(service)}
               >
-                <div className="aspect-video w-full overflow-hidden">
-                  <img 
-                    src={service.image} 
-                    alt={service.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                  />
-                </div>
-                <div className="p-8 flex flex-col flex-grow">
-                  <h3 className="text-2xl font-bold mb-3">{service.title}</h3>
-                  <p className="text-muted-foreground leading-relaxed mb-5 text-sm">{service.description}</p>
-                  
-                  <ul className="space-y-2 mb-5">
-                    {service.features.map((feature) => (
-                      <li key={feature} className="flex items-center gap-2 text-sm text-muted-foreground">
-                        <CheckCircle className="w-4 h-4 text-primary flex-shrink-0" />
-                        {feature}
-                      </li>
-                    ))}
-                  </ul>
-                  
-                  <Button 
-                    variant="outline" 
-                    className="w-full mt-auto group-hover:bg-primary group-hover:text-primary-foreground transition-all duration-300"
-                    onClick={() => setSelectedService(service)}
-                  >
-                    View more
-                  </Button>
-                </div>
+                <h3 className="text-2xl font-bold mb-3">{service.title}</h3>
+                <p className="text-muted-foreground leading-relaxed mb-5 text-sm">{service.description}</p>
+                
+                <ul className="space-y-2 mb-5">
+                  {service.features.map((feature) => (
+                    <li key={feature} className="flex items-center gap-2 text-sm text-muted-foreground">
+                      <CheckCircle className="w-4 h-4 text-primary flex-shrink-0" />
+                      {feature}
+                    </li>
+                  ))}
+                </ul>
+                
+                <span className="text-primary font-medium mt-auto group-hover:underline">
+                  View more →
+                </span>
               </div>
             ))}
           </div>
@@ -455,6 +427,12 @@ const CoreServices = () => {
         isOpen={!!selectedService}
         onClose={() => setSelectedService(null)}
         service={selectedService}
+      />
+
+      {/* Calendly Modal */}
+      <CalendlyModal 
+        isOpen={isCalendlyOpen}
+        onClose={() => setIsCalendlyOpen(false)}
       />
     </div>
   );
