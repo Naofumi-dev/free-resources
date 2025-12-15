@@ -20,9 +20,6 @@ const Footer = () => {
     <footer className="bg-muted/30 border-t border-border/50">
       {/* CTA Section */}
       <div className="relative overflow-hidden">
-        {/* Siri Orb as background */}
-        <SiriOrb />
-        
         <div className="container mx-auto px-6 py-20 md:py-28 relative z-10">
           <div className="max-w-2xl mx-auto text-center">
             <h2 className="text-3xl md:text-4xl font-bold mb-4">Ready to Transform Your Business?</h2>
@@ -37,7 +34,10 @@ const Footer = () => {
             {/* Trust Indicators */}
             <div className="grid grid-cols-2 gap-3 max-w-md mx-auto">
               {trustIndicators.map((indicator, index) => (
-                <div key={index} className="flex items-center gap-2 text-sm text-muted-foreground justify-center md:justify-start">
+                <div
+                  key={index}
+                  className="flex items-center gap-2 text-sm text-muted-foreground justify-center md:justify-start"
+                >
                   <Check className="w-4 h-4 text-primary flex-shrink-0" />
                   {indicator}
                 </div>
