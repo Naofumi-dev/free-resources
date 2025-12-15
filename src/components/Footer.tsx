@@ -19,15 +19,15 @@ const Footer = () => {
   return (
     <footer className="bg-muted/30 border-t border-border/50">
       {/* CTA Section */}
-      <div className="relative overflow-hidden">
+      <div className="relative overflow-hidden bg-gradient-animated">
         <div className="container mx-auto px-6 py-20 md:py-28 relative z-10">
           <div className="max-w-2xl mx-auto text-center">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">Ready to Transform Your Business?</h2>
-            <p className="text-lg text-muted-foreground mb-8">
+            <h2 className="text-3xl md:text-4xl font-bold mb-4 text-white">Ready to Transform Your Business?</h2>
+            <p className="text-lg text-white/80 mb-8">
               Let's discuss how our services can help you scale faster and work smarter
             </p>
 
-            <Button size="lg" className="mb-8" onClick={() => setIsCalendlyOpen(true)}>
+            <Button size="lg" className="mb-8 bg-white text-primary hover:bg-white/90" onClick={() => setIsCalendlyOpen(true)}>
               Schedule Your Free Consultation
             </Button>
 
@@ -36,15 +36,26 @@ const Footer = () => {
               {trustIndicators.map((indicator, index) => (
                 <div
                   key={index}
-                  className="flex items-center gap-2 text-sm text-muted-foreground justify-center md:justify-start"
+                  className="flex items-center gap-2 text-sm text-white/80 justify-center md:justify-start"
                 >
-                  <Check className="w-4 h-4 text-primary flex-shrink-0" />
+                  <Check className="w-4 h-4 text-white flex-shrink-0" />
                   {indicator}
                 </div>
               ))}
             </div>
           </div>
         </div>
+        <style>{`
+          .bg-gradient-animated {
+            background: linear-gradient(135deg, hsl(225 100% 50%), hsl(354 52% 65%));
+            background-size: 200% 200%;
+            animation: gradientShift 6s ease-in-out infinite;
+          }
+          @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+          }
+        `}</style>
       </div>
 
       {/* Footer Links */}
