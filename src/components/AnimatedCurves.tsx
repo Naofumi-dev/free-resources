@@ -125,22 +125,22 @@ const AnimatedCurves = () => {
         <circle cx="600" cy="300" r="400" fill="url(#depthGradient)" className="animate-pulse-slow" />
 
         {/* Top flowing wave group */}
-        <g className="animate-flow-1">{generateFlowingCurves(80, 25, 0)}</g>
+        <g className="animate-flow-left-to-right-1">{generateFlowingCurves(80, 25, 0)}</g>
 
         {/* Upper intersecting waves */}
-        <g className="animate-flow-2">{generateIntersectingWaves(150, 20, 1)}</g>
+        <g className="animate-flow-left-to-right-2">{generateIntersectingWaves(150, 20, 1)}</g>
 
         {/* Dense center bundle - main focal point */}
-        <g className="animate-flow-3">{generateCenterBundle()}</g>
+        <g className="animate-flow-left-to-right-3">{generateCenterBundle()}</g>
 
         {/* Lower intersecting waves */}
-        <g className="animate-flow-4">{generateIntersectingWaves(350, 18, -1)}</g>
+        <g className="animate-flow-left-to-right-4">{generateIntersectingWaves(350, 18, -1)}</g>
 
         {/* Bottom flowing curves */}
-        <g className="animate-flow-5">{generateFlowingCurves(450, 20, 100)}</g>
+        <g className="animate-flow-left-to-right-5">{generateFlowingCurves(450, 20, 100)}</g>
 
         {/* Additional accent curves for depth */}
-        <g className="animate-flow-6">
+        <g className="animate-flow-left-to-right-6">
           {Array.from({ length: 15 }, (_, i) => (
             <path
               key={`accent-${i}`}
@@ -158,66 +158,57 @@ const AnimatedCurves = () => {
       </svg>
 
       <style>{`
-        @keyframes flow1 {
-          0%, 100% {
-            transform: translateX(0) translateY(0);
+        @keyframes flowLeftToRight1 {
+          0% {
+            transform: translateX(-100%);
           }
-          25% {
-            transform: translateX(8px) translateY(-4px);
-          }
-          75% {
-            transform: translateX(-8px) translateY(4px);
+          100% {
+            transform: translateX(100%);
           }
         }
 
-        @keyframes flow2 {
-          0%, 100% {
-            transform: translateX(0) translateY(0);
+        @keyframes flowLeftToRight2 {
+          0% {
+            transform: translateX(-100%);
           }
-          33% {
-            transform: translateX(-10px) translateY(6px);
-          }
-          66% {
-            transform: translateX(10px) translateY(-6px);
+          100% {
+            transform: translateX(100%);
           }
         }
 
-        @keyframes flow3 {
-          0%, 100% {
-            transform: translateX(0) translateY(0) scale(1);
+        @keyframes flowLeftToRight3 {
+          0% {
+            transform: translateX(-100%);
           }
-          50% {
-            transform: translateX(5px) translateY(-3px) scale(1.02);
-          }
-        }
-
-        @keyframes flow4 {
-          0%, 100% {
-            transform: translateX(0) translateY(0);
-          }
-          40% {
-            transform: translateX(12px) translateY(5px);
-          }
-          80% {
-            transform: translateX(-8px) translateY(-5px);
+          100% {
+            transform: translateX(100%);
           }
         }
 
-        @keyframes flow5 {
-          0%, 100% {
-            transform: translateX(0) translateY(0);
+        @keyframes flowLeftToRight4 {
+          0% {
+            transform: translateX(-100%);
           }
-          50% {
-            transform: translateX(-15px) translateY(-8px);
+          100% {
+            transform: translateX(100%);
           }
         }
 
-        @keyframes flow6 {
-          0%, 100% {
-            transform: translateY(0) rotate(0deg);
+        @keyframes flowLeftToRight5 {
+          0% {
+            transform: translateX(-100%);
           }
-          50% {
-            transform: translateY(-10px) rotate(0.5deg);
+          100% {
+            transform: translateX(100%);
+          }
+        }
+
+        @keyframes flowLeftToRight6 {
+          0% {
+            transform: translateX(-100%);
+          }
+          100% {
+            transform: translateX(100%);
           }
         }
 
@@ -232,33 +223,33 @@ const AnimatedCurves = () => {
           }
         }
 
-        .animate-flow-1 {
-          animation: flow1 20s ease-in-out infinite;
+        .animate-flow-left-to-right-1 {
+          animation: flowLeftToRight1 25s linear infinite;
         }
 
-        .animate-flow-2 {
-          animation: flow2 16s ease-in-out infinite;
-          animation-delay: -3s;
-        }
-
-        .animate-flow-3 {
-          animation: flow3 25s ease-in-out infinite;
+        .animate-flow-left-to-right-2 {
+          animation: flowLeftToRight2 20s linear infinite;
           animation-delay: -5s;
         }
 
-        .animate-flow-4 {
-          animation: flow4 18s ease-in-out infinite;
-          animation-delay: -7s;
+        .animate-flow-left-to-right-3 {
+          animation: flowLeftToRight3 30s linear infinite;
+          animation-delay: -10s;
         }
 
-        .animate-flow-5 {
-          animation: flow5 22s ease-in-out infinite;
-          animation-delay: -2s;
+        .animate-flow-left-to-right-4 {
+          animation: flowLeftToRight4 22s linear infinite;
+          animation-delay: -8s;
         }
 
-        .animate-flow-6 {
-          animation: flow6 14s ease-in-out infinite;
-          animation-delay: -4s;
+        .animate-flow-left-to-right-5 {
+          animation: flowLeftToRight5 28s linear infinite;
+          animation-delay: -3s;
+        }
+
+        .animate-flow-left-to-right-6 {
+          animation: flowLeftToRight6 18s linear infinite;
+          animation-delay: -6s;
         }
 
         .animate-pulse-slow {
