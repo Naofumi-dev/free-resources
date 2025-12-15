@@ -1,185 +1,268 @@
+import React from "react";
+
 const AnimatedCurves = () => {
-  // Generate multiple parallel curves
-  const generateCurves = (baseY: number, count: number, direction: 'up' | 'down' = 'down') => {
+  // Generate smooth flowing curves similar to the reference image
+  const generateFlowingCurves = (startY: number, count: number, offset: number = 0) => {
     const curves = [];
     for (let i = 0; i < count; i++) {
-      const yOffset = direction === 'down' ? i * 8 : -i * 8;
-      const opacity = 1 - (i / count) * 0.6;
+      const yPos = startY + i * 3;
+      const amplitude = 40 + Math.sin(i * 0.3) * 20;
+      const frequency = 400 + i * 10;
+      const opacity = 0.15 - (i / count) * 0.08;
+
       curves.push(
         <path
-          key={`curve-${baseY}-${i}`}
-          d={`M-100,${baseY + yOffset} Q200,${baseY + yOffset + (direction === 'down' ? -80 : 80)} 400,${baseY + yOffset + (direction === 'down' ? 20 : -20)} T800,${baseY + yOffset + (direction === 'down' ? -40 : 40)} T1300,${baseY + yOffset + (direction === 'down' ? 30 : -30)}`}
+          key={`flow-${startY}-${i}`}
+          d={`M-100,${yPos} 
+              Q${frequency * 0.25},${yPos - amplitude} ${frequency * 0.5},${yPos} 
+              T${frequency * 1},${yPos} 
+              T${frequency * 1.5},${yPos} 
+              T${frequency * 2},${yPos}
+              T${frequency * 2.5},${yPos}`}
           fill="none"
-          stroke="url(#curveGradient)"
-          strokeWidth="0.8"
-          opacity={opacity * 0.4}
-        />
+          stroke="url(#gradient1)"
+          strokeWidth="1.2"
+          opacity={opacity}
+          strokeLinecap="round"
+        />,
       );
     }
     return curves;
   };
 
+  // Generate intersecting wave groups
+  const generateIntersectingWaves = (baseY: number, count: number, direction: number = 1) => {
+    const waves = [];
+    for (let i = 0; i < count; i++) {
+      const yOffset = baseY + i * 4;
+      const controlPoint1Y = yOffset + direction * 60 * Math.sin(i * 0.2);
+      const controlPoint2Y = yOffset - direction * 40 * Math.cos(i * 0.3);
+      const opacity = 0.12 - (i / count) * 0.06;
+
+      waves.push(
+        <path
+          key={`intersect-${baseY}-${i}`}
+          d={`M-50,${yOffset} 
+              C200,${controlPoint1Y} 400,${controlPoint2Y} 600,${yOffset}
+              S800,${controlPoint1Y} 1000,${yOffset}
+              S1200,${controlPoint2Y} 1400,${yOffset}`}
+          fill="none"
+          stroke={i % 2 === 0 ? "url(#gradient2)" : "url(#gradient3)"}
+          strokeWidth="0.8"
+          opacity={opacity}
+          strokeLinecap="round"
+        />,
+      );
+    }
+    return waves;
+  };
+
+  // Generate dense center bundle similar to reference image
+  const generateCenterBundle = () => {
+    const lines = [];
+    for (let i = 0; i < 40; i++) {
+      const yBase = 250 + Math.sin(i * 0.15) * 50;
+      const xOffset = i * 2;
+      const amplitude = 30 + Math.cos(i * 0.2) * 15;
+      const opacity = 0.08 + (Math.sin(i * 0.5) + 1) * 0.04;
+
+      lines.push(
+        <path
+          key={`bundle-${i}`}
+          d={`M${-100 + xOffset},${yBase} 
+              Q${250 + xOffset},${yBase - amplitude} ${500 + xOffset},${yBase}
+              T${1000 + xOffset},${yBase}
+              T${1400 + xOffset},${yBase + amplitude * 0.5}`}
+          fill="none"
+          stroke={i % 3 === 0 ? "url(#gradient1)" : i % 3 === 1 ? "url(#gradient2)" : "url(#gradient3)"}
+          strokeWidth="0.6"
+          opacity={opacity}
+          strokeLinecap="round"
+        />,
+      );
+    }
+    return lines;
+  };
+
   return (
     <div className="absolute inset-0 overflow-hidden pointer-events-none">
       <svg
-        className="absolute w-full h-full animate-wave-flow"
+        className="absolute w-full h-full"
         viewBox="0 0 1200 600"
         preserveAspectRatio="xMidYMid slice"
         xmlns="http://www.w3.org/2000/svg"
       >
         <defs>
-          <linearGradient id="curveGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="hsl(225 100% 50%)" stopOpacity="0.6" />
-            <stop offset="100%" stopColor="hsl(354 52% 65%)" stopOpacity="0.6" />
+          {/* Subtle blue to purple gradient */}
+          <linearGradient id="gradient1" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stopColor="hsl(220, 70%, 60%)" stopOpacity="0.6" />
+            <stop offset="50%" stopColor="hsl(250, 60%, 65%)" stopOpacity="0.5" />
+            <stop offset="100%" stopColor="hsl(280, 55%, 70%)" stopOpacity="0.4" />
           </linearGradient>
-          <linearGradient id="curveGradient2" x1="100%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stopColor="hsl(354 52% 65%)" stopOpacity="0.5" />
-            <stop offset="100%" stopColor="hsl(225 100% 50%)" stopOpacity="0.5" />
+
+          {/* Pink to orange gradient */}
+          <linearGradient id="gradient2" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stopColor="hsl(340, 60%, 70%)" stopOpacity="0.5" />
+            <stop offset="50%" stopColor="hsl(10, 70%, 65%)" stopOpacity="0.4" />
+            <stop offset="100%" stopColor="hsl(30, 60%, 60%)" stopOpacity="0.4" />
           </linearGradient>
+
+          {/* Teal to blue gradient */}
+          <linearGradient id="gradient3" x1="100%" y1="0%" x2="0%" y2="0%">
+            <stop offset="0%" stopColor="hsl(190, 60%, 60%)" stopOpacity="0.5" />
+            <stop offset="50%" stopColor="hsl(210, 65%, 65%)" stopOpacity="0.4" />
+            <stop offset="100%" stopColor="hsl(230, 60%, 70%)" stopOpacity="0.4" />
+          </linearGradient>
+
+          {/* Radial gradient for depth */}
+          <radialGradient id="depthGradient" cx="50%" cy="50%">
+            <stop offset="0%" stopColor="hsl(220, 60%, 70%)" stopOpacity="0.2" />
+            <stop offset="100%" stopColor="hsl(220, 60%, 70%)" stopOpacity="0" />
+          </radialGradient>
         </defs>
 
-        {/* First wave group - flowing from left */}
-        <g className="animate-curve-group-1">
+        {/* Background depth layer */}
+        <circle cx="600" cy="300" r="400" fill="url(#depthGradient)" className="animate-pulse-slow" />
+
+        {/* Top flowing wave group */}
+        <g className="animate-flow-1">{generateFlowingCurves(80, 25, 0)}</g>
+
+        {/* Upper intersecting waves */}
+        <g className="animate-flow-2">{generateIntersectingWaves(150, 20, 1)}</g>
+
+        {/* Dense center bundle - main focal point */}
+        <g className="animate-flow-3">{generateCenterBundle()}</g>
+
+        {/* Lower intersecting waves */}
+        <g className="animate-flow-4">{generateIntersectingWaves(350, 18, -1)}</g>
+
+        {/* Bottom flowing curves */}
+        <g className="animate-flow-5">{generateFlowingCurves(450, 20, 100)}</g>
+
+        {/* Additional accent curves for depth */}
+        <g className="animate-flow-6">
           {Array.from({ length: 15 }, (_, i) => (
             <path
-              key={`wave1-${i}`}
-              d={`M-100,${180 + i * 6} Q150,${120 + i * 6} 350,${200 + i * 6} T700,${150 + i * 6} T1100,${220 + i * 6} T1400,${160 + i * 6}`}
+              key={`accent-${i}`}
+              d={`M${i * 80},${100 + i * 20} 
+                  Q${300 + i * 40},${50 + i * 25} ${600 + i * 30},${120 + i * 18}
+                  T${1200},${80 + i * 22}`}
               fill="none"
-              stroke="url(#curveGradient)"
-              strokeWidth="0.6"
-              opacity={0.15 + (i % 3) * 0.1}
-            />
-          ))}
-        </g>
-
-        {/* Second wave group - crossing wave */}
-        <g className="animate-curve-group-2">
-          {Array.from({ length: 12 }, (_, i) => (
-            <path
-              key={`wave2-${i}`}
-              d={`M-50,${350 + i * 7} Q200,${280 + i * 7} 450,${380 + i * 7} T850,${300 + i * 7} T1250,${400 + i * 7}`}
-              fill="none"
-              stroke="url(#curveGradient2)"
+              stroke="url(#gradient1)"
               strokeWidth="0.5"
-              opacity={0.12 + (i % 4) * 0.08}
-            />
-          ))}
-        </g>
-
-        {/* Third wave group - subtle top accent */}
-        <g className="animate-curve-group-3">
-          {Array.from({ length: 8 }, (_, i) => (
-            <path
-              key={`wave3-${i}`}
-              d={`M0,${80 + i * 5} Q250,${130 + i * 5} 500,${60 + i * 5} T900,${110 + i * 5} T1200,${70 + i * 5}`}
-              fill="none"
-              stroke="url(#curveGradient)"
-              strokeWidth="0.4"
-              opacity={0.08 + (i % 2) * 0.06}
-            />
-          ))}
-        </g>
-
-        {/* Dense center intersection */}
-        <g className="animate-curve-group-4">
-          {Array.from({ length: 20 }, (_, i) => (
-            <path
-              key={`center-${i}`}
-              d={`M${-50 + i * 3},${250 + Math.sin(i * 0.5) * 30} Q${300 + i * 5},${200 + Math.cos(i * 0.3) * 50} ${600 + i * 3},${280 + Math.sin(i * 0.4) * 40} T${1000 + i * 2},${230 + Math.cos(i * 0.6) * 30} T1350,${260 + i * 2}`}
-              fill="none"
-              stroke={i % 2 === 0 ? "url(#curveGradient)" : "url(#curveGradient2)"}
-              strokeWidth="0.5"
-              opacity={0.1 + (i % 5) * 0.05}
-            />
-          ))}
-        </g>
-
-        {/* Bottom flowing lines */}
-        <g className="animate-curve-group-5">
-          {Array.from({ length: 10 }, (_, i) => (
-            <path
-              key={`bottom-${i}`}
-              d={`M-100,${450 + i * 8} Q200,${500 + i * 8} 450,${430 + i * 8} T850,${480 + i * 8} T1300,${440 + i * 8}`}
-              fill="none"
-              stroke="url(#curveGradient2)"
-              strokeWidth="0.4"
-              opacity={0.08 + (i % 3) * 0.05}
+              opacity={0.06}
+              strokeLinecap="round"
             />
           ))}
         </g>
       </svg>
 
       <style>{`
-        @keyframes curveGroup1 {
+        @keyframes flow1 {
           0%, 100% {
             transform: translateX(0) translateY(0);
-          }
-          50% {
-            transform: translateX(15px) translateY(-8px);
-          }
-        }
-
-        @keyframes curveGroup2 {
-          0%, 100% {
-            transform: translateX(0) translateY(0);
-          }
-          50% {
-            transform: translateX(-20px) translateY(10px);
-          }
-        }
-
-        @keyframes curveGroup3 {
-          0%, 100% {
-            transform: translateX(0) translateY(0);
-          }
-          50% {
-            transform: translateX(10px) translateY(5px);
-          }
-        }
-
-        @keyframes curveGroup4 {
-          0%, 100% {
-            transform: translateX(0) translateY(0) rotate(0deg);
           }
           25% {
-            transform: translateX(5px) translateY(-3px) rotate(0.5deg);
+            transform: translateX(8px) translateY(-4px);
           }
           75% {
-            transform: translateX(-5px) translateY(3px) rotate(-0.5deg);
+            transform: translateX(-8px) translateY(4px);
           }
         }
 
-        @keyframes curveGroup5 {
+        @keyframes flow2 {
+          0%, 100% {
+            transform: translateX(0) translateY(0);
+          }
+          33% {
+            transform: translateX(-10px) translateY(6px);
+          }
+          66% {
+            transform: translateX(10px) translateY(-6px);
+          }
+        }
+
+        @keyframes flow3 {
+          0%, 100% {
+            transform: translateX(0) translateY(0) scale(1);
+          }
+          50% {
+            transform: translateX(5px) translateY(-3px) scale(1.02);
+          }
+        }
+
+        @keyframes flow4 {
+          0%, 100% {
+            transform: translateX(0) translateY(0);
+          }
+          40% {
+            transform: translateX(12px) translateY(5px);
+          }
+          80% {
+            transform: translateX(-8px) translateY(-5px);
+          }
+        }
+
+        @keyframes flow5 {
           0%, 100% {
             transform: translateX(0) translateY(0);
           }
           50% {
-            transform: translateX(-10px) translateY(-5px);
+            transform: translateX(-15px) translateY(-8px);
           }
         }
 
-        .animate-curve-group-1 {
-          animation: curveGroup1 15s ease-in-out infinite;
+        @keyframes flow6 {
+          0%, 100% {
+            transform: translateY(0) rotate(0deg);
+          }
+          50% {
+            transform: translateY(-10px) rotate(0.5deg);
+          }
         }
 
-        .animate-curve-group-2 {
-          animation: curveGroup2 18s ease-in-out infinite;
-          animation-delay: -4s;
+        @keyframes pulseSlow {
+          0%, 100% {
+            opacity: 0.3;
+            transform: scale(1);
+          }
+          50% {
+            opacity: 0.5;
+            transform: scale(1.1);
+          }
         }
 
-        .animate-curve-group-3 {
-          animation: curveGroup3 12s ease-in-out infinite;
+        .animate-flow-1 {
+          animation: flow1 20s ease-in-out infinite;
+        }
+
+        .animate-flow-2 {
+          animation: flow2 16s ease-in-out infinite;
+          animation-delay: -3s;
+        }
+
+        .animate-flow-3 {
+          animation: flow3 25s ease-in-out infinite;
+          animation-delay: -5s;
+        }
+
+        .animate-flow-4 {
+          animation: flow4 18s ease-in-out infinite;
+          animation-delay: -7s;
+        }
+
+        .animate-flow-5 {
+          animation: flow5 22s ease-in-out infinite;
           animation-delay: -2s;
         }
 
-        .animate-curve-group-4 {
-          animation: curveGroup4 20s ease-in-out infinite;
-          animation-delay: -6s;
+        .animate-flow-6 {
+          animation: flow6 14s ease-in-out infinite;
+          animation-delay: -4s;
         }
 
-        .animate-curve-group-5 {
-          animation: curveGroup5 14s ease-in-out infinite;
-          animation-delay: -3s;
+        .animate-pulse-slow {
+          animation: pulseSlow 30s ease-in-out infinite;
         }
       `}</style>
     </div>
