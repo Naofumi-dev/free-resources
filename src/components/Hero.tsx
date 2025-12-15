@@ -3,7 +3,7 @@ import AnimatedCurves from "@/components/AnimatedCurves";
 
 const Hero = () => {
   return (
-    <section className="relative min-h-[90vh] flex items-center justify-center overflow-hidden bg-background">
+    <section className="relative min-h-[90vh] flex items-center justify-center overflow-hidden">
       <AnimatedCurves />
 
       {/* Content */}
