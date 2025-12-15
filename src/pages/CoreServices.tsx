@@ -315,8 +315,8 @@ const CoreServices = () => {
 
             <div className="grid grid-cols-2 gap-3 max-w-md mx-auto">
               {heroChecklist.map((item, index) => (
-                <div key={index} className="flex items-center gap-2 text-sm text-muted-foreground">
-                  <Check className="w-4 h-4 text-primary flex-shrink-0 text-start" />
+                <div key={index} className="flex items-center gap-2 text-sm text-muted-foreground text-start">
+                  <Check className="w-4 h-4 text-primary flex-shrink-0" />
                   {item}
                 </div>
               ))}
