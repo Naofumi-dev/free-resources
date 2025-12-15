@@ -19,8 +19,8 @@ const AnimatedCurves = () => {
               Q${wavelength * 0.75},${yPos + amplitude * Math.sin(phase)} ${wavelength},${yPos}
               Q${wavelength * 1.25},${yPos - amplitude * Math.sin(phase)} ${wavelength * 1.5},${yPos}
               Q${wavelength * 1.75},${yPos + amplitude * Math.sin(phase)} ${wavelength * 2},${yPos}
-              Q${wavelength * 1.5},${yPos - amplitude * Math.sin(phase)} ${wavelength * 2.5},${yPos}
-              Q${wavelength * 1.25},${yPos + amplitude * Math.sin(phase)} ${wavelength * 3},${yPos}`}
+              Q${wavelength * 2.25},${yPos - amplitude * Math.sin(phase)} ${wavelength * 2.5},${yPos}
+              Q${wavelength * 2.75},${yPos + amplitude * Math.sin(phase)} ${wavelength * 3},${yPos}`}
           fill="none"
           stroke="url(#gradient1)"
           strokeWidth="1.2"
