@@ -6,7 +6,7 @@ const Footer = () => {
   return (
     <footer className="bg-muted/30 border-t border-border/50">
       <div className="container mx-auto px-6 py-16">
-        <div className="border-t border-border/50 pt-8 mt-12">
+        <div className="">
           <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
             {/* Brand Column */}
             <div className="flex flex-col gap-4">
