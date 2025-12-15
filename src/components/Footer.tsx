@@ -6,19 +6,6 @@ const Footer = () => {
   return (
     <footer className="bg-muted/30 border-t border-border/50">
       <div className="container mx-auto px-6 py-16">
-        {/* Rhetorical Question Section */}
-        <div className="text-center mb-12 max-w-3xl mx-auto">
-          <h3 className="text-3xl md:text-4xl font-bold mb-6">
-            How much could you grow if <span className="gradient-text">40% of your manual work</span> disappeared?
-          </h3>
-          <p className="text-muted-foreground text-lg mb-8">
-            Let's simplify your operations and unlock your next level of growth.
-          </p>
-          <Button variant="hero" size="lg" className="text-lg px-12" asChild>
-            <a href="#contact">Let's Talk About Your Business</a>
-          </Button>
-        </div>
-
         <div className="border-t border-border/50 pt-8 mt-12">
           <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
             {/* Brand Column */}
