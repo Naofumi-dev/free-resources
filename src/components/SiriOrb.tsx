@@ -1,70 +1,110 @@
+import React from "react";
+
 const SiriOrb = ({ className = "" }: { className?: string }) => {
   return (
-    <div className={`absolute inset-0 flex items-center justify-center pointer-events-none overflow-hidden ${className}`}>
-      {/* Large background glow */}
-      <div className="absolute w-[500px] h-[500px] md:w-[600px] md:h-[600px]">
-        {/* Outer dark sphere shadow */}
-        <div className="absolute inset-0 rounded-full bg-gradient-to-br from-slate-900/20 via-transparent to-slate-900/10 blur-3xl animate-orb-breathe" />
-        
+    <div
+      className={`absolute inset-0 flex items-center justify-center pointer-events-none overflow-hidden ${className}`}
+    >
+      {/* Large background glow adapted for white background */}
+      <div className="absolute w-[500px] h-[500px] md:w-[700px] md:h-[700px]">
+        {/* Outer soft shadow for depth on white */}
+        <div className="absolute inset-0 rounded-full bg-gradient-to-br from-slate-200/40 via-transparent to-slate-300/30 blur-3xl animate-orb-breathe" />
+
         {/* Main orb container */}
-        <div className="absolute inset-[15%] rounded-full overflow-hidden">
-          {/* Deep background layer */}
-          <div className="absolute inset-0 bg-gradient-to-br from-rose-900/40 via-purple-900/30 to-slate-900/40" />
-          
-          {/* Red/pink petal shapes */}
+        <div className="absolute inset-[15%] rounded-full overflow-hidden backdrop-blur-sm">
+          {/* Deep background layer - adjusted for white bg */}
+          <div className="absolute inset-0 bg-gradient-to-br from-rose-100/60 via-purple-100/50 to-blue-50/60" />
+
+          {/* Red/pink petal shapes - more vibrant for white bg */}
           <div className="absolute inset-0 animate-petal-rotate">
-            <div className="absolute top-[10%] left-[20%] w-[60%] h-[70%] bg-gradient-to-br from-rose-500/50 via-pink-600/40 to-transparent rounded-full blur-xl transform -rotate-12" />
-            <div className="absolute top-[15%] right-[15%] w-[50%] h-[60%] bg-gradient-to-bl from-red-500/40 via-rose-600/30 to-transparent rounded-full blur-xl transform rotate-45" />
+            <div className="absolute top-[10%] left-[20%] w-[60%] h-[70%] bg-gradient-to-br from-rose-400/70 via-pink-500/60 to-transparent rounded-full blur-2xl transform -rotate-12" />
+            <div className="absolute top-[15%] right-[15%] w-[50%] h-[60%] bg-gradient-to-bl from-red-400/60 via-rose-500/50 to-transparent rounded-full blur-2xl transform rotate-45" />
+            <div className="absolute bottom-[20%] left-[30%] w-[45%] h-[55%] bg-gradient-to-tr from-pink-400/50 via-rose-400/40 to-transparent rounded-full blur-xl transform rotate-20" />
           </div>
 
-          {/* Blue/teal flowing shapes */}
+          {/* Blue/cyan flowing shapes - enhanced visibility */}
           <div className="absolute inset-0 animate-flow-rotate">
-            <div className="absolute bottom-[5%] left-[10%] w-[80%] h-[50%] bg-gradient-to-tr from-cyan-400/60 via-blue-500/50 to-transparent rounded-full blur-lg transform -rotate-6" />
-            <div className="absolute bottom-[20%] right-[5%] w-[60%] h-[45%] bg-gradient-to-tl from-teal-400/50 via-cyan-500/40 to-transparent rounded-full blur-lg transform rotate-12" />
-            <div className="absolute top-[30%] left-[25%] w-[50%] h-[40%] bg-gradient-to-b from-sky-400/40 via-blue-400/30 to-transparent rounded-full blur-md" />
+            <div className="absolute bottom-[5%] left-[10%] w-[80%] h-[50%] bg-gradient-to-tr from-cyan-400/80 via-blue-400/70 to-transparent rounded-full blur-xl transform -rotate-6" />
+            <div className="absolute bottom-[20%] right-[5%] w-[60%] h-[45%] bg-gradient-to-tl from-teal-400/70 via-cyan-400/60 to-transparent rounded-full blur-xl transform rotate-12" />
+            <div className="absolute top-[30%] left-[25%] w-[50%] h-[40%] bg-gradient-to-b from-sky-300/60 via-blue-300/50 to-transparent rounded-full blur-lg" />
           </div>
 
-          {/* Center bright glow - the star-like center */}
+          {/* Purple/violet accent layer */}
+          <div className="absolute inset-0 animate-accent-drift">
+            <div className="absolute top-[25%] right-[30%] w-[40%] h-[35%] bg-gradient-to-br from-purple-400/60 via-violet-400/50 to-transparent rounded-full blur-xl transform -rotate-25" />
+            <div className="absolute bottom-[35%] left-[35%] w-[35%] h-[30%] bg-gradient-to-tl from-indigo-400/50 via-purple-300/40 to-transparent rounded-full blur-lg" />
+          </div>
+
+          {/* Center bright core - the star */}
           <div className="absolute inset-0 flex items-center justify-center">
-            <div className="relative w-[30%] h-[30%]">
-              {/* Core white glow */}
-              <div className="absolute inset-0 bg-white/90 rounded-full blur-md animate-core-pulse" />
-              <div className="absolute inset-[-20%] bg-cyan-200/60 rounded-full blur-lg animate-core-pulse" style={{ animationDelay: '-0.5s' }} />
-              <div className="absolute inset-[-50%] bg-cyan-400/30 rounded-full blur-xl animate-core-breathe" />
-              
-              {/* Radiating light streaks */}
-              <div className="absolute inset-[-100%] animate-streak-rotate">
-                <div className="absolute top-1/2 left-1/2 w-[200%] h-[2px] bg-gradient-to-r from-transparent via-white/40 to-transparent transform -translate-x-1/2 -translate-y-1/2 rotate-45" />
-                <div className="absolute top-1/2 left-1/2 w-[200%] h-[2px] bg-gradient-to-r from-transparent via-white/30 to-transparent transform -translate-x-1/2 -translate-y-1/2 -rotate-45" />
-                <div className="absolute top-1/2 left-1/2 w-[2px] h-[200%] bg-gradient-to-b from-transparent via-white/35 to-transparent transform -translate-x-1/2 -translate-y-1/2" />
-                <div className="absolute top-1/2 left-1/2 w-[200%] h-[2px] bg-gradient-to-r from-transparent via-cyan-200/40 to-transparent transform -translate-x-1/2 -translate-y-1/2" />
+            <div className="relative w-[35%] h-[35%]">
+              {/* Bright white core */}
+              <div className="absolute inset-0 bg-white rounded-full blur-sm animate-core-pulse shadow-lg shadow-cyan-300/50" />
+              <div
+                className="absolute inset-[-15%] bg-gradient-to-br from-cyan-100 via-white to-blue-100 rounded-full blur-md animate-core-pulse"
+                style={{ animationDelay: "-0.3s" }}
+              />
+              <div className="absolute inset-[-35%] bg-gradient-to-br from-cyan-200/70 via-purple-200/60 to-pink-200/70 rounded-full blur-xl animate-core-breathe" />
+              <div
+                className="absolute inset-[-60%] bg-gradient-to-br from-blue-300/40 via-purple-300/40 to-rose-300/40 rounded-full blur-2xl animate-core-breathe"
+                style={{ animationDelay: "-1s" }}
+              />
+
+              {/* Sharp radiating light streaks */}
+              <div className="absolute inset-[-120%] animate-streak-rotate">
+                {/* Main cross streaks */}
+                <div className="absolute top-1/2 left-1/2 w-[250%] h-[3px] bg-gradient-to-r from-transparent via-white to-transparent transform -translate-x-1/2 -translate-y-1/2 blur-sm shadow-lg shadow-cyan-300/50" />
+                <div className="absolute top-1/2 left-1/2 w-[3px] h-[250%] bg-gradient-to-b from-transparent via-white to-transparent transform -translate-x-1/2 -translate-y-1/2 blur-sm shadow-lg shadow-purple-300/50" />
+
+                {/* Diagonal streaks */}
+                <div className="absolute top-1/2 left-1/2 w-[220%] h-[2px] bg-gradient-to-r from-transparent via-cyan-200/80 to-transparent transform -translate-x-1/2 -translate-y-1/2 rotate-45 blur-sm" />
+                <div className="absolute top-1/2 left-1/2 w-[220%] h-[2px] bg-gradient-to-r from-transparent via-pink-200/80 to-transparent transform -translate-x-1/2 -translate-y-1/2 -rotate-45 blur-sm" />
+
+                {/* Additional subtle streaks */}
+                <div className="absolute top-1/2 left-1/2 w-[200%] h-[2px] bg-gradient-to-r from-transparent via-purple-200/60 to-transparent transform -translate-x-1/2 -translate-y-1/2 rotate-30 blur-sm" />
+                <div className="absolute top-1/2 left-1/2 w-[200%] h-[2px] bg-gradient-to-r from-transparent via-blue-200/60 to-transparent transform -translate-x-1/2 -translate-y-1/2 -rotate-30 blur-sm" />
+              </div>
+
+              {/* Outer glow rings */}
+              <div className="absolute inset-[-80%] animate-ring-expand opacity-40">
+                <div className="absolute inset-0 rounded-full border-2 border-cyan-300/40 blur-sm" />
+              </div>
+              <div className="absolute inset-[-100%] animate-ring-expand opacity-30" style={{ animationDelay: "-1s" }}>
+                <div className="absolute inset-0 rounded-full border border-purple-300/30 blur-md" />
               </div>
             </div>
           </div>
 
-          {/* Green accent highlights */}
+          {/* Teal/green accent highlights */}
           <div className="absolute inset-0 animate-accent-float">
-            <div className="absolute top-[35%] left-[30%] w-[25%] h-[20%] bg-gradient-to-br from-emerald-400/30 via-teal-400/20 to-transparent rounded-full blur-md" />
-            <div className="absolute bottom-[30%] right-[25%] w-[20%] h-[15%] bg-gradient-to-tl from-green-400/25 to-transparent rounded-full blur-sm" />
+            <div className="absolute top-[35%] left-[15%] w-[30%] h-[25%] bg-gradient-to-br from-emerald-300/60 via-teal-300/50 to-transparent rounded-full blur-xl" />
+            <div className="absolute bottom-[30%] right-[20%] w-[25%] h-[20%] bg-gradient-to-tl from-green-300/50 via-teal-200/40 to-transparent rounded-full blur-lg" />
           </div>
 
-          {/* Subtle inner edge glow */}
-          <div className="absolute inset-0 rounded-full shadow-[inset_0_0_60px_rgba(0,200,255,0.15)]" />
+          {/* Subtle inner glow for depth */}
+          <div className="absolute inset-0 rounded-full shadow-[inset_0_0_80px_rgba(100,200,255,0.15)]" />
+
+          {/* Outer edge definition */}
+          <div className="absolute inset-0 rounded-full ring-1 ring-purple-200/30" />
         </div>
 
-        {/* Outer subtle ring */}
-        <div className="absolute inset-[10%] rounded-full border border-purple-500/10 animate-ring-pulse" />
+        {/* Outer subtle rings */}
+        <div className="absolute inset-[10%] rounded-full border border-purple-300/20 animate-ring-pulse" />
+        <div
+          className="absolute inset-[8%] rounded-full border border-cyan-300/15 animate-ring-pulse"
+          style={{ animationDelay: "-2s" }}
+        />
       </div>
 
       <style>{`
         @keyframes orbBreathe {
           0%, 100% {
             transform: scale(1);
-            opacity: 0.6;
+            opacity: 0.7;
           }
           50% {
-            transform: scale(1.05);
-            opacity: 0.8;
+            transform: scale(1.06);
+            opacity: 0.9;
           }
         }
 
@@ -82,32 +122,43 @@ const SiriOrb = ({ className = "" }: { className?: string }) => {
             transform: rotate(0deg) scale(1);
           }
           50% {
-            transform: rotate(180deg) scale(1.05);
+            transform: rotate(180deg) scale(1.08);
           }
           100% {
             transform: rotate(360deg) scale(1);
           }
         }
 
+        @keyframes accentDrift {
+          0%, 100% {
+            transform: rotate(0deg);
+            opacity: 0.8;
+          }
+          50% {
+            transform: rotate(180deg);
+            opacity: 1;
+          }
+        }
+
         @keyframes corePulse {
           0%, 100% {
             transform: scale(1);
-            opacity: 0.9;
+            opacity: 1;
           }
           50% {
-            transform: scale(1.2);
-            opacity: 1;
+            transform: scale(1.15);
+            opacity: 0.95;
           }
         }
 
         @keyframes coreBreathe {
           0%, 100% {
             transform: scale(1);
-            opacity: 0.4;
+            opacity: 0.6;
           }
           50% {
-            transform: scale(1.3);
-            opacity: 0.6;
+            transform: scale(1.25);
+            opacity: 0.8;
           }
         }
 
@@ -125,21 +176,32 @@ const SiriOrb = ({ className = "" }: { className?: string }) => {
             transform: translate(0, 0) rotate(0deg);
           }
           33% {
-            transform: translate(5px, -5px) rotate(5deg);
+            transform: translate(8px, -8px) rotate(8deg);
           }
           66% {
-            transform: translate(-5px, 5px) rotate(-5deg);
+            transform: translate(-8px, 8px) rotate(-8deg);
           }
         }
 
         @keyframes ringPulse {
           0%, 100% {
             transform: scale(1);
-            opacity: 0.1;
+            opacity: 0.2;
           }
           50% {
-            transform: scale(1.02);
-            opacity: 0.2;
+            transform: scale(1.03);
+            opacity: 0.4;
+          }
+        }
+
+        @keyframes ringExpand {
+          0%, 100% {
+            transform: scale(1);
+            opacity: 0.6;
+          }
+          50% {
+            transform: scale(1.1);
+            opacity: 0.3;
           }
         }
 
@@ -148,11 +210,15 @@ const SiriOrb = ({ className = "" }: { className?: string }) => {
         }
 
         .animate-petal-rotate {
-          animation: petalRotate 30s linear infinite;
+          animation: petalRotate 28s linear infinite;
         }
 
         .animate-flow-rotate {
-          animation: flowRotate 25s linear infinite reverse;
+          animation: flowRotate 22s linear infinite reverse;
+        }
+
+        .animate-accent-drift {
+          animation: accentDrift 32s linear infinite;
         }
 
         .animate-core-pulse {
@@ -160,19 +226,23 @@ const SiriOrb = ({ className = "" }: { className?: string }) => {
         }
 
         .animate-core-breathe {
-          animation: coreBreathe 3s ease-in-out infinite;
+          animation: coreBreathe 3.5s ease-in-out infinite;
         }
 
         .animate-streak-rotate {
-          animation: streakRotate 20s linear infinite;
+          animation: streakRotate 18s linear infinite;
         }
 
         .animate-accent-float {
-          animation: accentFloat 8s ease-in-out infinite;
+          animation: accentFloat 9s ease-in-out infinite;
         }
 
         .animate-ring-pulse {
-          animation: ringPulse 4s ease-in-out infinite;
+          animation: ringPulse 4.5s ease-in-out infinite;
+        }
+
+        .animate-ring-expand {
+          animation: ringExpand 3s ease-in-out infinite;
         }
       `}</style>
     </div>
