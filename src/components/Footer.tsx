@@ -4,6 +4,7 @@ import { NavLink } from "@/components/NavLink";
 import { Button } from "@/components/ui/button";
 import logo from "@/assets/logo-new.png";
 import CalendlyModal from "@/components/CalendlyModal";
+import SiriOrb from "@/components/SiriOrb";
 
 const trustIndicators = [
   "No obligation, no pressure",
@@ -19,24 +20,32 @@ const Footer = () => {
     <footer className="bg-muted/30 border-t border-border/50">
       {/* CTA Section */}
       <div className="container mx-auto px-6 py-16 md:py-20">
-        <div className="max-w-3xl mx-auto text-center">
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">Ready to Transform Your Business?</h2>
-          <p className="text-lg text-muted-foreground mb-8">
-            Let's discuss how our services can help you scale faster and work smarter
-          </p>
+        <div className="flex flex-col md:flex-row items-center justify-center gap-12 md:gap-16">
+          {/* Text Content */}
+          <div className="text-center md:text-left max-w-lg">
+            <h2 className="text-3xl md:text-4xl font-bold mb-4">Ready to Transform Your Business?</h2>
+            <p className="text-lg text-muted-foreground mb-8">
+              Let's discuss how our services can help you scale faster and work smarter
+            </p>
 
-          <Button size="lg" className="mb-8" onClick={() => setIsCalendlyOpen(true)}>
-            Schedule Your Free Consultation
-          </Button>
+            <Button size="lg" className="mb-8" onClick={() => setIsCalendlyOpen(true)}>
+              Schedule Your Free Consultation
+            </Button>
 
-          {/* Trust Indicators */}
-          <div className="grid grid-cols-2 gap-3 max-w-md mx-auto">
-            {trustIndicators.map((indicator, index) => (
-              <div key={index} className="flex items-center gap-2 text-sm text-muted-foreground">
-                <Check className="w-4 h-4 text-primary flex-shrink-0" />
-                {indicator}
-              </div>
-            ))}
+            {/* Trust Indicators */}
+            <div className="grid grid-cols-2 gap-3 max-w-md mx-auto md:mx-0">
+              {trustIndicators.map((indicator, index) => (
+                <div key={index} className="flex items-center gap-2 text-sm text-muted-foreground">
+                  <Check className="w-4 h-4 text-primary flex-shrink-0" />
+                  {indicator}
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Siri Orb */}
+          <div className="flex-shrink-0">
+            <SiriOrb />
           </div>
         </div>
       </div>
