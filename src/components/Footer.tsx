@@ -1,7 +1,9 @@
+import { useState } from "react";
 import { Mail, Linkedin, Check } from "lucide-react";
 import { NavLink } from "@/components/NavLink";
 import { Button } from "@/components/ui/button";
 import logo from "@/assets/logo-new.png";
+import CalendlyModal from "@/components/CalendlyModal";
 
 const trustIndicators = [
   "No obligation, no pressure",
@@ -11,41 +13,36 @@ const trustIndicators = [
 ];
 
 const Footer = () => {
+  const [isCalendlyOpen, setIsCalendlyOpen] = useState(false);
+
   return (
     <footer className="bg-muted/30 border-t border-border/50">
       {/* CTA Section */}
       <div className="container mx-auto px-6 py-16 md:py-20">
-        <div className="grid lg:grid-cols-2 gap-12 items-start">
-          {/* Left Column - CTA Content */}
-          <div>
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">
-              Ready to Transform Your Business?
-            </h2>
-            <p className="text-lg text-muted-foreground mb-8">
-              Let's discuss how our services can help you scale faster and work smarter
-            </p>
-            
-            {/* Trust Indicators */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              {trustIndicators.map((indicator, index) => (
-                <div key={index} className="flex items-center gap-2 text-sm text-muted-foreground">
-                  <Check className="w-4 h-4 text-primary flex-shrink-0" />
-                  {indicator}
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Right Column - Calendly */}
-          <div className="bg-card rounded-2xl border border-border/50 overflow-hidden">
-            <iframe
-              src="https://calendly.com/scalgent1/30min?hide_gdpr_banner=1"
-              width="100%"
-              height="600"
-              frameBorder="0"
-              title="Schedule a consultation"
-              className="min-h-[600px]"
-            />
+        <div className="max-w-3xl mx-auto text-center">
+          <h2 className="text-3xl md:text-4xl font-bold mb-4">
+            Ready to Transform Your Business?
+          </h2>
+          <p className="text-lg text-muted-foreground mb-8">
+            Let's discuss how our services can help you scale faster and work smarter
+          </p>
+          
+          <Button 
+            size="lg" 
+            className="mb-8"
+            onClick={() => setIsCalendlyOpen(true)}
+          >
+            Schedule Your Free Consultation
+          </Button>
+          
+          {/* Trust Indicators */}
+          <div className="grid grid-cols-2 gap-3 max-w-md mx-auto">
+            {trustIndicators.map((indicator, index) => (
+              <div key={index} className="flex items-center gap-2 text-sm text-muted-foreground">
+                <Check className="w-4 h-4 text-primary flex-shrink-0" />
+                {indicator}
+              </div>
+            ))}
           </div>
         </div>
       </div>
@@ -125,6 +122,8 @@ const Footer = () => {
           </div>
         </div>
       </div>
+
+      <CalendlyModal isOpen={isCalendlyOpen} onClose={() => setIsCalendlyOpen(false)} />
     </footer>
   );
 };
