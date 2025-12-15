@@ -61,23 +61,12 @@ All colors MUST be HSL.
   }
 
   .dark {
-    --background: 0 0% 7%;
-    --foreground: 0 0% 98%;
-    --card: 0 0% 10%;
-    --card-foreground: 0 0% 98%;
-    --popover: 0 0% 10%;
-    --popover-foreground: 0 0% 98%;
+    --background: 0 0% 10%;
+    --foreground: 0 0% 100%;
+    --card: 0 0% 12%;
+    --card-foreground: 0 0% 100%;
     --primary: 225 100% 60%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 354 52% 65%;
-    --secondary-foreground: 0 0% 100%;
-    --muted: 0 0% 15%;
-    --muted-foreground: 0 0% 65%;
-    --accent: 225 100% 60%;
-    --accent-foreground: 0 0% 100%;
-    --border: 0 0% 20%;
-    --input: 0 0% 20%;
-    --ring: 225 100% 60%;
   }
 }
 
@@ -191,97 +180,6 @@ All colors MUST be HSL.
     }
     100% {
       transform: translateX(-50%);
-    }
-  }
-
-  /* Abstract curve animations for hero */
-  .animate-curve-flow {
-    animation: curveFlow 20s ease-in-out infinite;
-  }
-
-  .animate-curve-flow-reverse {
-    animation: curveFlowReverse 18s ease-in-out infinite;
-  }
-
-  .animate-curve-flow-slow {
-    animation: curveFlow 25s ease-in-out infinite;
-  }
-
-  @keyframes curveFlow {
-    0%, 100% {
-      transform: translateX(0) translateY(0);
-    }
-    25% {
-      transform: translateX(-30px) translateY(-20px);
-    }
-    50% {
-      transform: translateX(-60px) translateY(10px);
-    }
-    75% {
-      transform: translateX(-30px) translateY(-10px);
-    }
-  }
-
-  @keyframes curveFlowReverse {
-    0%, 100% {
-      transform: translateX(0) translateY(0);
-    }
-    25% {
-      transform: translateX(20px) translateY(15px);
-    }
-    50% {
-      transform: translateX(40px) translateY(-15px);
-    }
-    75% {
-      transform: translateX(20px) translateY(10px);
-    }
-  }
-
-  /* Siri-like orb animations for footer CTA */
-  .animate-siri-pulse {
-    animation: siriPulse 4s ease-in-out infinite;
-  }
-
-  .animate-siri-rotate {
-    animation: siriRotate 12s linear infinite;
-  }
-
-  .animate-siri-rotate-reverse {
-    animation: siriRotate 15s linear infinite reverse;
-  }
-
-  .animate-siri-breathe {
-    animation: siriBreathe 3s ease-in-out infinite;
-  }
-
-  @keyframes siriPulse {
-    0%, 100% {
-      opacity: 0.6;
-      transform: scale(1);
-    }
-    50% {
-      opacity: 1;
-      transform: scale(1.1);
-    }
-  }
-
-  @keyframes siriRotate {
-    from {
-      transform: rotate(0deg);
-    }
-    to {
-      transform: rotate(360deg);
-    }
-  }
-
-  @keyframes siriBreathe {
-    0%, 100% {
-      opacity: 0.5;
-      transform: scale(0.95);
-    }
-    50% {
-      opacity: 0.8;
-      transform: scale(1.05);
     }
   }
 }
