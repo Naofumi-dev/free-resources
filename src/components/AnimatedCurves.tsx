@@ -1,27 +1,29 @@
 import React from "react";
 
 const AnimatedCurves = () => {
-  // Generate smooth flowing curves similar to the reference image
-  const generateFlowingCurves = (startY: number, count: number, offset: number = 0) => {
+  // Generate flowing curves with dynamic amplitudes
+  const generateFlowingCurves = (startY: number, count: number, phase: number = 0) => {
     const curves = [];
     for (let i = 0; i < count; i++) {
-      const yPos = startY + i * 3;
-      const amplitude = 40 + Math.sin(i * 0.3) * 20;
-      const frequency = 400 + i * 10;
-      const opacity = 0.15 - (i / count) * 0.08;
+      const yPos = startY + i * 2.5;
+      const amplitude = 50 + Math.sin(i * 0.4 + phase) * 25;
+      const wavelength = 350;
+      const opacity = 0.2 - (i / count) * 0.12;
 
       curves.push(
         <path
           key={`flow-${startY}-${i}`}
-          d={`M-100,${yPos} 
-              Q${frequency * 0.25},${yPos - amplitude} ${frequency * 0.5},${yPos} 
-              T${frequency * 1},${yPos} 
-              T${frequency * 1.5},${yPos} 
-              T${frequency * 2},${yPos}
-              T${frequency * 2.5},${yPos}`}
+          d={`M-200,${yPos} 
+              Q${wavelength * 0.3},${yPos - amplitude} ${wavelength * 0.6},${yPos} 
+              T${wavelength * 1.2},${yPos} 
+              T${wavelength * 1.8},${yPos}
+              T${wavelength * 2.4},${yPos}
+              T${wavelength * 3},${yPos}
+              T${wavelength * 3.6},${yPos}
+              L1600,${yPos}`}
           fill="none"
           stroke="url(#gradient1)"
-          strokeWidth="1.2"
+          strokeWidth="1.5"
           opacity={opacity}
           strokeLinecap="round"
         />,
@@ -30,25 +32,26 @@ const AnimatedCurves = () => {
     return curves;
   };
 
-  // Generate intersecting wave groups
-  const generateIntersectingWaves = (baseY: number, count: number, direction: number = 1) => {
+  // Generate intersecting wave patterns
+  const generateIntersectingWaves = (baseY: number, count: number, phaseShift: number = 0) => {
     const waves = [];
     for (let i = 0; i < count; i++) {
-      const yOffset = baseY + i * 4;
-      const controlPoint1Y = yOffset + direction * 60 * Math.sin(i * 0.2);
-      const controlPoint2Y = yOffset - direction * 40 * Math.cos(i * 0.3);
-      const opacity = 0.12 - (i / count) * 0.06;
+      const yOffset = baseY + i * 3.5;
+      const amp1 = 70 * Math.sin(i * 0.25 + phaseShift);
+      const amp2 = 50 * Math.cos(i * 0.35 + phaseShift);
+      const opacity = 0.18 - (i / count) * 0.09;
 
       waves.push(
         <path
-          key={`intersect-${baseY}-${i}`}
-          d={`M-50,${yOffset} 
-              C200,${controlPoint1Y} 400,${controlPoint2Y} 600,${yOffset}
-              S800,${controlPoint1Y} 1000,${yOffset}
-              S1200,${controlPoint2Y} 1400,${yOffset}`}
+          key={`wave-${baseY}-${i}`}
+          d={`M-200,${yOffset} 
+              C100,${yOffset + amp1} 300,${yOffset + amp2} 500,${yOffset}
+              S700,${yOffset - amp1} 900,${yOffset}
+              S1100,${yOffset + amp2} 1300,${yOffset}
+              S1500,${yOffset - amp1} 1700,${yOffset}`}
           fill="none"
           stroke={i % 2 === 0 ? "url(#gradient2)" : "url(#gradient3)"}
-          strokeWidth="0.8"
+          strokeWidth="1"
           opacity={opacity}
           strokeLinecap="round"
         />,
@@ -57,31 +60,60 @@ const AnimatedCurves = () => {
     return waves;
   };
 
-  // Generate dense center bundle similar to reference image
-  const generateCenterBundle = () => {
+  // Generate dynamic center convergence
+  const generateCenterConvergence = () => {
     const lines = [];
-    for (let i = 0; i < 40; i++) {
-      const yBase = 250 + Math.sin(i * 0.15) * 50;
-      const xOffset = i * 2;
-      const amplitude = 30 + Math.cos(i * 0.2) * 15;
-      const opacity = 0.08 + (Math.sin(i * 0.5) + 1) * 0.04;
+    for (let i = 0; i < 50; i++) {
+      const yStart = 150 + i * 6;
+      const yMid = 300 + Math.sin(i * 0.2) * 60;
+      const yEnd = 450 - i * 6;
+      const xMid = 600 + Math.cos(i * 0.15) * 100;
+      const opacity = 0.12 + (Math.sin(i * 0.4) + 1) * 0.05;
 
       lines.push(
         <path
-          key={`bundle-${i}`}
-          d={`M${-100 + xOffset},${yBase} 
-              Q${250 + xOffset},${yBase - amplitude} ${500 + xOffset},${yBase}
-              T${1000 + xOffset},${yBase}
-              T${1400 + xOffset},${yBase + amplitude * 0.5}`}
+          key={`convergence-${i}`}
+          d={`M-200,${yStart} 
+              Q300,${yMid} ${xMid},${yMid}
+              T1700,${yEnd}`}
           fill="none"
           stroke={i % 3 === 0 ? "url(#gradient1)" : i % 3 === 1 ? "url(#gradient2)" : "url(#gradient3)"}
-          strokeWidth="0.6"
+          strokeWidth="0.7"
           opacity={opacity}
           strokeLinecap="round"
         />,
       );
     }
     return lines;
+  };
+
+  // Generate spiral effect lines
+  const generateSpiralLines = () => {
+    const spirals = [];
+    for (let i = 0; i < 30; i++) {
+      const radius = 40 + i * 3;
+      const yCenter = 300;
+      const phases = i * 0.3;
+      const opacity = 0.08 + (i % 5) * 0.02;
+
+      spirals.push(
+        <path
+          key={`spiral-${i}`}
+          d={`M-200,${yCenter + Math.sin(phases) * radius}
+              Q200,${yCenter + Math.sin(phases + 1) * radius} 
+              600,${yCenter + Math.sin(phases + 2) * radius}
+              T1000,${yCenter + Math.sin(phases + 3) * radius}
+              T1400,${yCenter + Math.sin(phases + 4) * radius}
+              L1700,${yCenter + Math.sin(phases + 5) * radius}`}
+          fill="none"
+          stroke="url(#gradient4)"
+          strokeWidth="0.6"
+          opacity={opacity}
+          strokeLinecap="round"
+        />,
+      );
+    }
+    return spirals;
   };
 
   return (
@@ -93,167 +125,182 @@ const AnimatedCurves = () => {
         xmlns="http://www.w3.org/2000/svg"
       >
         <defs>
-          {/* Subtle blue to purple gradient */}
+          {/* Vibrant blue to purple gradient */}
           <linearGradient id="gradient1" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="hsl(220, 70%, 60%)" stopOpacity="0.6" />
-            <stop offset="50%" stopColor="hsl(250, 60%, 65%)" stopOpacity="0.5" />
-            <stop offset="100%" stopColor="hsl(280, 55%, 70%)" stopOpacity="0.4" />
+            <stop offset="0%" stopColor="hsl(210, 80%, 55%)" stopOpacity="0.7" />
+            <stop offset="50%" stopColor="hsl(250, 70%, 60%)" stopOpacity="0.6" />
+            <stop offset="100%" stopColor="hsl(280, 65%, 65%)" stopOpacity="0.5" />
           </linearGradient>
 
-          {/* Pink to orange gradient */}
+          {/* Pink to coral gradient */}
           <linearGradient id="gradient2" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="hsl(340, 60%, 70%)" stopOpacity="0.5" />
-            <stop offset="50%" stopColor="hsl(10, 70%, 65%)" stopOpacity="0.4" />
-            <stop offset="100%" stopColor="hsl(30, 60%, 60%)" stopOpacity="0.4" />
+            <stop offset="0%" stopColor="hsl(330, 75%, 65%)" stopOpacity="0.6" />
+            <stop offset="50%" stopColor="hsl(10, 80%, 60%)" stopOpacity="0.5" />
+            <stop offset="100%" stopColor="hsl(25, 70%, 55%)" stopOpacity="0.5" />
           </linearGradient>
 
-          {/* Teal to blue gradient */}
+          {/* Cyan to blue gradient */}
           <linearGradient id="gradient3" x1="100%" y1="0%" x2="0%" y2="0%">
-            <stop offset="0%" stopColor="hsl(190, 60%, 60%)" stopOpacity="0.5" />
-            <stop offset="50%" stopColor="hsl(210, 65%, 65%)" stopOpacity="0.4" />
-            <stop offset="100%" stopColor="hsl(230, 60%, 70%)" stopOpacity="0.4" />
+            <stop offset="0%" stopColor="hsl(180, 70%, 55%)" stopOpacity="0.6" />
+            <stop offset="50%" stopColor="hsl(200, 75%, 60%)" stopOpacity="0.5" />
+            <stop offset="100%" stopColor="hsl(220, 70%, 65%)" stopOpacity="0.5" />
           </linearGradient>
 
-          {/* Radial gradient for depth */}
+          {/* Vibrant multi-color gradient */}
+          <linearGradient id="gradient4" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="hsl(280, 70%, 60%)" stopOpacity="0.5" />
+            <stop offset="50%" stopColor="hsl(330, 75%, 65%)" stopOpacity="0.4" />
+            <stop offset="100%" stopColor="hsl(180, 70%, 55%)" stopOpacity="0.4" />
+          </linearGradient>
+
+          {/* Animated radial gradient */}
           <radialGradient id="depthGradient" cx="50%" cy="50%">
-            <stop offset="0%" stopColor="hsl(220, 60%, 70%)" stopOpacity="0.2" />
-            <stop offset="100%" stopColor="hsl(220, 60%, 70%)" stopOpacity="0" />
+            <stop offset="0%" stopColor="hsl(240, 70%, 65%)" stopOpacity="0.3" />
+            <stop offset="100%" stopColor="hsl(240, 70%, 65%)" stopOpacity="0" />
           </radialGradient>
         </defs>
 
-        {/* Background depth layer */}
-        <circle cx="600" cy="300" r="400" fill="url(#depthGradient)" className="animate-pulse-slow" />
+        {/* Animated depth background */}
+        <circle cx="600" cy="300" r="450" fill="url(#depthGradient)" className="animate-pulse-depth" />
 
-        {/* Top flowing wave group */}
-        <g className="animate-flow-left-to-right-1">{generateFlowingCurves(80, 25, 0)}</g>
+        {/* Layer 1: Fast flowing top curves */}
+        <g className="animate-slide-fast">{generateFlowingCurves(60, 30, 0)}</g>
 
-        {/* Upper intersecting waves */}
-        <g className="animate-flow-left-to-right-2">{generateIntersectingWaves(150, 20, 1)}</g>
+        {/* Layer 2: Upper waves with bounce */}
+        <g className="animate-wave-bounce-1">{generateIntersectingWaves(130, 25, 0)}</g>
 
-        {/* Dense center bundle - main focal point */}
-        <g className="animate-flow-left-to-right-3">{generateCenterBundle()}</g>
+        {/* Layer 3: Spiral effect */}
+        <g className="animate-spiral-flow">{generateSpiralLines()}</g>
 
-        {/* Lower intersecting waves */}
-        <g className="animate-flow-left-to-right-4">{generateIntersectingWaves(350, 18, -1)}</g>
+        {/* Layer 4: Center convergence - focal point */}
+        <g className="animate-convergence">{generateCenterConvergence()}</g>
 
-        {/* Bottom flowing curves */}
-        <g className="animate-flow-left-to-right-5">{generateFlowingCurves(450, 20, 100)}</g>
+        {/* Layer 5: Lower waves with opposite bounce */}
+        <g className="animate-wave-bounce-2">{generateIntersectingWaves(380, 22, Math.PI)}</g>
 
-        {/* Additional accent curves for depth */}
-        <g className="animate-flow-left-to-right-6">
-          {Array.from({ length: 15 }, (_, i) => (
-            <path
-              key={`accent-${i}`}
-              d={`M${i * 80},${100 + i * 20} 
-                  Q${300 + i * 40},${50 + i * 25} ${600 + i * 30},${120 + i * 18}
-                  T${1200},${80 + i * 22}`}
-              fill="none"
-              stroke="url(#gradient1)"
-              strokeWidth="0.5"
-              opacity={0.06}
-              strokeLinecap="round"
-            />
-          ))}
-        </g>
+        {/* Layer 6: Bottom flowing curves */}
+        <g className="animate-slide-slow">{generateFlowingCurves(480, 25, Math.PI / 2)}</g>
       </svg>
 
       <style>{`
-        @keyframes flowLeftToRight1 {
+        @keyframes slideFast {
           0% {
-            transform: translateX(-100%);
+            transform: translateX(0);
           }
           100% {
-            transform: translateX(100%);
+            transform: translateX(-400px);
           }
         }
 
-        @keyframes flowLeftToRight2 {
+        @keyframes slideSlow {
           0% {
-            transform: translateX(-100%);
+            transform: translateX(0);
           }
           100% {
-            transform: translateX(100%);
+            transform: translateX(-600px);
           }
         }
 
-        @keyframes flowLeftToRight3 {
-          0% {
-            transform: translateX(-100%);
-          }
-          100% {
-            transform: translateX(100%);
-          }
-        }
-
-        @keyframes flowLeftToRight4 {
-          0% {
-            transform: translateX(-100%);
-          }
-          100% {
-            transform: translateX(100%);
-          }
-        }
-
-        @keyframes flowLeftToRight5 {
-          0% {
-            transform: translateX(-100%);
-          }
-          100% {
-            transform: translateX(100%);
-          }
-        }
-
-        @keyframes flowLeftToRight6 {
-          0% {
-            transform: translateX(-100%);
-          }
-          100% {
-            transform: translateX(100%);
-          }
-        }
-
-        @keyframes pulseSlow {
+        @keyframes waveBounce1 {
           0%, 100% {
-            opacity: 0.3;
-            transform: scale(1);
+            transform: translateX(0) translateY(0);
+          }
+          25% {
+            transform: translateX(-100px) translateY(-15px);
           }
           50% {
-            opacity: 0.5;
-            transform: scale(1.1);
+            transform: translateX(-200px) translateY(0);
+          }
+          75% {
+            transform: translateX(-300px) translateY(15px);
           }
         }
 
-        .animate-flow-left-to-right-1 {
-          animation: flowLeftToRight1 25s linear infinite;
+        @keyframes waveBounce2 {
+          0%, 100% {
+            transform: translateX(0) translateY(0);
+          }
+          25% {
+            transform: translateX(-120px) translateY(18px);
+          }
+          50% {
+            transform: translateX(-240px) translateY(0);
+          }
+          75% {
+            transform: translateX(-360px) translateY(-18px);
+          }
         }
 
-        .animate-flow-left-to-right-2 {
-          animation: flowLeftToRight2 20s linear infinite;
-          animation-delay: -5s;
+        @keyframes convergence {
+          0% {
+            transform: translateX(0) scale(1);
+          }
+          33% {
+            transform: translateX(-150px) scale(1.05);
+          }
+          66% {
+            transform: translateX(-300px) scale(0.98);
+          }
+          100% {
+            transform: translateX(-450px) scale(1.02);
+          }
         }
 
-        .animate-flow-left-to-right-3 {
-          animation: flowLeftToRight3 30s linear infinite;
-          animation-delay: -10s;
+        @keyframes spiralFlow {
+          0% {
+            transform: translateX(0) rotate(0deg);
+          }
+          50% {
+            transform: translateX(-250px) rotate(2deg);
+          }
+          100% {
+            transform: translateX(-500px) rotate(0deg);
+          }
         }
 
-        .animate-flow-left-to-right-4 {
-          animation: flowLeftToRight4 22s linear infinite;
-          animation-delay: -8s;
+        @keyframes pulseDepth {
+          0%, 100% {
+            opacity: 0.4;
+            transform: scale(1);
+          }
+          33% {
+            opacity: 0.6;
+            transform: scale(1.15);
+          }
+          66% {
+            opacity: 0.3;
+            transform: scale(0.95);
+          }
         }
 
-        .animate-flow-left-to-right-5 {
-          animation: flowLeftToRight5 28s linear infinite;
+        .animate-slide-fast {
+          animation: slideFast 15s linear infinite;
+        }
+
+        .animate-slide-slow {
+          animation: slideSlow 20s linear infinite;
+        }
+
+        .animate-wave-bounce-1 {
+          animation: waveBounce1 18s ease-in-out infinite;
+        }
+
+        .animate-wave-bounce-2 {
+          animation: waveBounce2 16s ease-in-out infinite;
+          animation-delay: -4s;
+        }
+
+        .animate-convergence {
+          animation: convergence 22s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+        }
+
+        .animate-spiral-flow {
+          animation: spiralFlow 14s ease-in-out infinite;
           animation-delay: -3s;
         }
 
-        .animate-flow-left-to-right-6 {
-          animation: flowLeftToRight6 18s linear infinite;
-          animation-delay: -6s;
-        }
-
-        .animate-pulse-slow {
-          animation: pulseSlow 30s ease-in-out infinite;
+        .animate-pulse-depth {
+          animation: pulseDepth 25s ease-in-out infinite;
         }
       `}</style>
     </div>
