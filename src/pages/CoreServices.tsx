@@ -191,7 +191,7 @@ const heroChecklist = [
   "No obligation, no pressure",
   "30-minute strategy session",
   "Custom roadmap included",
-  "Same-day response guaranteed",
+  "Same-day response",
 ];
 
 const processSteps = [
