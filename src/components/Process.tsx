@@ -1,32 +1,32 @@
-import { Phone, FileSearch, Wrench, TrendingUp, Rocket } from "lucide-react";
+import { Headphones, Lightbulb, Wrench, GraduationCap, Rocket } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import TechTexture from "@/components/TechTexture";
 
 const steps = [
   {
-    icon: Phone,
-    title: "Data Gathering",
-    description: "We collect and analyze your current processes to understand your unique needs."
+    icon: Headphones,
+    title: "We Listen",
+    description: "We take time to understand your business, your challenges, and how you actually work."
   },
   {
-    icon: FileSearch,
-    title: "System Planning",
-    description: "We design a strategic roadmap tailored to optimize your workflow."
+    icon: Lightbulb,
+    title: "We Design Around You",
+    description: "We create a clear plan tailored to your goals—no cookie-cutter solutions."
   },
   {
     icon: Wrench,
-    title: "Development",
-    description: "We build your custom automation systems with precision and care."
+    title: "We Build It Right",
+    description: "Your custom systems are built carefully, with minimal disruption to your day-to-day."
   },
   {
-    icon: TrendingUp,
-    title: "Optimization & Training",
-    description: "Fine-tune performance and train your team to leverage the new systems."
+    icon: GraduationCap,
+    title: "We Train Your Team",
+    description: "You and your team learn exactly how to use the new systems with confidence."
   },
   {
     icon: Rocket,
-    title: "Deployment",
-    description: "We launch your systems and ensure everything runs smoothly from day one."
+    title: "You Run Smoother",
+    description: "Your workflows go live, and we stay close to ensure everything works perfectly."
   }
 ];
 
@@ -37,10 +37,10 @@ const Process = () => {
       <div className="container mx-auto px-6 relative z-10">
         <div className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-bold mb-4">
-            How <span className="gradient-text">Scalgent Works</span>
+            What Your <span className="gradient-text">Journey Looks Like</span>
           </h2>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-            A proven 5-step process to transform your operations
+            A clear, supportive process from start to finish
           </p>
         </div>
 
@@ -65,7 +65,7 @@ const Process = () => {
 
         <div className="text-center">
           <Button variant="hero" size="lg" className="text-lg px-12" asChild>
-            <a href="#contact">Let's Talk About Your Business</a>
+            <a href="#contact">Talk Through Your Challenges</a>
           </Button>
         </div>
       </div>
