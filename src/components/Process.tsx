@@ -44,27 +44,49 @@ const Process = () => {
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-5 gap-6 mb-12">
-          {steps.map((step, index) => (
-            <div 
-              key={step.title}
-              className="bg-card p-6 rounded-2xl border border-border/50 hover:shadow-lg transition-all duration-300"
-              style={{ animationDelay: `${index * 0.1}s` }}
-            >
-              <div className="flex flex-col items-center text-center">
-                <div className="mb-4 flex items-center justify-center w-16 h-16 rounded-full bg-gradient-to-br from-electric-blue/20 to-warm-pink/20 animate-glow">
-                  <step.icon className="w-8 h-8 text-primary" />
+        {/* Timeline Container */}
+        <div className="relative mb-12">
+          {/* Horizontal connecting line - desktop */}
+          <div className="hidden lg:block absolute top-[3.5rem] left-[10%] right-[10%] h-0.5 bg-gradient-to-r from-primary via-secondary to-primary" />
+          
+          {/* Vertical connecting line - mobile/tablet */}
+          <div className="lg:hidden absolute top-0 bottom-0 left-8 w-0.5 bg-gradient-to-b from-primary via-secondary to-primary" />
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-5 gap-8 lg:gap-6">
+            {steps.map((step, index) => (
+              <div 
+                key={step.title}
+                className="relative pl-20 lg:pl-0"
+                style={{ animationDelay: `${index * 0.1}s` }}
+              >
+                {/* Step number circle - positioned on the timeline */}
+                <div className="absolute left-0 lg:left-1/2 lg:-translate-x-1/2 top-0 lg:top-0">
+                  <div className="relative">
+                    {/* Outer glow ring */}
+                    <div className="absolute inset-0 w-16 h-16 rounded-full bg-gradient-to-br from-primary/20 to-secondary/20 animate-pulse" />
+                    {/* Main circle */}
+                    <div className="relative w-16 h-16 rounded-full bg-card border-2 border-primary flex items-center justify-center shadow-lg">
+                      <step.icon className="w-7 h-7 text-primary" />
+                    </div>
+                    {/* Step number badge */}
+                    <div className="absolute -top-1 -right-1 w-6 h-6 rounded-full bg-gradient-to-r from-primary to-secondary flex items-center justify-center text-xs font-bold text-primary-foreground">
+                      {index + 1}
+                    </div>
+                  </div>
                 </div>
-                <div className="text-sm font-bold text-primary mb-2">Step {index + 1}</div>
-                <h3 className="text-lg font-bold mb-2">{step.title}</h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">{step.description}</p>
+
+                {/* Card content */}
+                <div className="lg:mt-24 bg-card p-6 rounded-2xl border border-border/50 hover:shadow-lg hover:border-primary/30 transition-all duration-300">
+                  <h3 className="text-lg font-bold mb-2 text-center lg:text-center">{step.title}</h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed text-center lg:text-center">{step.description}</p>
+                </div>
               </div>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
 
         <div className="text-center">
-          <Button variant="hero" size="lg" className="text-lg px-12" asChild>
+          <Button variant="gradient" size="lg" className="text-lg px-12 py-6 h-auto" asChild>
             <a href="#contact">Discuss Your Operations</a>
           </Button>
         </div>

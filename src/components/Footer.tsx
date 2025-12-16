@@ -20,7 +20,7 @@ const Footer = () => {
             <p className="text-lg text-white/80 mb-4">
               AI-powered operations are no longer optional for growing businesses.
             </p>
-            <h2 className="text-3xl md:text-4xl font-bold mb-4 text-white">
+            <h2 className="text-4xl md:text-5xl font-bold mb-4 text-white">
               They are the foundation of scalable, efficient growth.
             </h2>
             <p className="text-lg text-white/80 mb-8">
@@ -29,7 +29,7 @@ const Footer = () => {
 
             <Button
               size="lg"
-              className="mb-8 bg-white text-primary hover:bg-white/90"
+              className="mb-8 bg-white text-primary hover:bg-white/90 text-lg px-12 py-6 h-auto"
               onClick={() => setIsCalendlyOpen(true)}
             >
               Schedule Free 30-min Consultation
