@@ -8,7 +8,7 @@ const AnimatedCurves = () => {
       const yPos = startY + i * 2;
       const amplitude = 45;
       const wavelength = 400;
-      const opacity = 0.15 - (i / count) * 0.08;
+      const opacity = 0.35 - (i / count) * 0.12;
       const phase = offset + i * 0.1;
 
       waves.push(
@@ -41,7 +41,7 @@ const AnimatedCurves = () => {
       const yOffset = baseY + i * 2.5;
       const amplitude = 50 * direction;
       const wavelength = 450;
-      const opacity = 0.12 - (i / count) * 0.06;
+      const opacity = 0.3 - (i / count) * 0.1;
 
       waves.push(
         <path
@@ -73,7 +73,7 @@ const AnimatedCurves = () => {
       const yBase = 200 + i * 5;
       const amplitude = 35;
       const wavelength = 500;
-      const opacity = 0.1 + (Math.sin(i * 0.3) + 1) * 0.04;
+      const opacity = 0.25 + (Math.sin(i * 0.3) + 1) * 0.08;
 
       lines.push(
         <path
