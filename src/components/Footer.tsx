@@ -6,12 +6,7 @@ import logo from "@/assets/logo-new.png";
 import CalendlyModal from "@/components/CalendlyModal";
 import SiriOrb from "@/components/SiriOrb";
 
-const trustIndicators = [
-  "No obligation",
-  "30-minute strategy session",
-  "Custom roadmap included",
-  "Same-day response",
-];
+const trustIndicators = ["No obligation", "30-minute strategy session", "Custom roadmap included", "Same-day response"];
 
 const Footer = () => {
   const [isCalendlyOpen, setIsCalendlyOpen] = useState(false);
@@ -32,8 +27,12 @@ const Footer = () => {
               Let's discuss how AI-powered systems can support your business objectives.
             </p>
 
-            <Button size="lg" className="mb-8 bg-white text-primary hover:bg-white/90" onClick={() => setIsCalendlyOpen(true)}>
-              Let's Talk About Your Business
+            <Button
+              size="lg"
+              className="mb-8 bg-white text-primary hover:bg-white/90"
+              onClick={() => setIsCalendlyOpen(true)}
+            >
+              Schedule Free 30-min Consultation
             </Button>
 
             {/* Trust Indicators */}
