@@ -46,8 +46,8 @@ const Process = () => {
 
         {/* Timeline Container */}
         <div className="relative mb-12">
-          {/* Horizontal connecting line - desktop */}
-          <div className="hidden lg:block absolute top-[3.5rem] left-[10%] right-[10%] h-0.5 bg-gradient-to-r from-primary via-secondary to-primary" />
+          {/* Horizontal connecting line - desktop (centered on circles) */}
+          <div className="hidden lg:block absolute top-8 left-[10%] right-[10%] h-0.5 bg-gradient-to-r from-primary via-secondary to-primary" />
           
           {/* Vertical connecting line - mobile/tablet */}
           <div className="lg:hidden absolute top-0 bottom-0 left-8 w-0.5 bg-gradient-to-b from-primary via-secondary to-primary" />
@@ -86,7 +86,7 @@ const Process = () => {
         </div>
 
         <div className="text-center">
-          <Button variant="gradient" size="lg" className="text-lg px-12 py-6 h-auto" asChild>
+          <Button variant="outline" size="lg" className="text-lg px-12 py-6 h-auto bg-background border-2 border-transparent bg-clip-padding relative before:absolute before:inset-0 before:-z-10 before:m-[-2px] before:rounded-lg before:bg-gradient-to-r before:from-primary before:to-secondary hover:bg-muted/50" asChild>
             <a href="#contact">Discuss Your Operations</a>
           </Button>
         </div>

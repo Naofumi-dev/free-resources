@@ -1,4 +1,5 @@
 import { Play, TrendingUp, Clock, BarChart3, CheckCircle } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 import TechTexture from "@/components/TechTexture";
 
 const testimonials = [
@@ -8,9 +9,9 @@ const testimonials = [
     quote:
       "Scalgent transformed our sales process completely. What used to take 20 hours per week now runs automatically. Our team focuses on closing deals, not chasing leads.",
     metrics: [
-      { label: "Lead Response Time", value: "-85%", color: "from-electric-blue to-warm-pink" },
-      { label: "Conversion Rate", value: "+156%", color: "from-warm-pink to-electric-blue" },
-      { label: "Team Productivity", value: "+210%", color: "from-electric-blue to-warm-pink" },
+      { label: "Lead Response Time", value: "-85%", color: "from-electric-blue to-warm-pink", progress: 85 },
+      { label: "Conversion Rate", value: "+156%", color: "from-warm-pink to-electric-blue", progress: 75 },
+      { label: "Team Productivity", value: "+210%", color: "from-electric-blue to-warm-pink", progress: 90 },
     ],
   },
 ];
@@ -18,33 +19,101 @@ const testimonials = [
 const outcomes = [
   {
     icon: Clock,
-    metric: "85%",
+    metric: 85,
+    suffix: "%",
     label: "Faster Response Times",
     description: "Automated systems respond instantly to leads and inquiries.",
   },
   {
     icon: TrendingUp,
-    metric: "156%",
+    metric: 156,
+    suffix: "%",
     label: "Higher Conversion Rates",
     description: "Intelligent routing ensures leads reach the right destination.",
   },
   {
     icon: BarChart3,
-    metric: "60%",
+    metric: 60,
+    suffix: "%",
     label: "Reduced Manual Workload",
     description: "Teams focus on high-value activities instead of repetitive tasks.",
   },
   {
     icon: CheckCircle,
-    metric: "99.9%",
+    metric: 99.9,
+    suffix: "%",
     label: "System Reliability",
     description: "Automated processes run consistently without interruption.",
   },
 ];
 
-const ClientSuccess = () => {
+const AnimatedNumber = ({ value, suffix, isVisible }: { value: number; suffix: string; isVisible: boolean }) => {
+  const [displayValue, setDisplayValue] = useState(0);
+
+  useEffect(() => {
+    if (!isVisible) return;
+    
+    const duration = 1500;
+    const steps = 60;
+    const increment = value / steps;
+    let current = 0;
+    
+    const timer = setInterval(() => {
+      current += increment;
+      if (current >= value) {
+        setDisplayValue(value);
+        clearInterval(timer);
+      } else {
+        setDisplayValue(current);
+      }
+    }, duration / steps);
+    
+    return () => clearInterval(timer);
+  }, [isVisible, value]);
+
   return (
-    <section className="relative py-24 bg-muted/30 overflow-hidden">
+    <span>
+      {value % 1 !== 0 ? displayValue.toFixed(1) : Math.floor(displayValue)}
+      {suffix}
+    </span>
+  );
+};
+
+const AnimatedProgressBar = ({ progress, color, isVisible }: { progress: number; color: string; isVisible: boolean }) => {
+  return (
+    <div className="h-2 bg-muted rounded-full overflow-hidden">
+      <div 
+        className={`h-full bg-gradient-to-r ${color} rounded-full transition-all duration-1000 ease-out`}
+        style={{ width: isVisible ? `${progress}%` : '0%' }}
+      />
+    </div>
+  );
+};
+
+const ClientSuccess = () => {
+  const sectionRef = useRef<HTMLElement>(null);
+  const [isVisible, setIsVisible] = useState(false);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.2 }
+    );
+
+    if (sectionRef.current) {
+      observer.observe(sectionRef.current);
+    }
+
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <section ref={sectionRef} className="relative py-24 bg-muted/30 overflow-hidden">
       <TechTexture />
       <div className="container mx-auto px-6 relative z-10">
         <div className="text-center mb-16">
@@ -66,7 +135,9 @@ const ClientSuccess = () => {
               <div className="inline-flex p-3 rounded-xl bg-gradient-to-br from-electric-blue/10 to-warm-pink/10 mb-4">
                 <outcome.icon className="w-6 h-6 text-primary" />
               </div>
-              <div className="text-3xl font-bold text-primary mb-1">{outcome.metric}</div>
+              <div className="text-3xl font-bold text-primary mb-1">
+                <AnimatedNumber value={outcome.metric} suffix={outcome.suffix} isVisible={isVisible} />
+              </div>
               <div className="font-semibold mb-2">{outcome.label}</div>
               <p className="text-sm text-muted-foreground">{outcome.description}</p>
             </div>
@@ -109,9 +180,7 @@ const ClientSuccess = () => {
                           <span className="text-sm text-muted-foreground">{metric.label}</span>
                           <span className="font-bold gradient-text">{metric.value}</span>
                         </div>
-                        <div className="h-2 bg-muted rounded-full overflow-hidden">
-                          <div className={`h-full w-3/4 bg-gradient-to-r ${metric.color} rounded-full`}></div>
-                        </div>
+                        <AnimatedProgressBar progress={metric.progress} color={metric.color} isVisible={isVisible} />
                       </div>
                     ))}
                   </div>
