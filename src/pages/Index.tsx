@@ -18,7 +18,6 @@ const Index = () => {
       <Process />
       <Audience />
       <ClientSuccess />
-      <ClientSuccessStories />
       <Footer />
     </div>
   );
