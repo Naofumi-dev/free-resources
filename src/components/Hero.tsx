@@ -28,7 +28,7 @@ const Hero = () => {
           }}
         >
           <Button variant="hero" size="lg" className="text-lg px-12 py-6 h-auto" asChild>
-            <a href="#contact">Let's Talk About Your Business</a>
+            <a href="#contact">Get Free 30-min Consultation</a>
           </Button>
         </div>
       </div>
