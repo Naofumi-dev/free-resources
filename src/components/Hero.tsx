@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import TechTexture from "@/components/AnimatedCurves";
+import AnimatedCurves from "@/components/AnimatedCurves";
 const Hero = () => {
   return (
     <section className="relative min-h-[90vh] flex items-center justify-center overflow-hidden bg-background">
