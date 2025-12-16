@@ -1,5 +1,4 @@
-import { TrendingUp, Clock, BarChart3, CheckCircle } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Play, TrendingUp, Clock, BarChart3, CheckCircle } from "lucide-react";
 import TechTexture from "@/components/TechTexture";
 
 const testimonials = [
@@ -12,28 +11,6 @@ const testimonials = [
       { label: "Lead Response Time", value: "-85%", color: "from-electric-blue to-warm-pink" },
       { label: "Conversion Rate", value: "+156%", color: "from-warm-pink to-electric-blue" },
       { label: "Team Productivity", value: "+210%", color: "from-electric-blue to-warm-pink" },
-    ],
-  },
-  {
-    name: "Marcus Thompson",
-    role: "Owner, StyleCraft Salon",
-    quote:
-      "The automated booking system paid for itself in the first month. No more missed appointments, and my clients love how easy it is to book and get reminders.",
-    metrics: [
-      { label: "No-Show Rate", value: "-72%", color: "from-electric-blue to-warm-pink" },
-      { label: "Online Bookings", value: "+145%", color: "from-warm-pink to-electric-blue" },
-      { label: "Monthly Revenue", value: "+$8.5K", color: "from-electric-blue to-warm-pink" },
-    ],
-  },
-  {
-    name: "Dr. Amanda Rivera",
-    role: "Director, Urban Dental Care",
-    quote:
-      "Insurance verification used to be a nightmare. Now it's automatic. Our front desk staff can focus on patient care instead of paperwork.",
-    metrics: [
-      { label: "Admin Time", value: "-65%", color: "from-electric-blue to-warm-pink" },
-      { label: "Patient Satisfaction", value: "+51%", color: "from-warm-pink to-electric-blue" },
-      { label: "Annual Savings", value: "$95K", color: "from-electric-blue to-warm-pink" },
     ],
   },
 ];
