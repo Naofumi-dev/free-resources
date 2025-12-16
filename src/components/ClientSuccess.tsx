@@ -7,26 +7,26 @@ const outcomes = [
     icon: Clock,
     metric: "85%",
     label: "Faster Response Times",
-    description: "Automated systems respond instantly to leads and inquiries."
+    description: "Automated systems respond instantly to leads and inquiries.",
   },
   {
     icon: TrendingUp,
     metric: "156%",
     label: "Higher Conversion Rates",
-    description: "Intelligent routing ensures leads reach the right destination."
+    description: "Intelligent routing ensures leads reach the right destination.",
   },
   {
     icon: BarChart3,
     metric: "60%",
     label: "Reduced Manual Workload",
-    description: "Teams focus on high-value activities instead of repetitive tasks."
+    description: "Teams focus on high-value activities instead of repetitive tasks.",
   },
   {
     icon: CheckCircle,
     metric: "99.9%",
     label: "System Reliability",
-    description: "Automated processes run consistently without interruption."
-  }
+    description: "Automated processes run consistently without interruption.",
+  },
 ];
 
 const ClientSuccess = () => {
@@ -45,7 +45,7 @@ const ClientSuccess = () => {
 
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto mb-12">
           {outcomes.map((outcome, index) => (
-            <div 
+            <div
               key={outcome.label}
               className="bg-card p-6 rounded-2xl border border-border/50 text-center"
               style={{ animationDelay: `${index * 0.1}s` }}
@@ -58,30 +58,6 @@ const ClientSuccess = () => {
               <p className="text-sm text-muted-foreground">{outcome.description}</p>
             </div>
           ))}
-        </div>
-
-        {/* Testimonial */}
-        <div className="max-w-3xl mx-auto">
-          <div className="bg-card p-8 rounded-2xl border border-border/50">
-            <blockquote className="text-lg text-foreground mb-4">
-              "The automation systems reduced our response time from hours to minutes. Our team now focuses on growth initiatives instead of manual follow-ups."
-            </blockquote>
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-full bg-gradient-to-br from-electric-blue/20 to-warm-pink/20 flex items-center justify-center">
-                <span className="text-sm font-bold text-primary">SC</span>
-              </div>
-              <div>
-                <div className="font-semibold">Sarah Chen</div>
-                <div className="text-sm text-muted-foreground">CEO, TechFlow Solutions</div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div className="text-center mt-12">
-          <Button variant="hero" size="lg" className="text-lg px-12" asChild>
-            <a href="#contact">Let's Talk About Your Business</a>
-          </Button>
         </div>
       </div>
     </section>
