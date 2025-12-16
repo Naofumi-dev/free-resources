@@ -5,6 +5,7 @@ import Services from "@/components/Services";
 import Process from "@/components/Process";
 import Audience from "@/components/Audience";
 import ClientSuccess from "@/components/ClientSuccess";
+import ClientSuccessStories from "@/components/ClientSuccessStories";
 import Footer from "@/components/Footer";
 
 const Index = () => {
@@ -17,6 +18,7 @@ const Index = () => {
       <Process />
       <Audience />
       <ClientSuccess />
+      <ClientSuccessStories />
       <Footer />
     </div>
   );
