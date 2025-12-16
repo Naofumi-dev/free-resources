@@ -1,5 +1,6 @@
 import Navigation from "@/components/Navigation";
 import Hero from "@/components/Hero";
+import ValueFraming from "@/components/ValueFraming";
 import Services from "@/components/Services";
 import Process from "@/components/Process";
 import Audience from "@/components/Audience";
@@ -11,6 +12,7 @@ const Index = () => {
     <div className="min-h-screen bg-background">
       <Navigation />
       <Hero />
+      <ValueFraming />
       <Services />
       <Process />
       <Audience />

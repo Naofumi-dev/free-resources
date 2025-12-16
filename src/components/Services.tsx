@@ -4,33 +4,33 @@ import TechTexture from "@/components/TechTexture";
 const services = [
   {
     icon: Zap,
-    title: "AI Automations",
-    description: "Transform manual workflows into intelligent, self-running systems that work 24/7."
+    title: "Automated Operations",
+    description: "Reduce manual workload and improve consistency across all business processes."
   },
   {
     icon: TrendingUp,
-    title: "Digital Marketing",
-    description: "Build scalable marketing engines with automated campaigns and intelligent targeting."
+    title: "Scalable Marketing Systems",
+    description: "Run campaigns and follow-ups automatically with intelligent targeting."
   },
   {
     icon: Filter,
-    title: "Funnel Building",
-    description: "Create high-converting customer journeys that nurture leads into loyal customers."
+    title: "High-Performance Funnels",
+    description: "Convert leads more efficiently with intelligent routing and nurturing."
   },
   {
     icon: Globe,
-    title: "Website Creation",
-    description: "Launch modern, automation-ready websites that convert visitors into customers."
+    title: "Modern Websites",
+    description: "Built to support automation, conversion, and seamless integrations."
   },
   {
     icon: Database,
-    title: "CRM Setup",
-    description: "Implement smart customer relationship systems with automated pipelines and routing."
+    title: "Connected CRM Systems",
+    description: "Centralize data and streamline workflows across all customer touchpoints."
   },
   {
     icon: FileText,
-    title: "SOP Refinement",
-    description: "Document and optimize your processes for consistent, scalable operations."
+    title: "Operational Clarity",
+    description: "Documented processes that scale with growth and ensure consistency."
   }
 ];
 
@@ -41,10 +41,10 @@ const Services = () => {
       <div className="container mx-auto px-6 relative z-10">
         <div className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-bold mb-4">
-            What <span className="gradient-text">Scalgent</span> Does
+            What <span className="gradient-text">AI-Powered Operations</span> Enable
           </h2>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-            Six core services that transform how your business operates
+            Business capabilities that drive efficiency and growth
           </p>
         </div>
 

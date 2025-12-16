@@ -1,36 +1,26 @@
-import { Sparkles, TrendingUp, BarChart3, RefreshCw, Store, Clock } from "lucide-react";
+import { TrendingUp, BarChart3, RefreshCw, Building2 } from "lucide-react";
 import TechTexture from "@/components/TechTexture";
 
 const audiences = [
   {
-    icon: Sparkles,
-    title: "Startups",
-    description: "Businesses building from the ground up and needing smart systems from day one."
-  },
-  {
     icon: TrendingUp,
-    title: "Growing Businesses",
-    description: "Teams expanding fast and looking to automate everyday work."
-  },
-  {
-    icon: BarChart3,
-    title: "Revenue Plateau Companies",
-    description: "Brands stuck at a ceiling and ready to unlock new growth."
+    title: "Companies Preparing for Growth",
+    description: "Organizations planning to scale and seeking systems that grow with them."
   },
   {
     icon: RefreshCw,
-    title: "Old-System Companies",
-    description: "Businesses running on outdated processes that need modernizing."
+    title: "Teams Outgrowing Manual Processes",
+    description: "Businesses where manual workflows have become a bottleneck to efficiency."
   },
   {
-    icon: Store,
-    title: "Local Service Businesses",
-    description: "Shops and service providers who want smoother, faster daily operations."
+    icon: BarChart3,
+    title: "Organizations Seeking Operational Leverage",
+    description: "Companies looking to do more with existing resources through intelligent automation."
   },
   {
-    icon: Clock,
-    title: "Time-Drained Small Businesses",
-    description: "Owners who want to save hours and get their time back without hiring more people."
+    icon: Building2,
+    title: "Businesses Investing in Long-Term Systems",
+    description: "Teams ready to build infrastructure that supports sustainable growth."
   }
 ];
 
@@ -41,14 +31,14 @@ const Audience = () => {
       <div className="container mx-auto px-6 relative z-10">
         <div className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-bold mb-4">
-            Who We <span className="gradient-text">Work With</span>
+            Designed for <span className="gradient-text">Businesses Ready to Scale</span>
           </h2>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-            From startups to established businesses, we help teams scale smarter
+            Strategic solutions for organizations at key growth stages
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
           {audiences.map((audience, index) => (
             <div 
               key={audience.title}

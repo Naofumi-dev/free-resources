@@ -1,32 +1,32 @@
-import { Phone, FileSearch, Wrench, TrendingUp, Rocket } from "lucide-react";
+import { Search, FileText, Wrench, TrendingUp, Rocket } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import TechTexture from "@/components/TechTexture";
 
 const steps = [
   {
-    icon: Phone,
-    title: "Data Gathering",
-    description: "We collect and analyze your current processes to understand your unique needs."
+    icon: Search,
+    title: "Business Analysis",
+    description: "Current processes are reviewed to identify automation opportunities and priorities."
   },
   {
-    icon: FileSearch,
-    title: "System Planning",
-    description: "We design a strategic roadmap tailored to optimize your workflow."
+    icon: FileText,
+    title: "System Design",
+    description: "A strategic roadmap is developed to outline the optimal system architecture."
   },
   {
     icon: Wrench,
     title: "Development",
-    description: "We build your custom automation systems with precision and care."
+    description: "Custom automation systems are built with precision and tested thoroughly."
   },
   {
     icon: TrendingUp,
     title: "Optimization & Training",
-    description: "Fine-tune performance and train your team to leverage the new systems."
+    description: "Systems are fine-tuned for performance and teams are trained on new workflows."
   },
   {
     icon: Rocket,
     title: "Deployment",
-    description: "We launch your systems and ensure everything runs smoothly from day one."
+    description: "Systems are launched with ongoing monitoring to ensure reliable operation."
   }
 ];
 
@@ -37,10 +37,10 @@ const Process = () => {
       <div className="container mx-auto px-6 relative z-10">
         <div className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-bold mb-4">
-            How <span className="gradient-text">Scalgent Works</span>
+            How <span className="gradient-text">AI-Powered Operations</span> Are Built
           </h2>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-            A proven 5-step process to transform your operations
+            A structured 5-step process for reliable implementation
           </p>
         </div>
 
@@ -65,7 +65,7 @@ const Process = () => {
 
         <div className="text-center">
           <Button variant="hero" size="lg" className="text-lg px-12" asChild>
-            <a href="#contact">Let's Talk About Your Business</a>
+            <a href="#contact">Discuss Your Operations</a>
           </Button>
         </div>
       </div>

@@ -7,7 +7,7 @@ import CalendlyModal from "@/components/CalendlyModal";
 import SiriOrb from "@/components/SiriOrb";
 
 const trustIndicators = [
-  "No obligation, no pressure",
+  "No obligation",
   "30-minute strategy session",
   "Custom roadmap included",
   "Same-day response",
@@ -21,14 +21,19 @@ const Footer = () => {
       {/* CTA Section */}
       <div className="relative overflow-hidden bg-gradient-animated">
         <div className="container mx-auto px-6 py-20 md:py-28 relative z-10">
-          <div className="max-w-2xl mx-auto text-center">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4 text-white">Ready to Transform Your Business?</h2>
+          <div className="max-w-3xl mx-auto text-center">
+            <p className="text-lg text-white/80 mb-4">
+              AI-powered operations are no longer optional for growing businesses.
+            </p>
+            <h2 className="text-3xl md:text-4xl font-bold mb-4 text-white">
+              They are the foundation of scalable, efficient growth.
+            </h2>
             <p className="text-lg text-white/80 mb-8">
-              Let's discuss how our services can help you scale faster and work smarter
+              Let's discuss how AI-powered systems can support your business objectives.
             </p>
 
             <Button size="lg" className="mb-8 bg-white text-primary hover:bg-white/90" onClick={() => setIsCalendlyOpen(true)}>
-              Schedule Your Free Consultation
+              Let's Talk About Your Business
             </Button>
 
             {/* Trust Indicators */}

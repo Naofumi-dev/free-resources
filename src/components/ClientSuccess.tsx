@@ -1,6 +1,33 @@
-import { Play, TrendingUp } from "lucide-react";
+import { TrendingUp, Clock, BarChart3, CheckCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import TechTexture from "@/components/TechTexture";
+
+const outcomes = [
+  {
+    icon: Clock,
+    metric: "85%",
+    label: "Faster Response Times",
+    description: "Automated systems respond instantly to leads and inquiries."
+  },
+  {
+    icon: TrendingUp,
+    metric: "156%",
+    label: "Higher Conversion Rates",
+    description: "Intelligent routing ensures leads reach the right destination."
+  },
+  {
+    icon: BarChart3,
+    metric: "60%",
+    label: "Reduced Manual Workload",
+    description: "Teams focus on high-value activities instead of repetitive tasks."
+  },
+  {
+    icon: CheckCircle,
+    metric: "99.9%",
+    label: "System Reliability",
+    description: "Automated processes run consistently without interruption."
+  }
+];
 
 const ClientSuccess = () => {
   return (
@@ -9,81 +36,52 @@ const ClientSuccess = () => {
       <div className="container mx-auto px-6 relative z-10">
         <div className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-bold mb-4">
-            <span className="gradient-text">Client Success</span> Stories
+            <span className="gradient-text">Measured</span> Outcomes
           </h2>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-            Real results from businesses just like yours
+            Operational improvements achieved through AI-powered systems
           </p>
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-8 max-w-6xl mx-auto">
-          {/* Video Testimonial */}
-          <div className="bg-card rounded-2xl overflow-hidden card-glow border border-border/50">
-            <div className="aspect-video bg-gradient-to-br from-electric-blue/10 to-warm-pink/10 flex items-center justify-center relative group cursor-pointer">
-              <div className="absolute inset-0 bg-black/20 group-hover:bg-black/30 transition-all"></div>
-              <div className="relative z-10 w-20 h-20 rounded-full bg-white/90 flex items-center justify-center group-hover:scale-110 transition-transform">
-                <Play className="w-8 h-8 text-primary ml-1" />
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto mb-12">
+          {outcomes.map((outcome, index) => (
+            <div 
+              key={outcome.label}
+              className="bg-card p-6 rounded-2xl border border-border/50 text-center"
+              style={{ animationDelay: `${index * 0.1}s` }}
+            >
+              <div className="inline-flex p-3 rounded-xl bg-gradient-to-br from-electric-blue/10 to-warm-pink/10 mb-4">
+                <outcome.icon className="w-6 h-6 text-primary" />
               </div>
+              <div className="text-3xl font-bold text-primary mb-1">{outcome.metric}</div>
+              <div className="font-semibold mb-2">{outcome.label}</div>
+              <p className="text-sm text-muted-foreground">{outcome.description}</p>
             </div>
-            <div className="p-6">
-              <h3 className="text-xl font-bold mb-2">Sarah Chen, CEO of TechFlow</h3>
-              <p className="text-muted-foreground">
-                "Scalgent helped us automate 60% of our repetitive tasks. Our team now focuses on growth, not busywork."
-              </p>
+          ))}
+        </div>
+
+        {/* Testimonial */}
+        <div className="max-w-3xl mx-auto">
+          <div className="bg-card p-8 rounded-2xl border border-border/50">
+            <blockquote className="text-lg text-foreground mb-4">
+              "The automation systems reduced our response time from hours to minutes. Our team now focuses on growth initiatives instead of manual follow-ups."
+            </blockquote>
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-full bg-gradient-to-br from-electric-blue/20 to-warm-pink/20 flex items-center justify-center">
+                <span className="text-sm font-bold text-primary">SC</span>
+              </div>
+              <div>
+                <div className="font-semibold">Sarah Chen</div>
+                <div className="text-sm text-muted-foreground">CEO, TechFlow Solutions</div>
+              </div>
             </div>
           </div>
+        </div>
 
-          {/* Metrics Card */}
-          <div className="bg-card rounded-2xl p-8 border border-border/50 flex flex-col justify-between">
-            <div>
-              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-electric-blue/10 to-warm-pink/10 mb-6">
-                <TrendingUp className="w-5 h-5 text-primary" />
-                <span className="font-semibold">Success Metrics</span>
-              </div>
-
-              <div className="space-y-6">
-                <div>
-                  <h4 className="text-sm font-semibold text-muted-foreground mb-2">The Problem</h4>
-                  <p className="text-foreground">Manual lead follow-ups causing 40% prospect loss</p>
-                </div>
-
-                <div>
-                  <h4 className="text-sm font-semibold text-muted-foreground mb-2">The Solution</h4>
-                  <p className="text-foreground">AI-powered lead nurturing system with intelligent routing</p>
-                </div>
-
-                <div>
-                  <h4 className="text-sm font-semibold text-muted-foreground mb-2">The Result</h4>
-                  <div className="space-y-3 mt-4">
-                    <div>
-                      <div className="flex justify-between mb-2">
-                        <span className="text-sm">Response Time</span>
-                        <span className="font-bold text-primary">-85%</span>
-                      </div>
-                      <div className="h-2 bg-muted rounded-full overflow-hidden">
-                        <div className="h-full w-[85%] bg-gradient-to-r from-electric-blue to-warm-pink rounded-full"></div>
-                      </div>
-                    </div>
-                    <div>
-                      <div className="flex justify-between mb-2">
-                        <span className="text-sm">Conversion Rate</span>
-                        <span className="font-bold text-primary">+156%</span>
-                      </div>
-                      <div className="h-2 bg-muted rounded-full overflow-hidden">
-                        <div className="h-full w-full bg-gradient-to-r from-electric-blue to-warm-pink rounded-full"></div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className="mt-8">
-              <Button variant="hero" className="w-full" size="lg">
-                Want These Results?
-              </Button>
-            </div>
-          </div>
+        <div className="text-center mt-12">
+          <Button variant="hero" size="lg" className="text-lg px-12" asChild>
+            <a href="#contact">Let's Talk About Your Business</a>
+          </Button>
         </div>
       </div>
     </section>
