@@ -122,15 +122,13 @@ const Process = () => {
                   key={step.title}
                   ref={cardRef}
                   onClick={() => handleCardClick(index)}
-                  className="relative p-6 rounded-xl transition-all duration-300 card-magnetic-glow cursor-pointer overflow-hidden bg-card"
+                  className={`relative p-6 rounded-xl transition-all duration-500 card-magnetic-glow cursor-pointer overflow-hidden ${
+                    isHighlighted 
+                      ? 'ring-2 ring-primary/50 shadow-lg shadow-primary/20 bg-gradient-to-br from-primary to-secondary' 
+                      : 'bg-card'
+                  }`}
                   style={getGlowStyle(cardRef.current)}
                 >
-                  {/* Sliding gradient highlight */}
-                  <div 
-                    className={`absolute inset-0 bg-gradient-to-br from-primary to-secondary transition-transform duration-700 ease-out ${
-                      isHighlighted ? 'translate-x-0' : '-translate-x-full'
-                    }`}
-                  />
                   
                   {/* Content */}
                   <div className="relative z-10 flex flex-col h-full">
