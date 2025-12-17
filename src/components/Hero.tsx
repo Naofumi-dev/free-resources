@@ -11,7 +11,7 @@ const Hero = () => {
           <div className="text-center lg:text-left">
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-heading font-bold mb-6 leading-tight animate-fade-up">
               <span className="text-foreground block">
-                Improve Scalability by <span className="gradient-hero-text">30–50% Through AI Infrastructure</span>
+                Improve Scalability by <span className="gradient-hero-text">30–50% through AI Infrastructure</span>
               </span>
             </h1>
 
