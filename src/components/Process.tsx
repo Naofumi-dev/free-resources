@@ -270,6 +270,84 @@ const DeploymentArt = ({ isAnimating }: { isAnimating: boolean }) => (
 
 const artComponents = [DataGatheringArt, SystemDesignArt, DevelopmentArt, OptimizationArt, DeploymentArt];
 
+// Extract card into separate component to use hooks properly
+interface ProcessCardProps {
+  step: typeof steps[0];
+  index: number;
+  isHighlighted: boolean;
+  onCardClick: (index: number) => void;
+  getGlowStyle: (cardRef: HTMLDivElement | null) => React.CSSProperties;
+}
+
+const ProcessCard = ({ step, index, isHighlighted, onCardClick, getGlowStyle }: ProcessCardProps) => {
+  const cardRef = useRef<HTMLDivElement>(null);
+  const [isHovered, setIsHovered] = useState(false);
+  const isAnimating = isHighlighted || isHovered;
+  const ArtComponent = artComponents[index];
+
+  return (
+    <div 
+      ref={cardRef}
+      onClick={() => onCardClick(index)}
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+      className={`relative rounded-2xl cursor-pointer overflow-hidden transition-all duration-500 ease-out card-magnetic-glow group ${
+        isHighlighted 
+          ? 'ring-1 ring-primary/30 shadow-lg shadow-primary/10' 
+          : 'hover:ring-1 hover:ring-border'
+      }`}
+      style={getGlowStyle(cardRef.current)}
+    >
+      {/* Background */}
+      <div className={`absolute inset-0 transition-all duration-500 ${
+        isHighlighted 
+          ? 'bg-gradient-to-b from-primary/5 via-background to-background' 
+          : 'bg-card'
+      }`} />
+      
+      {/* Top accent line */}
+      <div className={`absolute top-0 left-0 right-0 h-[2px] transition-all duration-500 ${
+        isHighlighted 
+          ? 'bg-gradient-to-r from-primary via-secondary to-primary opacity-100' 
+          : 'bg-gradient-to-r from-primary to-secondary opacity-0 group-hover:opacity-50'
+      }`} />
+      
+      {/* Content */}
+      <div className="relative z-10 flex flex-col h-full p-6 min-h-[320px]">
+        {/* Text section */}
+        <div className="flex-shrink-0">
+          <span className={`text-xs font-mono tracking-wider transition-colors duration-500 ${
+            isHighlighted ? 'text-primary' : 'text-muted-foreground/60'
+          }`}>
+            {step.step}
+          </span>
+          
+          <h3 className={`text-lg font-semibold mt-2 mb-2 transition-colors duration-500 ${
+            isHighlighted ? 'text-foreground' : 'text-foreground/80'
+          }`}>
+            {step.title}
+          </h3>
+          
+          <p className={`text-sm leading-relaxed transition-colors duration-500 ${
+            isHighlighted ? 'text-muted-foreground' : 'text-muted-foreground/70'
+          }`}>
+            {step.description}
+          </p>
+        </div>
+        
+        {/* Art section */}
+        <div className={`flex-1 mt-4 flex items-end transition-all duration-500 ${
+          isHighlighted ? 'opacity-100' : 'opacity-60 group-hover:opacity-80'
+        }`}>
+          <div className="w-full h-[120px]">
+            <ArtComponent isAnimating={isAnimating} />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
 const Process = () => {
   const containerRef = useRef<HTMLDivElement>(null);
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
@@ -312,7 +390,7 @@ const Process = () => {
     setMousePos({ x: e.clientX - rect.left, y: e.clientY - rect.top });
   };
 
-  const getGlowStyle = (cardRef: HTMLDivElement | null) => {
+  const getGlowStyle = useCallback((cardRef: HTMLDivElement | null) => {
     if (!cardRef || !containerRef.current) return {};
     const rect = cardRef.getBoundingClientRect();
     const containerRect = containerRef.current.getBoundingClientRect();
@@ -327,7 +405,7 @@ const Process = () => {
       "--glow-y": `${relativeY}%`, 
       "--glow-intensity": intensity 
     } as React.CSSProperties;
-  };
+  }, [mousePos]);
 
   return (
     <section className="relative py-24 lg:py-12 bg-muted/30 overflow-hidden w-full">
@@ -348,76 +426,16 @@ const Process = () => {
           className="relative mb-12"
         >
           <div className="grid grid-cols-1 md:grid-cols-5 gap-4">
-          {steps.map((step, index) => {
-              const cardRef = useRef<HTMLDivElement>(null);
-              const [isHovered, setIsHovered] = useState(false);
-              const isHighlighted = index === activeHighlight;
-              const isAnimating = isHighlighted || isHovered;
-              const ArtComponent = artComponents[index];
-              
-              return (
-                <div 
-                  key={step.title}
-                  ref={cardRef}
-                  onClick={() => handleCardClick(index)}
-                  onMouseEnter={() => setIsHovered(true)}
-                  onMouseLeave={() => setIsHovered(false)}
-                  className={`relative rounded-2xl cursor-pointer overflow-hidden transition-all duration-500 ease-out card-magnetic-glow group ${
-                    isHighlighted 
-                      ? 'ring-1 ring-primary/30 shadow-lg shadow-primary/10' 
-                      : 'hover:ring-1 hover:ring-border'
-                  }`}
-                  style={getGlowStyle(cardRef.current)}
-                >
-                  {/* Background */}
-                  <div className={`absolute inset-0 transition-all duration-500 ${
-                    isHighlighted 
-                      ? 'bg-gradient-to-b from-primary/5 via-background to-background' 
-                      : 'bg-card'
-                  }`} />
-                  
-                  {/* Top accent line */}
-                  <div className={`absolute top-0 left-0 right-0 h-[2px] transition-all duration-500 ${
-                    isHighlighted 
-                      ? 'bg-gradient-to-r from-primary via-secondary to-primary opacity-100' 
-                      : 'bg-gradient-to-r from-primary to-secondary opacity-0 group-hover:opacity-50'
-                  }`} />
-                  
-                  {/* Content */}
-                  <div className="relative z-10 flex flex-col h-full p-6 min-h-[320px]">
-                    {/* Text section */}
-                    <div className="flex-shrink-0">
-                      <span className={`text-xs font-mono tracking-wider transition-colors duration-500 ${
-                        isHighlighted ? 'text-primary' : 'text-muted-foreground/60'
-                      }`}>
-                        {step.step}
-                      </span>
-                      
-                      <h3 className={`text-lg font-semibold mt-2 mb-2 transition-colors duration-500 ${
-                        isHighlighted ? 'text-foreground' : 'text-foreground/80'
-                      }`}>
-                        {step.title}
-                      </h3>
-                      
-                      <p className={`text-sm leading-relaxed transition-colors duration-500 ${
-                        isHighlighted ? 'text-muted-foreground' : 'text-muted-foreground/70'
-                      }`}>
-                        {step.description}
-                      </p>
-                    </div>
-                    
-                    {/* Art section */}
-                    <div className={`flex-1 mt-4 flex items-end transition-all duration-500 ${
-                      isHighlighted ? 'opacity-100' : 'opacity-60 group-hover:opacity-80'
-                    }`}>
-                      <div className="w-full h-[120px]">
-                        <ArtComponent isAnimating={isAnimating} />
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              );
-            })}
+            {steps.map((step, index) => (
+              <ProcessCard
+                key={step.title}
+                step={step}
+                index={index}
+                isHighlighted={index === activeHighlight}
+                onCardClick={handleCardClick}
+                getGlowStyle={getGlowStyle}
+              />
+            ))}
           </div>
         </div>
 
