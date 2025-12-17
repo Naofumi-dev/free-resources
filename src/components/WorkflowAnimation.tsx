@@ -2,12 +2,12 @@ import { useState, useEffect } from "react";
 import { Mail, Database, Zap, MessageSquare, BarChart3, Bot } from "lucide-react";
 
 const nodes = [
-  { id: "trigger", icon: Mail, label: "Lead Captured", x: 10, y: 50, delay: 0 },
-  { id: "ai", icon: Bot, label: "AI Analysis", x: 35, y: 25, delay: 0.3 },
-  { id: "database", icon: Database, label: "CRM Update", x: 35, y: 75, delay: 0.3 },
-  { id: "automation", icon: Zap, label: "Automation", x: 60, y: 50, delay: 0.6 },
-  { id: "message", icon: MessageSquare, label: "Follow-up", x: 85, y: 25, delay: 0.9 },
-  { id: "analytics", icon: BarChart3, label: "Analytics", x: 85, y: 75, delay: 0.9 },
+  { id: "trigger", icon: Mail, label: "Lead Captured", color: "from-green-500/20 to-green-600/10", x: 10, y: 50, delay: 0 },
+  { id: "ai", icon: Bot, label: "AI Analysis", color: "from-primary/20 to-primary/10", x: 35, y: 25, delay: 0.3 },
+  { id: "database", icon: Database, label: "CRM Update", color: "from-orange-500/20 to-orange-600/10", x: 35, y: 75, delay: 0.3 },
+  { id: "automation", icon: Zap, label: "Automation", color: "from-yellow-500/20 to-yellow-600/10", x: 60, y: 50, delay: 0.6 },
+  { id: "message", icon: MessageSquare, label: "Follow-up", color: "from-purple-500/20 to-purple-600/10", x: 85, y: 25, delay: 0.9 },
+  { id: "analytics", icon: BarChart3, label: "Analytics", color: "from-cyan-500/20 to-cyan-600/10", x: 85, y: 75, delay: 0.9 },
 ];
 
 const connections = [
@@ -47,128 +47,149 @@ const WorkflowAnimation = () => {
   };
 
   return (
-    <div className="relative w-full h-full min-h-[400px] lg:min-h-[500px]">
-      {/* Background grid */}
-      <div className="absolute inset-0 opacity-20">
-        <svg className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="currentColor" strokeWidth="0.5" className="text-primary/30" />
-            </pattern>
-          </defs>
-          <rect width="100%" height="100%" fill="url(#grid)" />
-        </svg>
-      </div>
+    <div 
+      className="relative w-full h-full min-h-[400px] lg:min-h-[500px]"
+      style={{
+        perspective: "1000px",
+      }}
+    >
+      {/* 3D tilted container */}
+      <div
+        className="absolute inset-0"
+        style={{
+          transform: "rotateX(8deg) rotateY(-12deg) rotateZ(2deg)",
+          transformStyle: "preserve-3d",
+        }}
+      >
+        {/* Background grid */}
+        <div className="absolute inset-0 opacity-10">
+          <svg className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+                <path d="M 40 0 L 0 0 0 40" fill="none" stroke="currentColor" strokeWidth="0.5" className="text-primary/30" />
+              </pattern>
+            </defs>
+            <rect width="100%" height="100%" fill="url(#grid)" />
+          </svg>
+        </div>
 
-      {/* Connection lines */}
-      <svg className="absolute inset-0 w-full h-full" style={{ zIndex: 1 }}>
-        <defs>
-          <linearGradient id="flowGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="hsl(var(--primary))" stopOpacity="0.2" />
-            <stop offset="50%" stopColor="hsl(var(--primary))" stopOpacity="1" />
-            <stop offset="100%" stopColor="hsl(var(--secondary))" stopOpacity="0.2" />
-          </linearGradient>
-        </defs>
-        {connections.map((conn) => {
-          const from = getNodePosition(conn.from);
-          const to = getNodePosition(conn.to);
-          const connectionId = `${conn.from}-${conn.to}`;
-          const isFlowing = flowingConnections.includes(connectionId);
+        {/* Connection lines */}
+        <svg className="absolute inset-0 w-full h-full" style={{ zIndex: 1 }}>
+          <defs>
+            <linearGradient id="flowGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="hsl(var(--primary))" stopOpacity="0.1" />
+              <stop offset="50%" stopColor="hsl(var(--primary))" stopOpacity="0.6" />
+              <stop offset="100%" stopColor="hsl(var(--secondary))" stopOpacity="0.1" />
+            </linearGradient>
+          </defs>
+          {connections.map((conn) => {
+            const from = getNodePosition(conn.from);
+            const to = getNodePosition(conn.to);
+            const connectionId = `${conn.from}-${conn.to}`;
+            const isFlowing = flowingConnections.includes(connectionId);
+            
+            return (
+              <g key={connectionId}>
+                {/* Base line */}
+                <line
+                  x1={`${from.x}%`}
+                  y1={`${from.y}%`}
+                  x2={`${to.x}%`}
+                  y2={`${to.y}%`}
+                  stroke="hsl(var(--border))"
+                  strokeWidth="2"
+                  strokeOpacity="0.4"
+                />
+                {/* Animated flow line */}
+                <line
+                  x1={`${from.x}%`}
+                  y1={`${from.y}%`}
+                  x2={`${to.x}%`}
+                  y2={`${to.y}%`}
+                  stroke="url(#flowGradient)"
+                  strokeWidth="2"
+                  strokeDasharray="8 16"
+                  className={`transition-opacity duration-300 ${isFlowing ? 'opacity-100' : 'opacity-0'}`}
+                  style={{
+                    animation: isFlowing ? 'flowDash 1s linear infinite' : 'none',
+                  }}
+                />
+              </g>
+            );
+          })}
+        </svg>
+
+        {/* Nodes - n8n style */}
+        {nodes.map((node, index) => {
+          const Icon = node.icon;
+          const isActive = index <= activeNode;
           
           return (
-            <g key={connectionId}>
-              {/* Base line */}
-              <line
-                x1={`${from.x}%`}
-                y1={`${from.y}%`}
-                x2={`${to.x}%`}
-                y2={`${to.y}%`}
-                stroke="hsl(var(--primary))"
-                strokeWidth="2"
-                strokeOpacity="0.2"
+            <div
+              key={node.id}
+              className="absolute transform -translate-x-1/2 -translate-y-1/2 z-10"
+              style={{
+                left: `${node.x}%`,
+                top: `${node.y}%`,
+                animation: `fadeInNode 0.5s ease-out ${node.delay}s both`,
+              }}
+            >
+              {/* Subtle glow effect */}
+              <div
+                className={`absolute inset-0 rounded-lg blur-lg transition-all duration-500 ${
+                  isActive ? 'bg-primary/10 scale-125' : 'bg-transparent scale-100'
+                }`}
               />
-              {/* Animated flow line */}
-              <line
-                x1={`${from.x}%`}
-                y1={`${from.y}%`}
-                x2={`${to.x}%`}
-                y2={`${to.y}%`}
-                stroke="url(#flowGradient)"
-                strokeWidth="3"
-                strokeDasharray="10 20"
-                className={`transition-opacity duration-300 ${isFlowing ? 'opacity-100' : 'opacity-0'}`}
+              
+              {/* n8n-style node card */}
+              <div
+                className={`relative bg-card rounded-lg overflow-hidden transition-all duration-500 shadow-md ${
+                  isActive
+                    ? 'shadow-lg shadow-primary/10'
+                    : ''
+                }`}
                 style={{
-                  animation: isFlowing ? 'flowDash 1s linear infinite' : 'none',
+                  minWidth: '90px',
                 }}
-              />
-            </g>
+              >
+                {/* Node header bar (n8n style) */}
+                <div className={`h-1.5 bg-gradient-to-r ${node.color}`} />
+                
+                {/* Node content */}
+                <div className="p-3 border border-t-0 border-border/40 rounded-b-lg">
+                  <div className="flex items-center justify-center mb-2">
+                    <div
+                      className={`w-8 h-8 rounded-md flex items-center justify-center transition-all duration-500 bg-gradient-to-br ${node.color}`}
+                    >
+                      <Icon
+                        className={`w-4 h-4 transition-colors duration-500 ${
+                          isActive ? 'text-foreground' : 'text-muted-foreground'
+                        }`}
+                      />
+                    </div>
+                  </div>
+                  <span
+                    className={`text-[10px] font-medium whitespace-nowrap block text-center transition-colors duration-500 ${
+                      isActive ? 'text-foreground' : 'text-muted-foreground'
+                    }`}
+                  >
+                    {node.label}
+                  </span>
+                </div>
+                
+                {/* Pulse ring when active */}
+                {isActive && (
+                  <div className="absolute inset-0 rounded-lg border border-primary/30 animate-ping opacity-10" />
+                )}
+              </div>
+            </div>
           );
         })}
-      </svg>
-
-      {/* Nodes */}
-      {nodes.map((node, index) => {
-        const Icon = node.icon;
-        const isActive = index <= activeNode;
-        
-        return (
-          <div
-            key={node.id}
-            className="absolute transform -translate-x-1/2 -translate-y-1/2 z-10"
-            style={{
-              left: `${node.x}%`,
-              top: `${node.y}%`,
-              animation: `fadeInNode 0.5s ease-out ${node.delay}s both`,
-            }}
-          >
-            {/* Glow effect */}
-            <div
-              className={`absolute inset-0 rounded-2xl blur-xl transition-all duration-500 ${
-                isActive ? 'bg-primary/30 scale-150' : 'bg-transparent scale-100'
-              }`}
-            />
-            
-            {/* Node card */}
-            <div
-              className={`relative bg-card border-2 rounded-2xl p-4 transition-all duration-500 ${
-                isActive
-                  ? 'border-primary/50 shadow-lg shadow-primary/20'
-                  : 'border-border/50'
-              }`}
-            >
-              <div
-                className={`w-10 h-10 rounded-xl flex items-center justify-center mb-2 transition-all duration-500 ${
-                  isActive
-                    ? 'bg-gradient-to-br from-primary/20 to-secondary/20'
-                    : 'bg-muted'
-                }`}
-              >
-                <Icon
-                  className={`w-5 h-5 transition-colors duration-500 ${
-                    isActive ? 'text-primary' : 'text-muted-foreground'
-                  }`}
-                />
-              </div>
-              <span
-                className={`text-xs font-medium whitespace-nowrap transition-colors duration-500 ${
-                  isActive ? 'text-foreground' : 'text-muted-foreground'
-                }`}
-              >
-                {node.label}
-              </span>
-              
-              {/* Pulse ring when active */}
-              {isActive && (
-                <div className="absolute inset-0 rounded-2xl border-2 border-primary/50 animate-ping opacity-20" />
-              )}
-            </div>
-          </div>
-        );
-      })}
+      </div>
 
       <style>{`
         @keyframes flowDash {
-          from { stroke-dashoffset: 30; }
+          from { stroke-dashoffset: 24; }
           to { stroke-dashoffset: 0; }
         }
         @keyframes fadeInNode {
