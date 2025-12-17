@@ -127,23 +127,23 @@ const WorkflowAnimation = () => {
           return (
             <div
               key={node.id}
-              className="absolute transform -translate-x-1/2 -translate-y-1/2 z-10"
+              className="absolute transform -translate-x-1/2 -translate-y-1/2 z-10 group cursor-pointer"
               style={{
                 left: `${node.x}%`,
                 top: `${node.y}%`,
                 animation: `fadeInNode 0.5s ease-out ${node.delay}s both`,
               }}
             >
-              {/* Subtle glow effect */}
+              {/* Hover glow effect */}
               <div
-                className={`absolute inset-0 rounded-lg blur-lg transition-all duration-500 ${
-                  isActive ? 'bg-primary/10 scale-125' : 'bg-transparent scale-100'
-                }`}
+                className={`absolute inset-0 rounded-lg blur-xl transition-all duration-300 ${
+                  isActive ? 'bg-primary/15 scale-150' : 'bg-transparent scale-100'
+                } group-hover:bg-primary/25 group-hover:scale-[1.8]`}
               />
               
               {/* n8n-style node card */}
               <div
-                className={`relative bg-card rounded-lg overflow-hidden transition-all duration-500 shadow-md ${
+                className={`relative bg-card rounded-lg overflow-hidden transition-all duration-300 shadow-md group-hover:shadow-xl group-hover:shadow-primary/20 ${
                   isActive
                     ? 'shadow-lg shadow-primary/10'
                     : ''
@@ -153,25 +153,25 @@ const WorkflowAnimation = () => {
                 }}
               >
                 {/* Node header bar (n8n style) */}
-                <div className={`h-1.5 bg-gradient-to-r ${node.color}`} />
+                <div className={`h-1.5 bg-gradient-to-r ${node.color} group-hover:opacity-100 transition-opacity`} />
                 
                 {/* Node content */}
-                <div className="p-3 border border-t-0 border-border/40 rounded-b-lg">
+                <div className="p-3 border border-t-0 border-border/40 rounded-b-lg group-hover:border-primary/30 transition-colors">
                   <div className="flex items-center justify-center mb-2">
                     <div
-                      className={`w-8 h-8 rounded-md flex items-center justify-center transition-all duration-500 bg-gradient-to-br ${node.color}`}
+                      className={`w-8 h-8 rounded-md flex items-center justify-center transition-all duration-300 bg-gradient-to-br ${node.color} group-hover:scale-110`}
                     >
                       <Icon
-                        className={`w-4 h-4 transition-colors duration-500 ${
+                        className={`w-4 h-4 transition-colors duration-300 ${
                           isActive ? 'text-foreground' : 'text-muted-foreground'
-                        }`}
+                        } group-hover:text-primary`}
                       />
                     </div>
                   </div>
                   <span
-                    className={`text-[10px] font-medium whitespace-nowrap block text-center transition-colors duration-500 ${
+                    className={`text-[10px] font-medium whitespace-nowrap block text-center transition-colors duration-300 ${
                       isActive ? 'text-foreground' : 'text-muted-foreground'
-                    }`}
+                    } group-hover:text-foreground`}
                   >
                     {node.label}
                   </span>
