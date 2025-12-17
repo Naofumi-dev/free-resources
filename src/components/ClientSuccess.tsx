@@ -1,7 +1,15 @@
 import { useEffect, useRef, useState } from "react";
-import { Play, TrendingUp, Clock, DollarSign } from "lucide-react";
+import { Play, TrendingUp, Clock, DollarSign, Quote } from "lucide-react";
+import { LucideIcon } from "lucide-react";
 
-const testimonials = [
+interface Testimonial {
+  name: string;
+  role: string;
+  quote: string;
+  metrics: { icon: LucideIcon; value: string; label: string }[];
+}
+
+const testimonials: Testimonial[] = [
   {
     name: "Sarah Chen",
     role: "CEO, TechFlow Solutions",
@@ -10,7 +18,6 @@ const testimonials = [
       { icon: TrendingUp, value: "+156%", label: "Conversion Rate" },
       { icon: Clock, value: "-85%", label: "Response Time" },
     ],
-    videoThumbnail: "linear-gradient(135deg, hsl(var(--primary)/0.2), hsl(var(--secondary)/0.2))",
   },
   {
     name: "Marcus Thompson",
@@ -20,48 +27,55 @@ const testimonials = [
       { icon: DollarSign, value: "+$8.5K", label: "Monthly Revenue" },
       { icon: Clock, value: "-72%", label: "No-Show Rate" },
     ],
-    videoThumbnail: "linear-gradient(135deg, hsl(var(--secondary)/0.2), hsl(var(--primary)/0.2))",
+  },
+  {
+    name: "Dr. Amanda Rivera",
+    role: "Director, Urban Dental Care",
+    quote: "Insurance verification used to be a nightmare. Now our staff can focus on patient care instead of paperwork.",
+    metrics: [
+      { icon: DollarSign, value: "$95K", label: "Annual Savings" },
+      { icon: Clock, value: "-65%", label: "Admin Time" },
+    ],
   },
 ];
 
-// Background pattern component
-const AnalyticsBackground = () => (
+// Flowing lines background
+const FlowBackground = () => (
   <div className="absolute inset-0 overflow-hidden pointer-events-none">
-    {/* Grid pattern */}
-    <div 
-      className="absolute inset-0 opacity-[0.03]"
-      style={{
-        backgroundImage: `
-          linear-gradient(hsl(var(--foreground)) 1px, transparent 1px),
-          linear-gradient(90deg, hsl(var(--foreground)) 1px, transparent 1px)
-        `,
-        backgroundSize: '60px 60px',
-      }}
-    />
-    
-    {/* Floating chart elements */}
-    <svg className="absolute top-20 left-10 w-32 h-20 opacity-[0.06]" viewBox="0 0 100 50">
-      <path d="M0 40 Q25 35, 40 25 T80 15 T100 10" fill="none" stroke="currentColor" strokeWidth="2" />
-    </svg>
-    
-    <svg className="absolute bottom-32 right-20 w-40 h-24 opacity-[0.06]" viewBox="0 0 100 50">
-      <rect x="5" y="30" width="8" height="20" fill="currentColor" />
-      <rect x="20" y="20" width="8" height="30" fill="currentColor" />
-      <rect x="35" y="25" width="8" height="25" fill="currentColor" />
-      <rect x="50" y="10" width="8" height="40" fill="currentColor" />
-      <rect x="65" y="15" width="8" height="35" fill="currentColor" />
-      <rect x="80" y="5" width="8" height="45" fill="currentColor" />
-    </svg>
-    
     {/* Gradient orbs */}
-    <div className="absolute top-1/4 right-1/4 w-96 h-96 bg-primary/5 rounded-full blur-3xl" />
-    <div className="absolute bottom-1/4 left-1/4 w-80 h-80 bg-secondary/5 rounded-full blur-3xl" />
+    <div className="absolute top-0 right-1/4 w-[500px] h-[500px] bg-primary/5 rounded-full blur-[100px]" />
+    <div className="absolute bottom-0 left-1/4 w-[400px] h-[400px] bg-secondary/5 rounded-full blur-[100px]" />
+    
+    {/* Flowing curves */}
+    <svg className="absolute inset-0 w-full h-full opacity-[0.04]" viewBox="0 0 1200 800" preserveAspectRatio="none">
+      <path 
+        d="M0 400 Q300 300, 600 400 T1200 400" 
+        fill="none" 
+        stroke="currentColor" 
+        strokeWidth="2"
+      />
+      <path 
+        d="M0 500 Q400 400, 800 500 T1200 450" 
+        fill="none" 
+        stroke="currentColor" 
+        strokeWidth="1.5"
+      />
+      <path 
+        d="M0 300 Q200 350, 500 300 T1200 350" 
+        fill="none" 
+        stroke="currentColor" 
+        strokeWidth="1"
+      />
+    </svg>
   </div>
 );
 
 const ClientSuccess = () => {
   const sectionRef = useRef<HTMLElement>(null);
   const [isVisible, setIsVisible] = useState(false);
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  const activeTestimonial = testimonials[activeIndex];
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -83,10 +97,10 @@ const ClientSuccess = () => {
 
   return (
     <section ref={sectionRef} className="relative py-24 lg:py-12 bg-muted/30 overflow-hidden w-full">
-      <AnalyticsBackground />
+      <FlowBackground />
       
       <div className="container mx-auto px-6 relative z-10">
-        <div className="text-center mb-16">
+        <div className="text-center mb-12">
           <p className="text-sm font-medium tracking-widest text-primary/70 uppercase mb-4">Results</p>
           <h2 className="text-4xl md:text-5xl font-bold mb-4">
             <span className="gradient-text">Measured</span> Outcomes
@@ -116,61 +130,80 @@ const ClientSuccess = () => {
           ))}
         </div>
 
-        {/* Video Testimonials */}
-        <div className="space-y-8 max-w-5xl mx-auto">
-          {testimonials.map((testimonial, index) => (
-            <div
-              key={testimonial.name}
-              className={`grid md:grid-cols-2 gap-6 bg-card/60 backdrop-blur-sm border border-border/50 rounded-2xl overflow-hidden transition-all duration-500 hover:border-primary/20 ${
-                isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
-              }`}
-              style={{ transitionDelay: `${index * 200 + 300}ms` }}
-            >
-              {/* Video Thumbnail */}
-              <div 
-                className={`relative aspect-video md:aspect-auto min-h-[240px] flex items-center justify-center cursor-pointer group ${index % 2 === 1 ? 'md:order-2' : ''}`}
-                style={{ background: testimonial.videoThumbnail }}
-              >
-                {/* Play button */}
-                <div className="relative z-10 w-16 h-16 rounded-full bg-background/90 backdrop-blur-sm flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300">
-                  <Play className="w-6 h-6 text-primary ml-1" fill="currentColor" />
-                </div>
-                
-                {/* Decorative elements */}
-                <div className="absolute inset-0 bg-gradient-to-t from-background/20 to-transparent" />
-                <div className="absolute bottom-4 left-4 px-3 py-1 bg-background/80 backdrop-blur-sm rounded-full text-xs text-muted-foreground">
-                  Watch Case Study
-                </div>
+        <div className="max-w-5xl mx-auto">
+          {/* Featured Video Testimonial */}
+          <div
+            className={`grid md:grid-cols-2 gap-6 bg-card/60 backdrop-blur-sm border border-border/50 rounded-2xl overflow-hidden mb-6 transition-all duration-500 ${
+              isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
+            }`}
+            style={{ transitionDelay: '300ms' }}
+          >
+            {/* Video Thumbnail */}
+            <div className="relative aspect-video md:aspect-auto min-h-[280px] flex items-center justify-center cursor-pointer group bg-gradient-to-br from-primary/10 via-transparent to-secondary/10">
+              <div className="relative z-10 w-20 h-20 rounded-full bg-background/90 backdrop-blur-sm flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300">
+                <Play className="w-8 h-8 text-primary ml-1" fill="currentColor" />
               </div>
+              <div className="absolute inset-0 bg-gradient-to-t from-background/30 to-transparent" />
+              <div className="absolute bottom-4 left-4 px-3 py-1.5 bg-background/80 backdrop-blur-sm rounded-full text-xs text-muted-foreground">
+                Watch Case Study
+              </div>
+            </div>
 
-              {/* Content */}
-              <div className={`p-6 md:p-8 flex flex-col justify-center ${index % 2 === 1 ? 'md:order-1' : ''}`}>
-                <blockquote className="text-lg text-foreground/90 leading-relaxed mb-6">
-                  "{testimonial.quote}"
-                </blockquote>
-                
-                <div className="mb-6">
-                  <div className="font-semibold text-foreground">{testimonial.name}</div>
-                  <div className="text-sm text-muted-foreground">{testimonial.role}</div>
-                </div>
-                
-                {/* Metrics */}
-                <div className="flex gap-6">
-                  {testimonial.metrics.map((metric) => (
+            {/* Content */}
+            <div className="p-6 md:p-8 flex flex-col justify-center">
+              <blockquote className="text-xl text-foreground/90 leading-relaxed mb-6">
+                "{activeTestimonial.quote}"
+              </blockquote>
+              
+              <div className="mb-6">
+                <div className="font-semibold text-foreground text-lg">{activeTestimonial.name}</div>
+                <div className="text-sm text-muted-foreground">{activeTestimonial.role}</div>
+              </div>
+              
+              {/* Metrics */}
+              <div className="flex gap-6">
+                {activeTestimonial.metrics.map((metric) => {
+                  const IconComponent = metric.icon;
+                  return (
                     <div key={metric.label} className="flex items-center gap-3">
                       <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
-                        <metric.icon className="w-5 h-5 text-primary" />
+                        <IconComponent className="w-5 h-5 text-primary" />
                       </div>
                       <div>
                         <div className="text-lg font-bold gradient-text">{metric.value}</div>
                         <div className="text-xs text-muted-foreground">{metric.label}</div>
                       </div>
                     </div>
-                  ))}
-                </div>
+                  );
+                })}
               </div>
             </div>
-          ))}
+          </div>
+
+          {/* Testimonial Selector */}
+          <div className="grid md:grid-cols-3 gap-4">
+            {testimonials.map((testimonial, index) => (
+              <button
+                key={testimonial.name}
+                onClick={() => setActiveIndex(index)}
+                className={`text-left p-5 rounded-xl border transition-all duration-300 ${
+                  activeIndex === index
+                    ? 'bg-primary/10 border-primary/30'
+                    : 'bg-card/40 border-border/50 hover:border-primary/20 hover:bg-card/60'
+                } ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}
+                style={{ transitionDelay: `${index * 100 + 400}ms` }}
+              >
+                <Quote className={`w-5 h-5 mb-3 ${activeIndex === index ? 'text-primary' : 'text-muted-foreground/30'}`} />
+                <p className="text-sm text-foreground/70 line-clamp-2 mb-3">
+                  "{testimonial.quote}"
+                </p>
+                <div>
+                  <div className="font-medium text-foreground text-sm">{testimonial.name}</div>
+                  <div className="text-xs text-muted-foreground">{testimonial.role}</div>
+                </div>
+              </button>
+            ))}
+          </div>
         </div>
       </div>
     </section>
