@@ -2,7 +2,7 @@ import { Button } from "@/components/ui/button";
 import AnimatedCurves from "@/components/AnimatedCurves";
 const Hero = () => {
   return (
-    <section className="relative min-h-[90vh] lg:min-h-0 lg:h-full w-full flex items-center justify-center overflow-hidden bg-background">
+    <section className="relative min-h-[90vh] flex items-center justify-center overflow-hidden bg-background">
       <AnimatedCurves />
 
       {/* Content */}
@@ -27,7 +27,7 @@ const Hero = () => {
             animationDelay: "0.4s",
           }}
         >
-          <Button variant="gradient" size="lg" className="text-lg px-12 py-6 h-auto" asChild>
+          <Button size="lg" className="text-lg px-12 py-6 h-auto" asChild>
             <a href="#contact">Request Free 30-min Consultation</a>
           </Button>
         </div>
