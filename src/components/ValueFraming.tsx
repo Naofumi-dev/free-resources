@@ -19,11 +19,6 @@ const ValueFraming = () => {
       <AnimatedCurves />
       <div className="container mx-auto px-6 relative z-10">
         <div className="max-w-5xl mx-auto">
-          <div className="flex items-center gap-3 mb-6">
-            <div className="h-px w-12 bg-primary" />
-            <span className="text-sm font-medium tracking-widest text-primary uppercase">Value</span>
-            <div className="h-px w-12 bg-primary" />
-          </div>
           {/* Section Title */}
           <div className="text-center mb-12">
             <h2 className="text-4xl md:text-5xl font-bold mb-4">
