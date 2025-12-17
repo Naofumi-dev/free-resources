@@ -116,7 +116,7 @@ const Index = () => {
 
       {/* Centered Logo Divider */}
       <div className="flex justify-center py-12 lg:py-16">
-        <img src={logoIcon} alt="Scalgent" className="h-12 w-auto opacity-60" />
+        <img src={logoIcon} alt="Scalgent" className="h-12 w-auto" />
       </div>
 
       <section id="value" className="lg:h-screen lg:flex lg:items-center">
