@@ -137,7 +137,7 @@ const Services = () => {
             <div
               key={service.title}
               ref={(el) => (cardRefs.current[index] = el)}
-              className="group relative bg-card rounded-2xl p-8 lg:p-10 transition-all duration-300 border border-border/60 shadow-sm hover:shadow-xl hover:shadow-primary/5 hover:-translate-y-1"
+              className="group relative bg-card rounded-2xl p-5 lg:p-6 transition-all duration-300 border border-border/60 shadow-sm hover:shadow-xl hover:shadow-primary/5 hover:-translate-y-1"
               style={getCardGlowStyle(index)}
               onMouseEnter={() => setHoveredIndex(index)}
               onMouseLeave={() => setHoveredIndex(null)}
@@ -164,17 +164,17 @@ const Services = () => {
 
               <div className="relative z-10">
                 {/* Number + Icon row */}
-                <div className="flex items-start justify-between mb-8">
+                <div className="flex items-start justify-between mb-4">
                   <span className="text-xs font-mono text-muted-foreground/50 tracking-wider">{service.number}</span>
                   <div
-                    className={`p-3.5 rounded-xl border-2 transition-all duration-300 ${
+                    className={`p-2.5 rounded-xl border-2 transition-all duration-300 ${
                       hoveredIndex === index
                         ? "border-primary/40 bg-primary/10 shadow-lg shadow-primary/10"
                         : "border-border bg-muted/30"
                     }`}
                   >
                     <service.icon
-                      className={`w-5 h-5 transition-colors duration-300 ${
+                      className={`w-4 h-4 transition-colors duration-300 ${
                         hoveredIndex === index ? "text-primary" : "text-muted-foreground"
                       }`}
                     />
@@ -182,10 +182,10 @@ const Services = () => {
                 </div>
 
                 {/* Content */}
-                <h3 className="text-xl font-semibold mb-3 text-foreground group-hover:text-primary transition-colors duration-300">
+                <h3 className="text-lg font-semibold mb-2 text-foreground group-hover:text-primary transition-colors duration-300">
                   {service.title}
                 </h3>
-                <p className="text-muted-foreground text-sm leading-relaxed mb-6">{service.description}</p>
+                <p className="text-muted-foreground text-sm leading-relaxed mb-4">{service.description}</p>
 
                 {/* Learn more link */}
                 <div
