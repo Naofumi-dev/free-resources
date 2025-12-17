@@ -190,13 +190,12 @@ All colors MUST be HSL.
 
   @media (min-width: 1024px) {
     .lg\:snap-y {
-      scroll-snap-type: y mandatory;
+      scroll-snap-type: y proximity;
       -webkit-overflow-scrolling: touch;
     }
 
     .lg\:snap-start {
       scroll-snap-align: start;
-      scroll-snap-stop: always;
     }
   }
 }
