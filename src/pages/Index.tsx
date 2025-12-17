@@ -110,25 +110,25 @@ const Index = () => {
         ))}
       </nav>
 
-      <section id="hero" className="">
+      <section id="hero" className="lg:h-screen lg:flex lg:items-center">
         <Hero />
       </section>
-      <section id="value" className="">
+      <section id="value" className="lg:h-screen lg:flex lg:items-center">
         <ValueFraming />
       </section>
-      <section id="services" className="">
+      <section id="services" className="lg:h-screen lg:flex lg:items-center">
         <Services />
       </section>
-      <section id="process" className="">
+      <section id="process" className="lg:h-screen lg:flex lg:items-center">
         <Process />
       </section>
-      <section id="audience" className="">
+      <section id="audience" className="lg:h-screen lg:flex lg:items-center">
         <Audience />
       </section>
-      <section id="success" className="">
+      <section id="success" className="lg:h-screen lg:flex lg:items-center">
         <ClientSuccess />
       </section>
-      <section id="contact" className="">
+      <section id="contact" className="lg:h-screen lg:flex lg:items-center">
         <Footer />
       </section>
 
