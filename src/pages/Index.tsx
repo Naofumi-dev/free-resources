@@ -10,15 +10,29 @@ import Footer from "@/components/Footer";
 
 const Index = () => {
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-background lg:h-screen lg:overflow-y-scroll lg:snap-y lg:snap-mandatory">
       <Navigation />
-      <Hero />
-      <ValueFraming />
-      <Services />
-      <Process />
-      <Audience />
-      <ClientSuccess />
-      <Footer />
+      <section className="lg:h-screen lg:snap-start lg:snap-always">
+        <Hero />
+      </section>
+      <section className="lg:h-screen lg:snap-start lg:snap-always lg:overflow-y-auto">
+        <ValueFraming />
+      </section>
+      <section className="lg:h-screen lg:snap-start lg:snap-always lg:overflow-y-auto">
+        <Services />
+      </section>
+      <section className="lg:h-screen lg:snap-start lg:snap-always lg:overflow-y-auto">
+        <Process />
+      </section>
+      <section className="lg:h-screen lg:snap-start lg:snap-always lg:overflow-y-auto">
+        <Audience />
+      </section>
+      <section className="lg:h-screen lg:snap-start lg:snap-always lg:overflow-y-auto">
+        <ClientSuccess />
+      </section>
+      <section className="lg:h-screen lg:snap-start lg:snap-always lg:overflow-y-auto">
+        <Footer />
+      </section>
     </div>
   );
 };
