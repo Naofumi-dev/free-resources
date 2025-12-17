@@ -1,6 +1,5 @@
 import { Play, TrendingUp, Clock, BarChart3, CheckCircle } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import TechTexture from "@/components/TechTexture";
 
 const testimonials = [
   {
@@ -114,7 +113,6 @@ const ClientSuccess = () => {
 
   return (
     <section ref={sectionRef} className="relative py-24 lg:py-8 bg-muted/30 overflow-hidden w-full">
-      <TechTexture />
       <div className="container mx-auto px-6 relative z-10">
         <div className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-bold mb-4">

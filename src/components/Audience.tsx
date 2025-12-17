@@ -1,5 +1,4 @@
 import { TrendingUp, BarChart3, RefreshCw, Building2 } from "lucide-react";
-import TechTexture from "@/components/TechTexture";
 
 const audiences = [
   {
@@ -27,7 +26,6 @@ const audiences = [
 const Audience = () => {
   return (
     <section className="relative py-24 lg:py-12 bg-background overflow-hidden w-full">
-      <TechTexture />
       <div className="container mx-auto px-6 relative z-10">
         <div className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-bold mb-4">

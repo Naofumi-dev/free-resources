@@ -197,4 +197,35 @@ All colors MUST be HSL.
     -ms-overflow-style: none;
     scrollbar-width: none;
   }
+
+  /* Gradient animation for hero CTA */
+  @keyframes gradient-x {
+    0% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+    100% {
+      background-position: 0% 50%;
+    }
+  }
+
+  .animate-gradient-x {
+    animation: gradient-x 3s ease infinite;
+  }
+
+  /* Border glow animation */
+  @keyframes border-glow {
+    0%, 100% {
+      box-shadow: 0 0 10px hsl(225 100% 50% / 0.3), 0 0 20px hsl(225 100% 50% / 0.2);
+    }
+    50% {
+      box-shadow: 0 0 20px hsl(354 52% 65% / 0.4), 0 0 40px hsl(354 52% 65% / 0.3);
+    }
+  }
+
+  .animate-border-glow {
+    animation: border-glow 2s ease-in-out infinite;
+  }
 }

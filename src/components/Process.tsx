@@ -1,6 +1,5 @@
 import { Search, FileText, Wrench, TrendingUp, Rocket } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import TechTexture from "@/components/TechTexture";
 
 const steps = [
   {
@@ -33,7 +32,6 @@ const steps = [
 const Process = () => {
   return (
     <section className="relative py-24 lg:py-12 bg-muted/30 overflow-hidden w-full">
-      <TechTexture />
       <div className="container mx-auto px-6 relative z-10">
         <div className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-bold mb-4">
