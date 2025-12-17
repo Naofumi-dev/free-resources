@@ -77,7 +77,7 @@ const Services = () => {
         <div className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-bold mb-4 flex items-baseline justify-center gap-3">
             <span>Scale your</span>
-            <span className="inline-block relative -mb-4 h-[1.2em] w-[180px] md:w-[240px] overflow-hidden">
+            <span className="inline-block relative -bottom-2 h-[1.2em] w-[180px] md:w-[240px] overflow-hidden">
               {placeholders.map((word, index) => (
                 <span
                   key={word}
