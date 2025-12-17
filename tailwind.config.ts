@@ -100,6 +100,9 @@ export default {
         "fadeIn": {
           to: { opacity: "1" },
         },
+        "scaleIn": {
+          to: { transform: "scale(1)" },
+        },
         "twinkle": {
           "0%, 100%": { opacity: "0.3" },
           "50%": { opacity: "0.8" },
@@ -113,12 +116,25 @@ export default {
           "100%": { transform: "translate(-10px, -10px)" },
         },
         "flicker": {
-          "0%, 100%": { opacity: "1" },
-          "50%": { opacity: "0.7" },
+          "0%, 100%": { opacity: "1", transform: "scaleX(1)" },
+          "50%": { opacity: "0.6", transform: "scaleX(0.9)" },
         },
         "particle": {
           "0%": { opacity: "1", transform: "scale(1)" },
           "100%": { opacity: "0", transform: "scale(0.5) translate(-10px, -10px)" },
+        },
+        "particleLeft": {
+          "0%": { opacity: "1", transform: "translate(-20px, 0) scale(1)" },
+          "100%": { opacity: "0", transform: "translate(-50px, 0) scale(0.3)" },
+        },
+        "targetMove": {
+          "0%, 100%": { transform: "translate(70px, 70px)" },
+          "33%": { transform: "translate(110px, 40px)" },
+          "66%": { transform: "translate(150px, 25px)" },
+        },
+        "planetPass": {
+          "0%": { transform: "translateX(0)" },
+          "100%": { transform: "translateX(-260px)" },
         },
       },
       animation: {
