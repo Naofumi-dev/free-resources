@@ -83,7 +83,7 @@ const Services = () => {
     return {
       "--glow-x": `${relativeX}%`,
       "--glow-y": `${relativeY}%`,
-      "--glow-opacity": intensity * 0.3,
+      "--glow-opacity": intensity * 0.2,
     } as React.CSSProperties;
   };
 
