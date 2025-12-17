@@ -1,6 +1,6 @@
 import { Search, FileText, Wrench, TrendingUp, Rocket } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { useRef, useState, useEffect } from "react";
+import { useRef, useState, useEffect, useCallback } from "react";
 
 const steps = [
   {
@@ -34,13 +34,40 @@ const Process = () => {
   const containerRef = useRef<HTMLDivElement>(null);
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
   const [activeHighlight, setActiveHighlight] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+  const pauseTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
-  // Auto-cycling highlight effect
+  // Auto-cycling highlight effect with pause support
   useEffect(() => {
+    if (isPaused) return;
+    
     const interval = setInterval(() => {
       setActiveHighlight((prev) => (prev + 1) % steps.length);
     }, 3000);
     return () => clearInterval(interval);
+  }, [isPaused]);
+
+  // Resume after 10 seconds of inactivity
+  useEffect(() => {
+    if (isPaused) {
+      pauseTimeoutRef.current = setTimeout(() => {
+        setIsPaused(false);
+      }, 10000);
+    }
+    return () => {
+      if (pauseTimeoutRef.current) {
+        clearTimeout(pauseTimeoutRef.current);
+      }
+    };
+  }, [isPaused]);
+
+  const handleCardClick = useCallback((index: number) => {
+    setActiveHighlight(index);
+    setIsPaused(true);
+    // Reset the timeout if clicking again
+    if (pauseTimeoutRef.current) {
+      clearTimeout(pauseTimeoutRef.current);
+    }
   }, []);
 
   const handleMouseMove = (e: React.MouseEvent) => {
@@ -49,7 +76,7 @@ const Process = () => {
     setMousePos({ x: e.clientX - rect.left, y: e.clientY - rect.top });
   };
 
-  const getGlowStyle = (cardRef: HTMLDivElement | null, index: number) => {
+  const getGlowStyle = (cardRef: HTMLDivElement | null) => {
     if (!cardRef || !containerRef.current) return {};
     const rect = cardRef.getBoundingClientRect();
     const containerRect = containerRef.current.getBoundingClientRect();
@@ -94,56 +121,59 @@ const Process = () => {
                 <div 
                   key={step.title}
                   ref={cardRef}
-                  className={`relative p-6 rounded-xl transition-all duration-500 card-magnetic-glow cursor-pointer ${
+                  onClick={() => handleCardClick(index)}
+                  className={`relative p-6 rounded-xl transition-all duration-500 card-magnetic-glow cursor-pointer overflow-hidden ${
                     isHighlighted 
-                      ? 'bg-card ring-2 ring-primary/50 shadow-lg shadow-primary/20' 
+                      ? 'ring-2 ring-primary/50 shadow-lg shadow-primary/20' 
                       : 'bg-card/80'
                   }`}
-                  style={getGlowStyle(cardRef.current, index)}
+                  style={getGlowStyle(cardRef.current)}
                 >
-                  {/* Highlight gradient bar */}
+                  {/* Gradient background for active card */}
                   <div 
-                    className={`absolute top-0 left-0 right-0 h-1 rounded-t-xl bg-gradient-to-r from-primary to-secondary transition-opacity duration-500 ${
+                    className={`absolute inset-0 bg-gradient-to-br from-primary to-secondary transition-opacity duration-500 ${
                       isHighlighted ? 'opacity-100' : 'opacity-0'
                     }`}
                   />
                   
+                  {/* Card background for non-active */}
+                  <div 
+                    className={`absolute inset-0 bg-card transition-opacity duration-500 ${
+                      isHighlighted ? 'opacity-0' : 'opacity-100'
+                    }`}
+                  />
+                  
                   {/* Content */}
-                  <div className="flex flex-col h-full">
+                  <div className="relative z-10 flex flex-col h-full">
                     <div className="flex items-center gap-3 mb-3">
                       <div className={`p-2 rounded-lg transition-all duration-500 ${
                         isHighlighted 
-                          ? 'bg-gradient-to-br from-primary/20 to-secondary/20' 
+                          ? 'bg-white/20' 
                           : 'bg-muted'
                       }`}>
                         <Icon className={`w-5 h-5 transition-colors duration-500 ${
-                          isHighlighted ? 'text-primary' : 'text-muted-foreground'
+                          isHighlighted ? 'text-white' : 'text-muted-foreground'
                         }`} />
                       </div>
                       <span className={`text-sm font-bold transition-colors duration-500 ${
-                        isHighlighted ? 'text-primary' : 'text-muted-foreground'
+                        isHighlighted ? 'text-white/90' : 'text-muted-foreground'
                       }`}>
                         Step {index + 1}
                       </span>
                     </div>
                     
                     <h3 className={`text-lg font-bold mb-2 transition-colors duration-500 ${
-                      isHighlighted ? 'text-foreground' : 'text-foreground/80'
+                      isHighlighted ? 'text-white' : 'text-foreground/80'
                     }`}>
                       {step.title}
                     </h3>
                     
                     <p className={`text-sm leading-relaxed transition-colors duration-500 ${
-                      isHighlighted ? 'text-foreground/80' : 'text-muted-foreground'
+                      isHighlighted ? 'text-white/80' : 'text-muted-foreground'
                     }`}>
                       {step.description}
                     </p>
                   </div>
-                  
-                  {/* Active indicator glow */}
-                  {isHighlighted && (
-                    <div className="absolute inset-0 rounded-xl bg-gradient-to-br from-primary/5 to-secondary/5 pointer-events-none" />
-                  )}
                 </div>
               );
             })}

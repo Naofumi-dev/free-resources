@@ -1,5 +1,5 @@
 import { Zap, TrendingUp, Filter, Globe, Database, FileText } from "lucide-react";
-import { useRef, useState } from "react";
+import { useRef, useState, useEffect } from "react";
 
 const services = [
   {
@@ -34,9 +34,19 @@ const services = [
   }
 ];
 
+const placeholders = ["business", "leads", "sales", "operations"];
+
 const Services = () => {
   const containerRef = useRef<HTMLDivElement>(null);
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
+  const [currentPlaceholder, setCurrentPlaceholder] = useState(0);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentPlaceholder((prev) => (prev + 1) % placeholders.length);
+    }, 2000);
+    return () => clearInterval(interval);
+  }, []);
 
   const handleMouseMove = (e: React.MouseEvent) => {
     if (!containerRef.current) return;
@@ -62,7 +72,24 @@ const Services = () => {
       <div className="container mx-auto px-6 relative z-10">
         <div className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-bold mb-4">
-            What <span className="gradient-text">AI-Powered Operations</span> Enable
+            Scale your{" "}
+            <span className="inline-block relative h-[1.2em] overflow-hidden align-bottom">
+              {placeholders.map((word, index) => (
+                <span
+                  key={word}
+                  className={`gradient-text absolute left-0 transition-all duration-500 ease-out ${
+                    index === currentPlaceholder
+                      ? "translate-y-0 opacity-100"
+                      : index < currentPlaceholder || (currentPlaceholder === 0 && index === placeholders.length - 1)
+                      ? "-translate-y-full opacity-0"
+                      : "translate-y-full opacity-0"
+                  }`}
+                >
+                  {word}
+                </span>
+              ))}
+              <span className="invisible">{placeholders[0]}</span>
+            </span>
           </h2>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
             Business capabilities that drive efficiency and growth
@@ -80,7 +107,7 @@ const Services = () => {
               <div 
                 key={service.title}
                 ref={cardRef}
-                className="card-magnetic-glow bg-card p-8 rounded-2xl"
+                className="card-magnetic-glow card-top-gradient bg-card p-8 rounded-2xl"
                 style={{ ...getGlowStyle(cardRef.current), animationDelay: `${index * 0.1}s` }}
               >
                 <div className="mb-4 inline-flex p-3 rounded-xl bg-gradient-to-br from-primary/10 to-secondary/10">
