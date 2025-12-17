@@ -36,7 +36,7 @@ const Hero = () => {
         </div>
       </div>
       {/* Scroll indicator */}
-      <div className="absolute bottom-2 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1 animate-bounce opacity-60">
+      <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1 animate-bounce opacity-60">
         <Mouse className="w-5 h-5 text-muted-foreground" />
         <span className="text-xs text-muted-foreground">Scroll</span>
       </div>
