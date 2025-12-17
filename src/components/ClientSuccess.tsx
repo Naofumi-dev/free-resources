@@ -113,7 +113,7 @@ const ClientSuccess = () => {
   }, []);
 
   return (
-    <section ref={sectionRef} className="relative py-24 bg-muted/30 overflow-hidden">
+    <section ref={sectionRef} className="relative py-24 lg:py-8 bg-muted/30 overflow-hidden w-full">
       <TechTexture />
       <div className="container mx-auto px-6 relative z-10">
         <div className="text-center mb-16">

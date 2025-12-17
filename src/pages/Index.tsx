@@ -10,27 +10,27 @@ import Footer from "@/components/Footer";
 
 const Index = () => {
   return (
-    <div className="min-h-screen bg-background lg:h-screen lg:overflow-y-scroll lg:snap-y lg:snap-mandatory">
+    <div className="min-h-screen bg-background lg:h-screen lg:overflow-y-scroll lg:snap-y lg:snap-mandatory scroll-smooth">
       <Navigation />
-      <section className="lg:h-screen lg:snap-start lg:snap-always">
+      <section className="lg:h-screen lg:snap-start lg:snap-always lg:flex lg:items-center">
         <Hero />
       </section>
-      <section className="lg:h-screen lg:snap-start lg:snap-always lg:overflow-y-auto">
+      <section className="lg:h-screen lg:snap-start lg:snap-always lg:flex lg:items-center">
         <ValueFraming />
       </section>
-      <section className="lg:h-screen lg:snap-start lg:snap-always lg:overflow-y-auto">
+      <section className="lg:h-screen lg:snap-start lg:snap-always lg:flex lg:items-center">
         <Services />
       </section>
-      <section className="lg:h-screen lg:snap-start lg:snap-always lg:overflow-y-auto">
+      <section className="lg:h-screen lg:snap-start lg:snap-always lg:flex lg:items-center">
         <Process />
       </section>
-      <section className="lg:h-screen lg:snap-start lg:snap-always lg:overflow-y-auto">
+      <section className="lg:h-screen lg:snap-start lg:snap-always lg:flex lg:items-center">
         <Audience />
       </section>
-      <section className="lg:h-screen lg:snap-start lg:snap-always lg:overflow-y-auto">
+      <section className="lg:h-screen lg:snap-start lg:snap-always lg:flex lg:items-center">
         <ClientSuccess />
       </section>
-      <section className="lg:h-screen lg:snap-start lg:snap-always lg:overflow-y-auto">
+      <section className="lg:h-screen lg:snap-start lg:snap-always lg:flex lg:items-center">
         <Footer />
       </section>
     </div>

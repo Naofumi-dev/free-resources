@@ -12,7 +12,7 @@ const Footer = () => {
   const [isCalendlyOpen, setIsCalendlyOpen] = useState(false);
 
   return (
-    <footer className="bg-muted/30 border-t border-border/50">
+    <footer className="bg-muted/30 border-t border-border/50 w-full">
       {/* CTA Section */}
       <div className="relative overflow-hidden bg-gradient-animated">
         <div className="container mx-auto px-6 py-20 md:py-28 relative z-10">
