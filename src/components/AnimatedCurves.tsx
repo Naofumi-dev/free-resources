@@ -4,33 +4,69 @@ const AnimatedCurves = () => {
   // Generate smooth flowing waves
   const generateSmoothWaves = (startY: number, count: number, offset: number = 0) => {
     const waves = [];
+
+    const width = 1600;
+    const segments = 7;
+
     for (let i = 0; i < count; i++) {
-      const yPos = startY + i * 2;
-      const amplitude = 45;
-      const wavelength = 400;
-      const opacity = 0.35 - (i / count) * 0.12;
-      const phase = offset + i * 0.1;
+      const baseOffset = (i - count / 2) * 6;
+      const opacity = 0.26 - (i / count) * 0.14;
+      const phase = offset + i * 0.06;
+
+      const amplitude = 55;
+      const slope = -0.1;
+
+      let d = `M -220 ${startY + baseOffset}`;
+
+      let prevX = -220;
+      let prevY = startY + baseOffset;
+
+      for (let s = 1; s <= segments; s++) {
+        const x = (width / segments) * s;
+        const t = x / width; // 0 → 1
+        const ti = 1 - t; // inverted progression
+
+        // Spacing: wide (left) → tight (middle) → calm (right)
+        const converge = 1 - Math.exp(-Math.pow((ti - 0.5) * 3.2, 2));
+
+        const spacing = baseOffset * (0.35 + converge);
+
+        // Upward fan on the LEFT now
+        const lift = Math.pow(ti, 2.2) * baseOffset * -1.1;
+
+        const y = startY + spacing + slope * x + lift + Math.sin(ti * Math.PI * 1.2 + phase) * amplitude;
+
+        const cp1x = prevX + (x - prevX) * 0.42;
+        const cp2x = prevX + (x - prevX) * 0.58;
+
+        const cp1y = prevY;
+        const cp2y = y;
+
+        d += ` C ${cp1x} ${cp1y}, ${cp2x} ${cp2y}, ${x} ${y}`;
+
+        prevX = x;
+        prevY = y;
+      }
 
       waves.push(
         <path
           key={`wave-${startY}-${i}`}
-          d={`M-100,${yPos} 
-              Q${wavelength * 0.25},${yPos - amplitude * Math.sin(phase)} ${wavelength * 0.5},${yPos} 
-              Q${wavelength * 0.75},${yPos + amplitude * Math.sin(phase)} ${wavelength},${yPos}
-              Q${wavelength * 1.25},${yPos - amplitude * Math.sin(phase)} ${wavelength * 1.5},${yPos}
-              Q${wavelength * 1.75},${yPos + amplitude * Math.sin(phase)} ${wavelength * 2},${yPos}
-              Q${wavelength * 2.25},${yPos - amplitude * Math.sin(phase)} ${wavelength * 2.5},${yPos}
-              Q${wavelength * 2.75},${yPos + amplitude * Math.sin(phase)} ${wavelength * 3},${yPos}`}
+          d={d}
           fill="none"
           stroke="url(#gradient1)"
-          strokeWidth="1.2"
+          strokeWidth="1.1"
           opacity={opacity}
           strokeLinecap="round"
           className="wave-line"
-          style={{ "--wave-delay": `${i * 0.05}s` } as React.CSSProperties}
+          style={
+            {
+              "--wave-delay": `${i * 0.05}s`,
+            } as React.CSSProperties
+          }
         />,
       );
     }
+
     return waves;
   };
 
@@ -136,20 +172,7 @@ const AnimatedCurves = () => {
         {/* Subtle background glow */}
         <circle cx="600" cy="300" r="500" fill="url(#glowGradient)" className="animate-glow" />
 
-        {/* Top wave layer */}
-        <g className="wave-group-1">{generateSmoothWaves(70, 28, 0)}</g>
-
-        {/* Upper intersecting waves */}
-        <g className="wave-group-2">{generateIntersectingWaves(140, 20, 1)}</g>
-
-        {/* Center convergence bundle */}
-        <g className="wave-group-3">{generateCenterBundle()}</g>
-
-        {/* Lower intersecting waves */}
-        <g className="wave-group-4">{generateIntersectingWaves(370, 18, -1)}</g>
-
-        {/* Bottom wave layer */}
-        <g className="wave-group-5">{generateSmoothWaves(470, 25, Math.PI)}</g>
+        <g className="wave-group-5">{generateSmoothWaves(320, 50, 3)}</g>
       </svg>
 
       <style>{`
