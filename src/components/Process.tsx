@@ -1,6 +1,6 @@
 import { Search, FileText, Wrench, TrendingUp, Rocket } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { useRef, useState } from "react";
+import { useRef, useState, useEffect } from "react";
 
 const steps = [
   {
@@ -33,6 +33,15 @@ const steps = [
 const Process = () => {
   const containerRef = useRef<HTMLDivElement>(null);
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
+  const [activeHighlight, setActiveHighlight] = useState(0);
+
+  // Auto-cycling highlight effect
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setActiveHighlight((prev) => (prev + 1) % steps.length);
+    }, 3000);
+    return () => clearInterval(interval);
+  }, []);
 
   const handleMouseMove = (e: React.MouseEvent) => {
     if (!containerRef.current) return;
@@ -40,7 +49,7 @@ const Process = () => {
     setMousePos({ x: e.clientX - rect.left, y: e.clientY - rect.top });
   };
 
-  const getGlowStyle = (cardRef: HTMLDivElement | null) => {
+  const getGlowStyle = (cardRef: HTMLDivElement | null, index: number) => {
     if (!cardRef || !containerRef.current) return {};
     const rect = cardRef.getBoundingClientRect();
     const containerRect = containerRef.current.getBoundingClientRect();
@@ -50,7 +59,11 @@ const Process = () => {
     const intensity = Math.max(0, 1 - distance / 400);
     const relativeX = ((mousePos.x - (rect.left - containerRect.left)) / rect.width) * 100;
     const relativeY = ((mousePos.y - (rect.top - containerRect.top)) / rect.height) * 100;
-    return { "--glow-x": `${relativeX}%`, "--glow-y": `${relativeY}%`, "--glow-intensity": intensity } as React.CSSProperties;
+    return { 
+      "--glow-x": `${relativeX}%`, 
+      "--glow-y": `${relativeY}%`, 
+      "--glow-intensity": intensity 
+    } as React.CSSProperties;
   };
 
   return (
@@ -65,52 +78,72 @@ const Process = () => {
           </p>
         </div>
 
-        {/* Timeline Container */}
+        {/* Process Cards Container */}
         <div 
           ref={containerRef}
           onMouseMove={handleMouseMove}
           className="relative mb-12"
         >
-          {/* Horizontal connecting line - desktop (centered on circles) */}
-          <div className="hidden lg:block absolute top-8 left-[10%] right-[10%] h-0.5 bg-gradient-to-r from-primary via-secondary to-primary" />
-          
-          {/* Vertical connecting line - mobile/tablet */}
-          <div className="lg:hidden absolute top-0 bottom-0 left-8 w-0.5 bg-gradient-to-b from-primary via-secondary to-primary" />
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-5 gap-8 lg:gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
             {steps.map((step, index) => {
               const cardRef = useRef<HTMLDivElement>(null);
+              const isHighlighted = index === activeHighlight;
+              const Icon = step.icon;
+              
               return (
                 <div 
                   key={step.title}
-                  className="relative pl-20 lg:pl-0"
-                  style={{ animationDelay: `${index * 0.1}s` }}
+                  ref={cardRef}
+                  className={`relative p-6 rounded-xl transition-all duration-500 card-magnetic-glow cursor-pointer ${
+                    isHighlighted 
+                      ? 'bg-card ring-2 ring-primary/50 shadow-lg shadow-primary/20' 
+                      : 'bg-card/80'
+                  }`}
+                  style={getGlowStyle(cardRef.current, index)}
                 >
-                  {/* Step number circle - positioned on the timeline */}
-                  <div className="absolute left-0 lg:left-1/2 lg:-translate-x-1/2 top-0 lg:top-0">
-                    <div className="relative">
-                      {/* Outer glow ring */}
-                      <div className="absolute inset-0 w-16 h-16 rounded-full bg-gradient-to-br from-primary/20 to-secondary/20 animate-pulse" />
-                      {/* Main circle */}
-                      <div className="relative w-16 h-16 rounded-full bg-card border-2 border-primary flex items-center justify-center shadow-lg">
-                        <step.icon className="w-7 h-7 text-primary" />
-                      </div>
-                      {/* Step number badge */}
-                      <div className="absolute -top-1 -right-1 w-6 h-6 rounded-full bg-gradient-to-r from-primary to-secondary flex items-center justify-center text-xs font-bold text-primary-foreground">
-                        {index + 1}
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Card content */}
+                  {/* Highlight gradient bar */}
                   <div 
-                    ref={cardRef}
-                    className="lg:mt-24 bg-card p-6 rounded-2xl card-magnetic-glow"
-                    style={getGlowStyle(cardRef.current)}
-                  >
-                    <h3 className="text-lg font-bold mb-2 text-center lg:text-center">{step.title}</h3>
-                    <p className="text-sm text-muted-foreground leading-relaxed text-center lg:text-center">{step.description}</p>
+                    className={`absolute top-0 left-0 right-0 h-1 rounded-t-xl bg-gradient-to-r from-primary to-secondary transition-opacity duration-500 ${
+                      isHighlighted ? 'opacity-100' : 'opacity-0'
+                    }`}
+                  />
+                  
+                  {/* Content */}
+                  <div className="flex flex-col h-full">
+                    <div className="flex items-center gap-3 mb-3">
+                      <div className={`p-2 rounded-lg transition-all duration-500 ${
+                        isHighlighted 
+                          ? 'bg-gradient-to-br from-primary/20 to-secondary/20' 
+                          : 'bg-muted'
+                      }`}>
+                        <Icon className={`w-5 h-5 transition-colors duration-500 ${
+                          isHighlighted ? 'text-primary' : 'text-muted-foreground'
+                        }`} />
+                      </div>
+                      <span className={`text-sm font-bold transition-colors duration-500 ${
+                        isHighlighted ? 'text-primary' : 'text-muted-foreground'
+                      }`}>
+                        Step {index + 1}
+                      </span>
+                    </div>
+                    
+                    <h3 className={`text-lg font-bold mb-2 transition-colors duration-500 ${
+                      isHighlighted ? 'text-foreground' : 'text-foreground/80'
+                    }`}>
+                      {step.title}
+                    </h3>
+                    
+                    <p className={`text-sm leading-relaxed transition-colors duration-500 ${
+                      isHighlighted ? 'text-foreground/80' : 'text-muted-foreground'
+                    }`}>
+                      {step.description}
+                    </p>
                   </div>
+                  
+                  {/* Active indicator glow */}
+                  {isHighlighted && (
+                    <div className="absolute inset-0 rounded-xl bg-gradient-to-br from-primary/5 to-secondary/5 pointer-events-none" />
+                  )}
                 </div>
               );
             })}
