@@ -57,9 +57,7 @@ const ValueFraming = () => {
             </div>
 
             {/* Advantage Column - New/Modern Style (Magnetic Glow) */}
-            <div className="relative bg-card p-8 rounded-2xl card-magnetic-glow overflow-hidden">
-              {/* New/Modern visual indicator */}
-              <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-primary to-secondary" />
+            <div className="relative bg-card p-8 rounded-2xl card-magnetic-glow card-top-gradient overflow-hidden">
               <div className="absolute top-4 right-4">
                 <span className="text-xs font-semibold px-2 py-1 rounded-full bg-primary/10 text-primary uppercase tracking-wider">
                   AI-Powered

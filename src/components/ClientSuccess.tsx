@@ -148,67 +148,67 @@ const ClientSuccess = () => {
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto mb-12">
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4 max-w-5xl mx-auto mb-10">
           {outcomes.map((outcome, index) => {
             const cardRef = useRef<HTMLDivElement>(null);
             return (
               <div
                 key={outcome.label}
                 ref={cardRef}
-                className="bg-card p-6 rounded-2xl card-magnetic-glow text-center"
+                className="bg-card p-4 rounded-xl card-magnetic-glow text-center"
                 style={{ ...getGlowStyle(cardRef.current), animationDelay: `${index * 0.1}s` }}
               >
-                <div className="inline-flex p-3 rounded-xl bg-gradient-to-br from-electric-blue/10 to-warm-pink/10 mb-4">
-                  <outcome.icon className="w-6 h-6 text-primary" />
+                <div className="inline-flex p-2 rounded-lg bg-gradient-to-br from-electric-blue/10 to-warm-pink/10 mb-3">
+                  <outcome.icon className="w-5 h-5 text-primary" />
                 </div>
-                <div className="text-3xl font-bold text-primary mb-1">
+                <div className="text-2xl font-bold text-primary mb-1">
                   <AnimatedNumber value={outcome.metric} suffix={outcome.suffix} isVisible={isVisible} />
                 </div>
-                <div className="font-semibold mb-2">{outcome.label}</div>
-                <p className="text-sm text-muted-foreground">{outcome.description}</p>
+                <div className="font-semibold text-sm mb-1">{outcome.label}</div>
+                <p className="text-xs text-muted-foreground">{outcome.description}</p>
               </div>
             );
           })}
         </div>
 
         {/* Testimonials */}
-        <div className="space-y-12 max-w-6xl mx-auto">
+        <div className="space-y-8 max-w-4xl mx-auto">
           {testimonials.map((testimonial, index) => {
             const cardRef = useRef<HTMLDivElement>(null);
             return (
               <div
                 key={testimonial.name}
                 ref={cardRef}
-                className="bg-card rounded-2xl overflow-hidden card-magnetic-glow"
+                className="bg-card rounded-xl overflow-hidden card-magnetic-glow"
                 style={{ ...getGlowStyle(cardRef.current), animationDelay: `${index * 0.1}s` }}
               >
-                <div className="grid lg:grid-cols-2 gap-8">
+                <div className="grid lg:grid-cols-2 gap-6">
                   {/* Video Section */}
-                  <div className="aspect-video lg:aspect-auto bg-gradient-to-br from-electric-blue/10 to-warm-pink/10 flex items-center justify-center relative group cursor-pointer">
+                  <div className="aspect-video bg-gradient-to-br from-electric-blue/10 to-warm-pink/10 flex items-center justify-center relative group cursor-pointer">
                     <div className="absolute inset-0 bg-black/20 group-hover:bg-black/30 transition-all"></div>
-                    <div className="relative z-10 w-20 h-20 rounded-full bg-white/90 flex items-center justify-center group-hover:scale-110 transition-transform">
-                      <Play className="w-8 h-8 text-primary ml-1" />
+                    <div className="relative z-10 w-14 h-14 rounded-full bg-white/90 flex items-center justify-center group-hover:scale-110 transition-transform">
+                      <Play className="w-6 h-6 text-primary ml-1" />
                     </div>
                   </div>
 
                   {/* Content Section */}
-                  <div className="p-8 flex flex-col justify-between">
+                  <div className="p-6 flex flex-col justify-between">
                     <div>
-                      <blockquote className="text-lg text-foreground mb-6 leading-relaxed">
+                      <blockquote className="text-base text-foreground mb-4 leading-relaxed">
                         "{testimonial.quote}"
                       </blockquote>
-                      <div className="mb-6">
-                        <div className="font-bold text-foreground">{testimonial.name}</div>
-                        <div className="text-sm text-muted-foreground">{testimonial.role}</div>
+                      <div className="mb-4">
+                        <div className="font-bold text-foreground text-sm">{testimonial.name}</div>
+                        <div className="text-xs text-muted-foreground">{testimonial.role}</div>
                       </div>
                     </div>
 
-                    <div className="space-y-4">
+                    <div className="space-y-3">
                       {testimonial.metrics.map((metric) => (
                         <div key={metric.label}>
-                          <div className="flex justify-between mb-2">
-                            <span className="text-sm text-muted-foreground">{metric.label}</span>
-                            <span className="font-bold gradient-text">{metric.value}</span>
+                          <div className="flex justify-between mb-1">
+                            <span className="text-xs text-muted-foreground">{metric.label}</span>
+                            <span className="font-bold text-sm gradient-text">{metric.value}</span>
                           </div>
                           <AnimatedProgressBar progress={metric.progress} color={metric.color} isVisible={isVisible} />
                         </div>

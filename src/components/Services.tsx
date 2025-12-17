@@ -71,13 +71,13 @@ const Services = () => {
     <section className="relative py-24 lg:py-12 bg-background overflow-hidden w-full" id="services">
       <div className="container mx-auto px-6 relative z-10">
         <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold mb-4">
-            Scale your{" "}
-            <span className="inline-block relative h-[1.2em] overflow-hidden align-bottom">
+          <h2 className="text-4xl md:text-5xl font-bold mb-4 flex items-baseline justify-center gap-3">
+            <span>Scale your</span>
+            <span className="inline-block relative h-[1.2em] w-[180px] md:w-[240px] overflow-hidden">
               {placeholders.map((word, index) => (
                 <span
                   key={word}
-                  className={`gradient-text absolute left-0 transition-all duration-500 ease-out ${
+                  className={`gradient-text absolute left-0 bottom-0 transition-all duration-500 ease-out ${
                     index === currentPlaceholder
                       ? "translate-y-0 opacity-100"
                       : index < currentPlaceholder || (currentPlaceholder === 0 && index === placeholders.length - 1)
@@ -88,7 +88,6 @@ const Services = () => {
                   {word}
                 </span>
               ))}
-              <span className="invisible">{placeholders[0]}</span>
             </span>
           </h2>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
