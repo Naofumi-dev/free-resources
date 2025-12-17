@@ -18,8 +18,8 @@ const ValueFraming = () => {
       <div className="container mx-auto px-6 relative z-10">
         <div className="max-w-5xl mx-auto">
           <div className="grid md:grid-cols-2 gap-8">
-            {/* Challenge Column - Old/Past Style */}
-            <div className="relative bg-card p-8 rounded-2xl border border-border/50 overflow-hidden">
+            {/* Challenge Column - Old/Past Style (Muted) */}
+            <div className="relative bg-card p-8 rounded-2xl card-muted overflow-hidden">
               {/* Old/Past visual indicator */}
               <div className="absolute top-0 left-0 w-full h-1 bg-muted-foreground/30" />
               <div className="absolute top-4 right-4">
@@ -49,8 +49,8 @@ const ValueFraming = () => {
               <div className="absolute inset-0 bg-gradient-to-br from-transparent to-muted/20 pointer-events-none rounded-2xl" />
             </div>
 
-            {/* Advantage Column - New/Modern Style */}
-            <div className="relative bg-card p-8 rounded-2xl border-2 border-primary/30 overflow-hidden shadow-lg">
+            {/* Advantage Column - New/Modern Style (Magnetic Glow) */}
+            <div className="relative bg-card p-8 rounded-2xl card-magnetic-glow overflow-hidden">
               {/* New/Modern visual indicator */}
               <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-primary to-secondary" />
               <div className="absolute top-4 right-4">

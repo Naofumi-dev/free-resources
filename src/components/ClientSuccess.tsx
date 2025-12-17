@@ -127,7 +127,7 @@ const ClientSuccess = () => {
           {outcomes.map((outcome, index) => (
             <div
               key={outcome.label}
-              className="bg-card p-6 rounded-2xl border border-border/50 text-center"
+              className="bg-card p-6 rounded-2xl card-magnetic-glow text-center"
               style={{ animationDelay: `${index * 0.1}s` }}
             >
               <div className="inline-flex p-3 rounded-xl bg-gradient-to-br from-electric-blue/10 to-warm-pink/10 mb-4">
@@ -147,7 +147,7 @@ const ClientSuccess = () => {
           {testimonials.map((testimonial, index) => (
             <div
               key={testimonial.name}
-              className="bg-card rounded-2xl overflow-hidden border border-border/50"
+              className="bg-card rounded-2xl overflow-hidden card-magnetic-glow"
               style={{ animationDelay: `${index * 0.1}s` }}
             >
               <div className="grid lg:grid-cols-2 gap-8">

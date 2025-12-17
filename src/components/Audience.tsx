@@ -40,7 +40,7 @@ const Audience = () => {
           {audiences.map((audience, index) => (
             <div 
               key={audience.title}
-              className="group bg-card p-8 rounded-2xl border border-border/50 hover:border-primary/50 transition-all duration-300 card-glow"
+              className="group bg-card p-8 rounded-2xl card-magnetic-glow"
               style={{ animationDelay: `${index * 0.05}s` }}
             >
               <div className="flex items-start gap-4">
