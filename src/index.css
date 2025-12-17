@@ -176,6 +176,24 @@ All colors MUST be HSL.
     transform: translateY(-2px);
   }
 
+  /* Card with top gradient border */
+  .card-top-gradient {
+    position: relative;
+  }
+
+  .card-top-gradient::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--gradient-primary);
+    border-radius: inherit;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+  }
+
   .animate-float {
     animation: float 6s ease-in-out infinite;
   }

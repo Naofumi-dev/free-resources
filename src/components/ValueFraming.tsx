@@ -17,14 +17,11 @@ const ValueFraming = () => {
     <section className="relative py-20 lg:py-12 bg-muted/30 overflow-hidden w-full">
       <div className="container mx-auto px-6 relative z-10">
         <div className="max-w-5xl mx-auto">
-          {/* Section Title with Gradient Line */}
+          {/* Section Title */}
           <div className="text-center mb-12">
-            <div className="inline-block relative">
-              <div className="absolute -top-2 left-0 right-0 h-1 bg-gradient-to-r from-primary via-secondary to-primary rounded-full" />
-              <h2 className="text-3xl md:text-4xl font-bold pt-4">
-                The <span className="gradient-text">Scaling</span> Challenge
-              </h2>
-            </div>
+            <h2 className="text-4xl md:text-5xl font-bold mb-4">
+              The <span className="gradient-text">Scaling</span> Challenge
+            </h2>
           </div>
           
           <div className="grid md:grid-cols-2 gap-8">

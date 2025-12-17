@@ -9,8 +9,9 @@ const Hero = () => {
           {/* Left Column - Text Content */}
           <div className="text-center lg:text-left">
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-heading font-bold mb-6 leading-tight animate-fade-up">
-              <span className="text-foreground block mb-2">Grow Faster and Work Less</span>
-              <span className="gradient-hero-text block">With Modern AI-Powered Technologies</span>
+              <span className="text-foreground block">
+                Improve scalability by <span className="gradient-hero-text">30–50% through AI infrastructure</span>
+              </span>
             </h1>
 
             <p
