@@ -36,7 +36,7 @@ const services = [
 
 const Services = () => {
   return (
-    <section className="relative py-24 bg-background overflow-hidden" id="services">
+    <section className="relative py-24 lg:py-12 bg-background overflow-hidden w-full" id="services">
       <TechTexture />
       <div className="container mx-auto px-6 relative z-10">
         <div className="text-center mb-16">
