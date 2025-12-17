@@ -1,5 +1,5 @@
 import { Zap, TrendingUp, Filter, Globe, Database, FileText, ArrowRight } from "lucide-react";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 
 const services = [
   {
@@ -45,6 +45,9 @@ const placeholders = ["business", "leads", "sales", "operations"];
 const Services = () => {
   const [currentPlaceholder, setCurrentPlaceholder] = useState(0);
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
+  const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
+  const containerRef = useRef<HTMLDivElement>(null);
+  const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -53,10 +56,43 @@ const Services = () => {
     return () => clearInterval(interval);
   }, []);
 
+  const handleMouseMove = (e: React.MouseEvent) => {
+    if (!containerRef.current) return;
+    const rect = containerRef.current.getBoundingClientRect();
+    setMousePos({ x: e.clientX - rect.left, y: e.clientY - rect.top });
+  };
+
+  const getCardGlowStyle = (index: number) => {
+    const card = cardRefs.current[index];
+    if (!card || !containerRef.current) return { opacity: 0 };
+    
+    const rect = card.getBoundingClientRect();
+    const containerRect = containerRef.current.getBoundingClientRect();
+    
+    const cardCenterX = rect.left - containerRect.left + rect.width / 2;
+    const cardCenterY = rect.top - containerRect.top + rect.height / 2;
+    
+    const distance = Math.sqrt(
+      Math.pow(mousePos.x - cardCenterX, 2) + Math.pow(mousePos.y - cardCenterY, 2)
+    );
+    
+    const maxDistance = 350;
+    const intensity = Math.max(0, 1 - distance / maxDistance);
+    
+    const relativeX = ((mousePos.x - (rect.left - containerRect.left)) / rect.width) * 100;
+    const relativeY = ((mousePos.y - (rect.top - containerRect.top)) / rect.height) * 100;
+    
+    return {
+      '--glow-x': `${relativeX}%`,
+      '--glow-y': `${relativeY}%`,
+      '--glow-opacity': intensity * 0.6,
+    } as React.CSSProperties;
+  };
+
   return (
     <section className="relative py-24 lg:py-32 bg-background overflow-hidden w-full" id="services">
       {/* Subtle grid pattern background */}
-      <div className="absolute inset-0 opacity-[0.015]" style={{
+      <div className="absolute inset-0 opacity-[0.02]" style={{
         backgroundImage: `linear-gradient(hsl(var(--foreground)) 1px, transparent 1px), linear-gradient(90deg, hsl(var(--foreground)) 1px, transparent 1px)`,
         backgroundSize: '60px 60px'
       }} />
@@ -95,31 +131,50 @@ const Services = () => {
         </div>
 
         {/* Services Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-px bg-border/50 rounded-2xl overflow-hidden">
+        <div 
+          ref={containerRef}
+          onMouseMove={handleMouseMove}
+          className="grid md:grid-cols-2 lg:grid-cols-3 gap-5"
+        >
           {services.map((service, index) => (
             <div
               key={service.title}
-              className="group relative bg-background p-8 lg:p-10 transition-all duration-500"
+              ref={(el) => (cardRefs.current[index] = el)}
+              className="group relative bg-card rounded-2xl p-8 lg:p-10 transition-all duration-300 border border-border/60 shadow-sm hover:shadow-xl hover:shadow-primary/5 hover:-translate-y-1"
+              style={getCardGlowStyle(index)}
               onMouseEnter={() => setHoveredIndex(index)}
               onMouseLeave={() => setHoveredIndex(null)}
             >
-              {/* Hover background effect */}
+              {/* Magnetic glow effect */}
               <div 
-                className={`absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-secondary/5 transition-opacity duration-500 ${
-                  hoveredIndex === index ? 'opacity-100' : 'opacity-0'
-                }`}
+                className="absolute inset-0 rounded-2xl pointer-events-none transition-opacity duration-300"
+                style={{
+                  background: `radial-gradient(600px circle at var(--glow-x, 50%) var(--glow-y, 50%), hsl(var(--primary) / var(--glow-opacity, 0)), transparent 40%)`,
+                }}
+              />
+              
+              {/* Card border glow */}
+              <div 
+                className="absolute inset-0 rounded-2xl pointer-events-none transition-opacity duration-300"
+                style={{
+                  background: `radial-gradient(400px circle at var(--glow-x, 50%) var(--glow-y, 50%), hsl(var(--primary) / calc(var(--glow-opacity, 0) * 0.5)), transparent 40%)`,
+                  padding: '1px',
+                  mask: 'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)',
+                  maskComposite: 'xor',
+                  WebkitMaskComposite: 'xor',
+                }}
               />
               
               <div className="relative z-10">
                 {/* Number + Icon row */}
                 <div className="flex items-start justify-between mb-8">
-                  <span className="text-xs font-mono text-muted-foreground/60 tracking-wider">
+                  <span className="text-xs font-mono text-muted-foreground/50 tracking-wider">
                     {service.number}
                   </span>
-                  <div className={`p-3 rounded-xl border transition-all duration-300 ${
+                  <div className={`p-3.5 rounded-xl border-2 transition-all duration-300 ${
                     hoveredIndex === index 
-                      ? 'border-primary/30 bg-primary/5' 
-                      : 'border-border/50 bg-transparent'
+                      ? 'border-primary/40 bg-primary/10 shadow-lg shadow-primary/10' 
+                      : 'border-border bg-muted/30'
                   }`}>
                     <service.icon className={`w-5 h-5 transition-colors duration-300 ${
                       hoveredIndex === index ? 'text-primary' : 'text-muted-foreground'
@@ -147,8 +202,8 @@ const Services = () => {
               </div>
 
               {/* Bottom accent line */}
-              <div className={`absolute bottom-0 left-0 h-[2px] bg-gradient-to-r from-primary to-secondary transition-all duration-500 ${
-                hoveredIndex === index ? 'w-full' : 'w-0'
+              <div className={`absolute bottom-0 left-4 right-4 h-[2px] rounded-full bg-gradient-to-r from-primary to-secondary transition-all duration-500 ${
+                hoveredIndex === index ? 'opacity-100' : 'opacity-0'
               }`} />
             </div>
           ))}
