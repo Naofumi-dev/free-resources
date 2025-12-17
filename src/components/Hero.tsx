@@ -27,7 +27,7 @@ const Hero = () => {
             animationDelay: "0.4s",
           }}
         >
-          <Button variant="gradient" size="lg" className="text-lg px-12 py-6 h-auto" asChild>
+          <Button variant="hero" size="lg" className="text-lg px-12 py-6 h-auto" asChild>
             <a href="#contact">Request Free 30-min Consultation</a>
           </Button>
         </div>
