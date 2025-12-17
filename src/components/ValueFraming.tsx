@@ -23,7 +23,7 @@ const ValueFraming = () => {
               The <span className="gradient-text">Scaling</span> Challenge
             </h2>
           </div>
-          
+
           <div className="grid md:grid-cols-2 gap-8">
             {/* Challenge Column - Old/Past Style (Muted) */}
             <div className="relative bg-card p-8 rounded-2xl card-muted overflow-hidden">
@@ -34,7 +34,7 @@ const ValueFraming = () => {
                   Traditional
                 </span>
               </div>
-              
+
               <div className="flex items-center gap-3 mb-6 mt-4">
                 <div className="p-2 rounded-lg bg-muted border border-dashed border-muted-foreground/30">
                   <AlertTriangle className="w-5 h-5 text-muted-foreground" />
@@ -47,11 +47,13 @@ const ValueFraming = () => {
                 {challenges.map((challenge, index) => (
                   <li key={index} className="flex items-start gap-3 opacity-70">
                     <span className="w-1.5 h-1.5 rounded-full bg-muted-foreground mt-2 flex-shrink-0" />
-                    <span className="text-foreground/70 line-through decoration-muted-foreground/30">{challenge}</span>
+                    <span className="text-foreground/70 line-through decoration-muted-foreground/30">
+                      {challenge}
+                    </span>
                   </li>
                 ))}
               </ul>
-              
+
               {/* Faded/old effect overlay */}
               <div className="absolute inset-0 bg-gradient-to-br from-transparent to-muted/20 pointer-events-none rounded-2xl" />
             </div>
@@ -63,7 +65,7 @@ const ValueFraming = () => {
                   AI-Powered
                 </span>
               </div>
-              
+
               <div className="flex items-center gap-3 mb-6 mt-4">
                 <div className="p-2 rounded-lg bg-gradient-to-br from-primary/20 to-secondary/20 border border-primary/20">
                   <CheckCircle className="w-5 h-5 text-primary" />
@@ -76,11 +78,13 @@ const ValueFraming = () => {
                 {advantages.map((advantage, index) => (
                   <li key={index} className="flex items-start gap-3">
                     <span className="w-2 h-2 rounded-full bg-gradient-to-r from-primary to-secondary mt-2 flex-shrink-0 animate-pulse" />
-                    <span className="text-foreground font-medium">{advantage}</span>
+                    <span className="text-foreground font-medium">
+                      {advantage}
+                    </span>
                   </li>
                 ))}
               </ul>
-              
+
               {/* Glow effect */}
               <div className="absolute -bottom-10 -right-10 w-40 h-40 bg-primary/10 rounded-full blur-3xl pointer-events-none" />
             </div>
@@ -95,7 +99,9 @@ const ValueFraming = () => {
               </p>
               <footer className="mt-4 text-muted-foreground">
                 <cite className="not-italic">
-                  <span className="font-semibold text-foreground">Reid Hoffman</span>
+                  <span className="font-semibold text-foreground">
+                    Reid Hoffman
+                  </span>
                   <span className="mx-2">—</span>
                   <span>Co-founder, LinkedIn</span>
                 </cite>
