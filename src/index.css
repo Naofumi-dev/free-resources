@@ -143,13 +143,19 @@ All colors MUST be HSL.
     inset: 0;
     border-radius: inherit;
     background: radial-gradient(
-      400px circle at var(--glow-x) var(--glow-y),
-      hsl(210 100% 70% / calc(0.12 * var(--glow-intensity))),
-      transparent 40%
+      500px circle at var(--glow-x) var(--glow-y),
+      hsl(225 100% 60% / calc(0.35 * var(--glow-intensity))),
+      hsl(280 60% 55% / calc(0.15 * var(--glow-intensity))) 30%,
+      transparent 50%
     );
     z-index: 0;
     pointer-events: none;
     transition: opacity 0.2s ease;
+  }
+
+  .card-magnetic-glow > * {
+    position: relative;
+    z-index: 1;
   }
 
   .card-magnetic-glow:hover {
