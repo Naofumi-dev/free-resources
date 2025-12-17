@@ -19,13 +19,18 @@ const ValueFraming = () => {
       <AnimatedCurves />
       <div className="container mx-auto px-6 relative z-10">
         <div className="max-w-5xl mx-auto">
+          <div className="flex items-center gap-3 mb-6">
+            <div className="h-px w-12 bg-primary" />
+            <span className="text-sm font-medium tracking-widest text-primary uppercase">Value</span>
+            <div className="h-px w-12 bg-primary" />
+          </div>
           {/* Section Title */}
           <div className="text-center mb-12">
             <h2 className="text-4xl md:text-5xl font-bold mb-4">
               The <span className="gradient-text">Scaling</span> Challenge
             </h2>
           </div>
-          
+
           <div className="grid md:grid-cols-2 gap-8">
             {/* Challenge Column - Old/Past Style (Muted) */}
             <div className="relative bg-card p-8 rounded-2xl card-muted overflow-hidden">
@@ -36,14 +41,12 @@ const ValueFraming = () => {
                   Traditional
                 </span>
               </div>
-              
+
               <div className="flex items-center gap-3 mb-6 mt-4">
                 <div className="p-2 rounded-lg bg-muted border border-dashed border-muted-foreground/30">
                   <AlertTriangle className="w-5 h-5 text-muted-foreground" />
                 </div>
-                <h3 className="text-lg font-semibold text-muted-foreground">
-                  Why Businesses Struggle to Scale
-                </h3>
+                <h3 className="text-lg font-semibold text-muted-foreground">Why Businesses Struggle to Scale</h3>
               </div>
               <ul className="space-y-4">
                 {challenges.map((challenge, index) => (
@@ -53,7 +56,7 @@ const ValueFraming = () => {
                   </li>
                 ))}
               </ul>
-              
+
               {/* Faded/old effect overlay */}
               <div className="absolute inset-0 bg-gradient-to-br from-transparent to-muted/20 pointer-events-none rounded-2xl" />
             </div>
@@ -65,14 +68,12 @@ const ValueFraming = () => {
                   AI-Powered
                 </span>
               </div>
-              
+
               <div className="flex items-center gap-3 mb-6 mt-4">
                 <div className="p-2 rounded-lg bg-gradient-to-br from-primary/20 to-secondary/20 border border-primary/20">
                   <CheckCircle className="w-5 h-5 text-primary" />
                 </div>
-                <h3 className="text-lg font-semibold text-foreground">
-                  How High-Performers Operate
-                </h3>
+                <h3 className="text-lg font-semibold text-foreground">How High-Performers Operate</h3>
               </div>
               <ul className="space-y-4">
                 {advantages.map((advantage, index) => (
@@ -82,7 +83,7 @@ const ValueFraming = () => {
                   </li>
                 ))}
               </ul>
-              
+
               {/* Glow effect */}
               <div className="absolute -bottom-10 -right-10 w-40 h-40 bg-primary/10 rounded-full blur-3xl pointer-events-none" />
             </div>
