@@ -5,33 +5,33 @@ const services = [
   {
     icon: Zap,
     title: "Automated Operations",
-    description: "Reduce manual workload and improve consistency across all business processes."
+    description: "Reduce manual workload and improve consistency across all business processes.",
   },
   {
     icon: TrendingUp,
     title: "Scalable Marketing Systems",
-    description: "Run campaigns and follow-ups automatically with intelligent targeting."
+    description: "Run campaigns and follow-ups automatically with intelligent targeting.",
   },
   {
     icon: Filter,
     title: "High-Performance Funnels",
-    description: "Convert leads more efficiently with intelligent routing and nurturing."
+    description: "Convert leads more efficiently with intelligent routing and nurturing.",
   },
   {
     icon: Globe,
     title: "Modern Websites",
-    description: "Built to support automation, conversion, and seamless integrations."
+    description: "Built to support automation, conversion, and seamless integrations.",
   },
   {
     icon: Database,
     title: "Connected CRM Systems",
-    description: "Centralize data and streamline workflows across all customer touchpoints."
+    description: "Centralize data and streamline workflows across all customer touchpoints.",
   },
   {
     icon: FileText,
     title: "Operational Clarity",
-    description: "Documented processes that scale with growth and ensure consistency."
-  }
+    description: "Documented processes that scale with growth and ensure consistency.",
+  },
 ];
 
 const placeholders = ["business", "leads", "sales", "operations"];
@@ -64,7 +64,11 @@ const Services = () => {
     const intensity = Math.max(0, 1 - distance / 400);
     const relativeX = ((mousePos.x - (rect.left - containerRect.left)) / rect.width) * 100;
     const relativeY = ((mousePos.y - (rect.top - containerRect.top)) / rect.height) * 100;
-    return { "--glow-x": `${relativeX}%`, "--glow-y": `${relativeY}%`, "--glow-intensity": intensity } as React.CSSProperties;
+    return {
+      "--glow-x": `${relativeX}%`,
+      "--glow-y": `${relativeY}%`,
+      "--glow-intensity": intensity,
+    } as React.CSSProperties;
   };
 
   return (
@@ -73,7 +77,7 @@ const Services = () => {
         <div className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-bold mb-4 flex items-baseline justify-center gap-3">
             <span>Scale your</span>
-            <span className="inline-block relative h-[1.2em] w-[180px] md:w-[240px] overflow-hidden">
+            <span className="inline-block relative -mb-2 h-[1.2em] w-[180px] md:w-[240px] overflow-hidden">
               {placeholders.map((word, index) => (
                 <span
                   key={word}
@@ -81,8 +85,8 @@ const Services = () => {
                     index === currentPlaceholder
                       ? "translate-y-0 opacity-100"
                       : index < currentPlaceholder || (currentPlaceholder === 0 && index === placeholders.length - 1)
-                      ? "-translate-y-full opacity-0"
-                      : "translate-y-full opacity-0"
+                        ? "-translate-y-full opacity-0"
+                        : "translate-y-full opacity-0"
                   }`}
                 >
                   {word}
@@ -95,15 +99,11 @@ const Services = () => {
           </p>
         </div>
 
-        <div 
-          ref={containerRef}
-          onMouseMove={handleMouseMove}
-          className="grid md:grid-cols-2 lg:grid-cols-3 gap-8"
-        >
+        <div ref={containerRef} onMouseMove={handleMouseMove} className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
           {services.map((service, index) => {
             const cardRef = useRef<HTMLDivElement>(null);
             return (
-              <div 
+              <div
                 key={service.title}
                 ref={cardRef}
                 className="card-magnetic-glow card-top-gradient bg-card p-8 rounded-2xl"
