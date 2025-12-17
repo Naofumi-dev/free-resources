@@ -325,35 +325,4 @@ All colors MUST be HSL.
   .animate-border-glow {
     animation: border-glow 2s ease-in-out infinite;
   }
-
-  /* Lightning animation */
-  @keyframes lightning {
-    0% {
-      transform: translateX(-100%) translateY(-50%);
-      opacity: 0;
-    }
-    5% {
-      opacity: 1;
-    }
-    15% {
-      opacity: 1;
-    }
-    20% {
-      transform: translateX(100%) translateY(-50%);
-      opacity: 0;
-    }
-    100% {
-      transform: translateX(100%) translateY(-50%);
-      opacity: 0;
-    }
-  }
-
-  .animate-lightning {
-    animation: lightning 5s ease-in-out infinite;
-  }
-
-  .lightning-path {
-    stroke-dasharray: 1000;
-    stroke-dashoffset: 0;
-  }
 }

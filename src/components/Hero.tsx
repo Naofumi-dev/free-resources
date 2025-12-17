@@ -1,49 +1,10 @@
 import { Button } from "@/components/ui/button";
 import WorkflowAnimation from "@/components/WorkflowAnimation";
-
-const LightningBolt = () => {
-  return (
-    <div className="absolute inset-0 pointer-events-none overflow-hidden z-20">
-      <svg
-        className="absolute top-1/2 -translate-y-1/2 w-full h-32 animate-lightning"
-        viewBox="0 0 1200 100"
-        preserveAspectRatio="none"
-        fill="none"
-      >
-        <defs>
-          <linearGradient id="lightning-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="hsl(var(--primary))" stopOpacity="0" />
-            <stop offset="40%" stopColor="hsl(var(--primary))" stopOpacity="1" />
-            <stop offset="60%" stopColor="hsl(var(--secondary))" stopOpacity="1" />
-            <stop offset="100%" stopColor="hsl(var(--secondary))" stopOpacity="0" />
-          </linearGradient>
-          <filter id="lightning-glow" x="-50%" y="-50%" width="200%" height="200%">
-            <feGaussianBlur stdDeviation="3" result="blur" />
-            <feMerge>
-              <feMergeNode in="blur" />
-              <feMergeNode in="SourceGraphic" />
-            </feMerge>
-          </filter>
-        </defs>
-        <path
-          d="M0 50 L80 50 L100 30 L120 70 L140 25 L160 75 L180 35 L200 65 L220 40 L240 50 L1200 50"
-          stroke="url(#lightning-gradient)"
-          strokeWidth="3"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          filter="url(#lightning-glow)"
-          className="lightning-path"
-        />
-      </svg>
-    </div>
-  );
-};
+import { Mouse } from "lucide-react";
 
 const Hero = () => {
   return (
     <section className="relative min-h-[90vh] lg:min-h-0 lg:h-full w-full flex items-center overflow-hidden bg-background">
-      <LightningBolt />
-      
       <div className="container mx-auto px-6 relative z-10">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-8 items-center">
           {/* Left Column - Text Content */}
