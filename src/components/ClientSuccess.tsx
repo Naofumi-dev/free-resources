@@ -91,7 +91,28 @@ const AnimatedProgressBar = ({ progress, color, isVisible }: { progress: number;
 
 const ClientSuccess = () => {
   const sectionRef = useRef<HTMLElement>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
   const [isVisible, setIsVisible] = useState(false);
+  const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
+
+  const handleMouseMove = (e: React.MouseEvent) => {
+    if (!containerRef.current) return;
+    const rect = containerRef.current.getBoundingClientRect();
+    setMousePos({ x: e.clientX - rect.left, y: e.clientY - rect.top });
+  };
+
+  const getGlowStyle = (cardRef: HTMLDivElement | null) => {
+    if (!cardRef || !containerRef.current) return {};
+    const rect = cardRef.getBoundingClientRect();
+    const containerRect = containerRef.current.getBoundingClientRect();
+    const cardCenterX = rect.left - containerRect.left + rect.width / 2;
+    const cardCenterY = rect.top - containerRect.top + rect.height / 2;
+    const distance = Math.sqrt(Math.pow(mousePos.x - cardCenterX, 2) + Math.pow(mousePos.y - cardCenterY, 2));
+    const intensity = Math.max(0, 1 - distance / 400);
+    const relativeX = ((mousePos.x - (rect.left - containerRect.left)) / rect.width) * 100;
+    const relativeY = ((mousePos.y - (rect.top - containerRect.top)) / rect.height) * 100;
+    return { "--glow-x": `${relativeX}%`, "--glow-y": `${relativeY}%`, "--glow-intensity": intensity } as React.CSSProperties;
+  };
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -113,7 +134,11 @@ const ClientSuccess = () => {
 
   return (
     <section ref={sectionRef} className="relative py-24 lg:py-8 bg-muted/30 overflow-hidden w-full">
-      <div className="container mx-auto px-6 relative z-10">
+      <div 
+        ref={containerRef}
+        onMouseMove={handleMouseMove}
+        className="container mx-auto px-6 relative z-10"
+      >
         <div className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-bold mb-4">
             <span className="gradient-text">Measured</span> Outcomes
@@ -124,68 +149,76 @@ const ClientSuccess = () => {
         </div>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto mb-12">
-          {outcomes.map((outcome, index) => (
-            <div
-              key={outcome.label}
-              className="bg-card p-6 rounded-2xl card-magnetic-glow text-center"
-              style={{ animationDelay: `${index * 0.1}s` }}
-            >
-              <div className="inline-flex p-3 rounded-xl bg-gradient-to-br from-electric-blue/10 to-warm-pink/10 mb-4">
-                <outcome.icon className="w-6 h-6 text-primary" />
+          {outcomes.map((outcome, index) => {
+            const cardRef = useRef<HTMLDivElement>(null);
+            return (
+              <div
+                key={outcome.label}
+                ref={cardRef}
+                className="bg-card p-6 rounded-2xl card-magnetic-glow text-center"
+                style={{ ...getGlowStyle(cardRef.current), animationDelay: `${index * 0.1}s` }}
+              >
+                <div className="inline-flex p-3 rounded-xl bg-gradient-to-br from-electric-blue/10 to-warm-pink/10 mb-4">
+                  <outcome.icon className="w-6 h-6 text-primary" />
+                </div>
+                <div className="text-3xl font-bold text-primary mb-1">
+                  <AnimatedNumber value={outcome.metric} suffix={outcome.suffix} isVisible={isVisible} />
+                </div>
+                <div className="font-semibold mb-2">{outcome.label}</div>
+                <p className="text-sm text-muted-foreground">{outcome.description}</p>
               </div>
-              <div className="text-3xl font-bold text-primary mb-1">
-                <AnimatedNumber value={outcome.metric} suffix={outcome.suffix} isVisible={isVisible} />
-              </div>
-              <div className="font-semibold mb-2">{outcome.label}</div>
-              <p className="text-sm text-muted-foreground">{outcome.description}</p>
-            </div>
-          ))}
+            );
+          })}
         </div>
 
         {/* Testimonials */}
         <div className="space-y-12 max-w-6xl mx-auto">
-          {testimonials.map((testimonial, index) => (
-            <div
-              key={testimonial.name}
-              className="bg-card rounded-2xl overflow-hidden card-magnetic-glow"
-              style={{ animationDelay: `${index * 0.1}s` }}
-            >
-              <div className="grid lg:grid-cols-2 gap-8">
-                {/* Video Section */}
-                <div className="aspect-video lg:aspect-auto bg-gradient-to-br from-electric-blue/10 to-warm-pink/10 flex items-center justify-center relative group cursor-pointer">
-                  <div className="absolute inset-0 bg-black/20 group-hover:bg-black/30 transition-all"></div>
-                  <div className="relative z-10 w-20 h-20 rounded-full bg-white/90 flex items-center justify-center group-hover:scale-110 transition-transform">
-                    <Play className="w-8 h-8 text-primary ml-1" />
-                  </div>
-                </div>
-
-                {/* Content Section */}
-                <div className="p-8 flex flex-col justify-between">
-                  <div>
-                    <blockquote className="text-lg text-foreground mb-6 leading-relaxed">
-                      "{testimonial.quote}"
-                    </blockquote>
-                    <div className="mb-6">
-                      <div className="font-bold text-foreground">{testimonial.name}</div>
-                      <div className="text-sm text-muted-foreground">{testimonial.role}</div>
+          {testimonials.map((testimonial, index) => {
+            const cardRef = useRef<HTMLDivElement>(null);
+            return (
+              <div
+                key={testimonial.name}
+                ref={cardRef}
+                className="bg-card rounded-2xl overflow-hidden card-magnetic-glow"
+                style={{ ...getGlowStyle(cardRef.current), animationDelay: `${index * 0.1}s` }}
+              >
+                <div className="grid lg:grid-cols-2 gap-8">
+                  {/* Video Section */}
+                  <div className="aspect-video lg:aspect-auto bg-gradient-to-br from-electric-blue/10 to-warm-pink/10 flex items-center justify-center relative group cursor-pointer">
+                    <div className="absolute inset-0 bg-black/20 group-hover:bg-black/30 transition-all"></div>
+                    <div className="relative z-10 w-20 h-20 rounded-full bg-white/90 flex items-center justify-center group-hover:scale-110 transition-transform">
+                      <Play className="w-8 h-8 text-primary ml-1" />
                     </div>
                   </div>
 
-                  <div className="space-y-4">
-                    {testimonial.metrics.map((metric) => (
-                      <div key={metric.label}>
-                        <div className="flex justify-between mb-2">
-                          <span className="text-sm text-muted-foreground">{metric.label}</span>
-                          <span className="font-bold gradient-text">{metric.value}</span>
-                        </div>
-                        <AnimatedProgressBar progress={metric.progress} color={metric.color} isVisible={isVisible} />
+                  {/* Content Section */}
+                  <div className="p-8 flex flex-col justify-between">
+                    <div>
+                      <blockquote className="text-lg text-foreground mb-6 leading-relaxed">
+                        "{testimonial.quote}"
+                      </blockquote>
+                      <div className="mb-6">
+                        <div className="font-bold text-foreground">{testimonial.name}</div>
+                        <div className="text-sm text-muted-foreground">{testimonial.role}</div>
                       </div>
-                    ))}
+                    </div>
+
+                    <div className="space-y-4">
+                      {testimonial.metrics.map((metric) => (
+                        <div key={metric.label}>
+                          <div className="flex justify-between mb-2">
+                            <span className="text-sm text-muted-foreground">{metric.label}</span>
+                            <span className="font-bold gradient-text">{metric.value}</span>
+                          </div>
+                          <AnimatedProgressBar progress={metric.progress} color={metric.color} isVisible={isVisible} />
+                        </div>
+                      ))}
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>
