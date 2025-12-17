@@ -1,25 +1,24 @@
-import { useRef, useState } from "react";
+import { useState } from "react";
 
 const audiences = [
   {
     title: "Companies Preparing for Growth",
-    position: "top-left"
+    description: "Organizations planning to scale and seeking systems that grow with them."
   },
   {
     title: "Teams Outgrowing Manual Processes",
-    position: "top-right"
+    description: "Businesses where manual workflows have become a bottleneck."
   },
   {
     title: "Organizations Seeking Operational Leverage",
-    position: "bottom-left"
+    description: "Companies looking to do more with existing resources."
   },
   {
     title: "Businesses Investing in Long-Term Systems",
-    position: "bottom-right"
+    description: "Teams ready to build infrastructure for sustainable growth."
   }
 ];
 
-// Modern minimalist building SVG
 const BuildingIllustration = () => (
   <svg viewBox="0 0 120 160" className="w-full h-full">
     <defs>
@@ -40,22 +39,14 @@ const BuildingIllustration = () => (
       </filter>
     </defs>
     
-    {/* Building base shadow */}
     <ellipse cx="60" cy="155" rx="35" ry="4" fill="hsl(var(--primary))" fillOpacity="0.15" />
     
-    {/* Main building structure */}
     <g filter="url(#buildingGlow)">
-      {/* Building body */}
       <rect x="25" y="40" width="70" height="115" fill="url(#buildingGradient)" rx="2" />
-      
-      {/* Building top section */}
       <rect x="35" y="20" width="50" height="25" fill="url(#buildingGradient)" rx="2" />
-      
-      {/* Antenna/spire */}
       <rect x="57" y="5" width="6" height="18" fill="hsl(var(--primary))" rx="1" />
       <circle cx="60" cy="5" r="3" fill="hsl(var(--secondary))" className="animate-pulse" />
       
-      {/* Window grid */}
       {[0, 1, 2, 3, 4, 5, 6].map((row) => (
         [0, 1, 2, 3].map((col) => (
           <rect
@@ -72,50 +63,17 @@ const BuildingIllustration = () => (
         ))
       ))}
       
-      {/* Entrance */}
       <rect x="48" y="135" width="24" height="20" fill="hsl(var(--background))" fillOpacity="0.8" rx="2" />
       <rect x="58" y="138" width="4" height="17" fill="hsl(var(--primary))" fillOpacity="0.3" />
     </g>
-    
-    {/* Connection point indicators */}
-    <circle cx="25" cy="70" r="4" fill="hsl(var(--primary))" className="animate-pulse" />
-    <circle cx="95" cy="70" r="4" fill="hsl(var(--secondary))" className="animate-pulse" style={{ animationDelay: '0.5s' }} />
-    <circle cx="25" cy="120" r="4" fill="hsl(var(--secondary))" className="animate-pulse" style={{ animationDelay: '1s' }} />
-    <circle cx="95" cy="120" r="4" fill="hsl(var(--primary))" className="animate-pulse" style={{ animationDelay: '1.5s' }} />
   </svg>
 );
 
 const Audience = () => {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
   const [hoveredCard, setHoveredCard] = useState<number | null>(null);
 
-  const handleMouseMove = (e: React.MouseEvent) => {
-    if (!containerRef.current) return;
-    const rect = containerRef.current.getBoundingClientRect();
-    setMousePos({ x: e.clientX - rect.left, y: e.clientY - rect.top });
-  };
-
-  const getGlowStyle = (cardRef: HTMLDivElement | null) => {
-    if (!cardRef || !containerRef.current) return {};
-    const rect = cardRef.getBoundingClientRect();
-    const containerRect = containerRef.current.getBoundingClientRect();
-    const cardCenterX = rect.left - containerRect.left + rect.width / 2;
-    const cardCenterY = rect.top - containerRect.top + rect.height / 2;
-    const distance = Math.sqrt(Math.pow(mousePos.x - cardCenterX, 2) + Math.pow(mousePos.y - cardCenterY, 2));
-    const intensity = Math.max(0, 1 - distance / 400);
-    const relativeX = ((mousePos.x - (rect.left - containerRect.left)) / rect.width) * 100;
-    const relativeY = ((mousePos.y - (rect.top - containerRect.top)) / rect.height) * 100;
-    return { "--glow-x": `${relativeX}%`, "--glow-y": `${relativeY}%`, "--glow-intensity": intensity } as React.CSSProperties;
-  };
-
-  // Card positions for the radial layout
-  const cardPositions = [
-    { top: '5%', left: '0%', lineStart: { x: 100, y: 100 }, lineEnd: { x: 0, y: 0 } },
-    { top: '5%', right: '0%', lineStart: { x: 0, y: 100 }, lineEnd: { x: 100, y: 0 } },
-    { bottom: '5%', left: '0%', lineStart: { x: 100, y: 0 }, lineEnd: { x: 0, y: 100 } },
-    { bottom: '5%', right: '0%', lineStart: { x: 0, y: 0 }, lineEnd: { x: 100, y: 100 } },
-  ];
+  const leftCards = audiences.slice(0, 2);
+  const rightCards = audiences.slice(2, 4);
 
   return (
     <section className="relative py-24 lg:py-12 bg-background overflow-hidden w-full">
@@ -130,145 +88,155 @@ const Audience = () => {
           </p>
         </div>
 
-        <div 
-          ref={containerRef}
-          onMouseMove={handleMouseMove}
-          className="relative max-w-5xl mx-auto h-[500px] md:h-[450px]"
-        >
+        <div className="relative max-w-6xl mx-auto">
           {/* SVG Connection Lines */}
-          <svg className="absolute inset-0 w-full h-full pointer-events-none z-0" preserveAspectRatio="none">
+          <svg className="absolute inset-0 w-full h-full pointer-events-none z-0" viewBox="0 0 1000 400" preserveAspectRatio="xMidYMid meet">
             <defs>
-              <linearGradient id="lineGradient1" x1="100%" y1="100%" x2="0%" y2="0%">
-                <stop offset="0%" stopColor="hsl(var(--primary))" stopOpacity="0.6" />
-                <stop offset="100%" stopColor="hsl(var(--primary))" stopOpacity="0.1" />
+              <linearGradient id="lineGradientL" x1="0%" y1="50%" x2="100%" y2="50%">
+                <stop offset="0%" stopColor="hsl(var(--primary))" stopOpacity="0.1" />
+                <stop offset="100%" stopColor="hsl(var(--primary))" stopOpacity="0.6" />
               </linearGradient>
-              <linearGradient id="lineGradient2" x1="0%" y1="100%" x2="100%" y2="0%">
-                <stop offset="0%" stopColor="hsl(var(--secondary))" stopOpacity="0.6" />
-                <stop offset="100%" stopColor="hsl(var(--secondary))" stopOpacity="0.1" />
-              </linearGradient>
-              <linearGradient id="lineGradient3" x1="100%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stopColor="hsl(var(--secondary))" stopOpacity="0.6" />
-                <stop offset="100%" stopColor="hsl(var(--secondary))" stopOpacity="0.1" />
-              </linearGradient>
-              <linearGradient id="lineGradient4" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="hsl(var(--primary))" stopOpacity="0.6" />
-                <stop offset="100%" stopColor="hsl(var(--primary))" stopOpacity="0.1" />
+              <linearGradient id="lineGradientR" x1="100%" y1="50%" x2="0%" y2="50%">
+                <stop offset="0%" stopColor="hsl(var(--secondary))" stopOpacity="0.1" />
+                <stop offset="100%" stopColor="hsl(var(--secondary))" stopOpacity="0.6" />
               </linearGradient>
             </defs>
             
-            {/* Top-left line */}
+            {/* Left card 1 to building */}
             <path 
-              d="M 25% 22% Q 35% 35% 42% 38%" 
+              d="M 250 100 Q 350 100 420 180" 
               fill="none" 
-              stroke="url(#lineGradient1)" 
+              stroke="url(#lineGradientL)" 
               strokeWidth={hoveredCard === 0 ? "3" : "1.5"}
-              strokeDasharray={hoveredCard === 0 ? "0" : "6 4"}
+              strokeDasharray={hoveredCard === 0 ? "0" : "8 4"}
               className="transition-all duration-300"
             />
-            <circle cx="42%" cy="38%" r="4" fill="hsl(var(--primary))" className={hoveredCard === 0 ? "animate-pulse" : ""} />
+            <circle cx="420" cy="180" r="5" fill="hsl(var(--primary))" fillOpacity={hoveredCard === 0 ? 1 : 0.5} className="transition-all duration-300" />
             
-            {/* Top-right line */}
+            {/* Left card 2 to building */}
             <path 
-              d="M 75% 22% Q 65% 35% 58% 38%" 
+              d="M 250 300 Q 350 300 420 220" 
               fill="none" 
-              stroke="url(#lineGradient2)" 
+              stroke="url(#lineGradientL)" 
               strokeWidth={hoveredCard === 1 ? "3" : "1.5"}
-              strokeDasharray={hoveredCard === 1 ? "0" : "6 4"}
+              strokeDasharray={hoveredCard === 1 ? "0" : "8 4"}
               className="transition-all duration-300"
             />
-            <circle cx="58%" cy="38%" r="4" fill="hsl(var(--secondary))" className={hoveredCard === 1 ? "animate-pulse" : ""} />
+            <circle cx="420" cy="220" r="5" fill="hsl(var(--primary))" fillOpacity={hoveredCard === 1 ? 1 : 0.5} className="transition-all duration-300" />
             
-            {/* Bottom-left line */}
+            {/* Right card 1 to building */}
             <path 
-              d="M 25% 78% Q 35% 65% 42% 62%" 
+              d="M 750 100 Q 650 100 580 180" 
               fill="none" 
-              stroke="url(#lineGradient3)" 
+              stroke="url(#lineGradientR)" 
               strokeWidth={hoveredCard === 2 ? "3" : "1.5"}
-              strokeDasharray={hoveredCard === 2 ? "0" : "6 4"}
+              strokeDasharray={hoveredCard === 2 ? "0" : "8 4"}
               className="transition-all duration-300"
             />
-            <circle cx="42%" cy="62%" r="4" fill="hsl(var(--secondary))" className={hoveredCard === 2 ? "animate-pulse" : ""} />
+            <circle cx="580" cy="180" r="5" fill="hsl(var(--secondary))" fillOpacity={hoveredCard === 2 ? 1 : 0.5} className="transition-all duration-300" />
             
-            {/* Bottom-right line */}
+            {/* Right card 2 to building */}
             <path 
-              d="M 75% 78% Q 65% 65% 58% 62%" 
+              d="M 750 300 Q 650 300 580 220" 
               fill="none" 
-              stroke="url(#lineGradient4)" 
+              stroke="url(#lineGradientR)" 
               strokeWidth={hoveredCard === 3 ? "3" : "1.5"}
-              strokeDasharray={hoveredCard === 3 ? "0" : "6 4"}
+              strokeDasharray={hoveredCard === 3 ? "0" : "8 4"}
               className="transition-all duration-300"
             />
-            <circle cx="58%" cy="62%" r="4" fill="hsl(var(--primary))" className={hoveredCard === 3 ? "animate-pulse" : ""} />
+            <circle cx="580" cy="220" r="5" fill="hsl(var(--secondary))" fillOpacity={hoveredCard === 3 ? 1 : 0.5} className="transition-all duration-300" />
             
             {/* Animated data flow dots */}
-            <circle r="3" fill="hsl(var(--primary))">
-              <animateMotion dur="3s" repeatCount="indefinite" path="M 25% 22% Q 35% 35% 42% 38%" />
+            <circle r="4" fill="hsl(var(--primary))">
+              <animateMotion dur="2.5s" repeatCount="indefinite" path="M 250 100 Q 350 100 420 180" />
             </circle>
-            <circle r="3" fill="hsl(var(--secondary))">
-              <animateMotion dur="3s" repeatCount="indefinite" path="M 75% 22% Q 65% 35% 58% 38%" begin="0.75s" />
+            <circle r="4" fill="hsl(var(--primary))">
+              <animateMotion dur="2.5s" repeatCount="indefinite" path="M 250 300 Q 350 300 420 220" begin="0.6s" />
             </circle>
-            <circle r="3" fill="hsl(var(--secondary))">
-              <animateMotion dur="3s" repeatCount="indefinite" path="M 25% 78% Q 35% 65% 42% 62%" begin="1.5s" />
+            <circle r="4" fill="hsl(var(--secondary))">
+              <animateMotion dur="2.5s" repeatCount="indefinite" path="M 750 100 Q 650 100 580 180" begin="1.2s" />
             </circle>
-            <circle r="3" fill="hsl(var(--primary))">
-              <animateMotion dur="3s" repeatCount="indefinite" path="M 75% 78% Q 65% 65% 58% 62%" begin="2.25s" />
+            <circle r="4" fill="hsl(var(--secondary))">
+              <animateMotion dur="2.5s" repeatCount="indefinite" path="M 750 300 Q 650 300 580 220" begin="1.8s" />
             </circle>
           </svg>
 
-          {/* Central Building */}
-          <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-28 md:w-36 h-40 md:h-48 z-10">
-            <BuildingIllustration />
-          </div>
-
-          {/* Audience Cards */}
-          {audiences.map((audience, index) => {
-            const cardRef = useRef<HTMLDivElement>(null);
-            const isTopRow = index < 2;
-            const isLeftCol = index % 2 === 0;
-            
-            return (
-              <div
-                key={audience.title}
-                ref={cardRef}
-                onMouseEnter={() => setHoveredCard(index)}
-                onMouseLeave={() => setHoveredCard(null)}
-                className={`absolute w-[42%] md:w-[38%] card-magnetic-glow cursor-pointer transition-all duration-300 ${
-                  hoveredCard === index ? 'scale-105 z-20' : 'z-10'
-                }`}
-                style={{
-                  top: isTopRow ? '0%' : 'auto',
-                  bottom: !isTopRow ? '0%' : 'auto',
-                  left: isLeftCol ? '0%' : 'auto',
-                  right: !isLeftCol ? '0%' : 'auto',
-                  ...getGlowStyle(cardRef.current)
-                }}
-              >
-                <div className={`bg-card/80 backdrop-blur-sm border border-border/50 rounded-xl p-4 md:p-5 transition-all duration-300 ${
-                  hoveredCard === index ? 'border-primary/30 shadow-lg shadow-primary/10' : ''
-                }`}>
-                  {/* Step indicator */}
-                  <span className={`text-xs font-mono tracking-wider mb-2 block transition-colors duration-300 ${
-                    hoveredCard === index ? 'text-primary' : 'text-muted-foreground/60'
+          <div className="flex items-center justify-between gap-8 min-h-[400px]">
+            {/* Left Cards */}
+            <div className="flex flex-col justify-between h-[350px] w-1/3 z-10">
+              {leftCards.map((audience, index) => (
+                <div
+                  key={audience.title}
+                  onMouseEnter={() => setHoveredCard(index)}
+                  onMouseLeave={() => setHoveredCard(null)}
+                  className={`text-right cursor-pointer transition-all duration-300 ${
+                    hoveredCard === index ? 'translate-x-2' : ''
+                  }`}
+                >
+                  <span className={`text-xs font-mono tracking-wider mb-1 block transition-colors duration-300 ${
+                    hoveredCard === index ? 'text-primary' : 'text-muted-foreground/50'
                   }`}>
                     0{index + 1}
                   </span>
-                  
-                  <h3 className={`text-sm md:text-base font-semibold leading-tight transition-colors duration-300 ${
-                    hoveredCard === index ? 'text-foreground' : 'text-foreground/80'
+                  <h3 className={`text-base md:text-lg font-semibold leading-tight mb-1 transition-colors duration-300 ${
+                    hoveredCard === index ? 'text-foreground' : 'text-foreground/70'
                   }`}>
                     {audience.title}
                   </h3>
-                  
-                  {/* Subtle accent line */}
-                  <div className={`h-[2px] mt-3 rounded-full transition-all duration-300 ${
+                  <p className={`text-sm leading-relaxed transition-all duration-300 ${
+                    hoveredCard === index ? 'text-muted-foreground opacity-100' : 'text-muted-foreground/60 opacity-80'
+                  }`}>
+                    {audience.description}
+                  </p>
+                  <div className={`h-[2px] mt-2 rounded-full transition-all duration-300 ml-auto ${
                     hoveredCard === index 
-                      ? 'w-full bg-gradient-to-r from-primary to-secondary' 
-                      : 'w-8 bg-border'
+                      ? 'w-16 bg-gradient-to-r from-primary to-secondary' 
+                      : 'w-8 bg-border/50'
                   }`} />
                 </div>
-              </div>
-            );
-          })}
+              ))}
+            </div>
+
+            {/* Central Building */}
+            <div className="w-32 md:w-40 h-48 md:h-56 flex-shrink-0 z-10">
+              <BuildingIllustration />
+            </div>
+
+            {/* Right Cards */}
+            <div className="flex flex-col justify-between h-[350px] w-1/3 z-10">
+              {rightCards.map((audience, index) => (
+                <div
+                  key={audience.title}
+                  onMouseEnter={() => setHoveredCard(index + 2)}
+                  onMouseLeave={() => setHoveredCard(null)}
+                  className={`text-left cursor-pointer transition-all duration-300 ${
+                    hoveredCard === index + 2 ? '-translate-x-2' : ''
+                  }`}
+                >
+                  <span className={`text-xs font-mono tracking-wider mb-1 block transition-colors duration-300 ${
+                    hoveredCard === index + 2 ? 'text-secondary' : 'text-muted-foreground/50'
+                  }`}>
+                    0{index + 3}
+                  </span>
+                  <h3 className={`text-base md:text-lg font-semibold leading-tight mb-1 transition-colors duration-300 ${
+                    hoveredCard === index + 2 ? 'text-foreground' : 'text-foreground/70'
+                  }`}>
+                    {audience.title}
+                  </h3>
+                  <p className={`text-sm leading-relaxed transition-all duration-300 ${
+                    hoveredCard === index + 2 ? 'text-muted-foreground opacity-100' : 'text-muted-foreground/60 opacity-80'
+                  }`}>
+                    {audience.description}
+                  </p>
+                  <div className={`h-[2px] mt-2 rounded-full transition-all duration-300 ${
+                    hoveredCard === index + 2 
+                      ? 'w-16 bg-gradient-to-r from-secondary to-primary' 
+                      : 'w-8 bg-border/50'
+                  }`} />
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
     </section>
