@@ -124,24 +124,11 @@ const Process = () => {
                   onClick={() => handleCardClick(index)}
                   className={`relative p-6 rounded-xl transition-all duration-500 card-magnetic-glow cursor-pointer overflow-hidden ${
                     isHighlighted 
-                      ? 'ring-2 ring-primary/50 shadow-lg shadow-primary/20' 
-                      : 'bg-card/80'
+                      ? 'ring-2 ring-primary/50 shadow-lg shadow-primary/20 bg-gradient-to-br from-primary to-secondary' 
+                      : 'bg-card'
                   }`}
                   style={getGlowStyle(cardRef.current)}
                 >
-                  {/* Gradient background for active card */}
-                  <div 
-                    className={`absolute inset-0 bg-gradient-to-br from-primary to-secondary transition-opacity duration-500 ${
-                      isHighlighted ? 'opacity-100' : 'opacity-0'
-                    }`}
-                  />
-                  
-                  {/* Card background for non-active */}
-                  <div 
-                    className={`absolute inset-0 bg-card transition-opacity duration-500 ${
-                      isHighlighted ? 'opacity-0' : 'opacity-100'
-                    }`}
-                  />
                   
                   {/* Content */}
                   <div className="relative z-10 flex flex-col h-full">
