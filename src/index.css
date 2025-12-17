@@ -180,11 +180,6 @@ All colors MUST be HSL.
       0 0 30px -5px hsl(210 100% 70% / 0.1);
   }
 
-  .card-magnetic-glow > * {
-    position: relative;
-    z-index: 1;
-  }
-
   /* Muted card style */
   .card-muted {
     border: 1px solid hsl(var(--border) / 0.5);
