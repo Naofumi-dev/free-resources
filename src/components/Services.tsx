@@ -50,7 +50,7 @@ const Services = () => {
           {services.map((service, index) => (
             <div 
               key={service.title}
-              className="card-glow bg-card p-8 rounded-2xl border border-border/50"
+              className="card-magnetic-glow bg-card p-8 rounded-2xl"
               style={{ animationDelay: `${index * 0.1}s` }}
             >
               <div className="mb-4 inline-flex p-3 rounded-xl bg-gradient-to-br from-primary/10 to-secondary/10">

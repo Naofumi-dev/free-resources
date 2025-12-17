@@ -74,7 +74,7 @@ const Process = () => {
                 </div>
 
                 {/* Card content */}
-                <div className="lg:mt-24 bg-card p-6 rounded-2xl border border-border/50 hover:shadow-lg hover:border-primary/30 transition-all duration-300">
+                <div className="lg:mt-24 bg-card p-6 rounded-2xl card-magnetic-glow">
                   <h3 className="text-lg font-bold mb-2 text-center lg:text-center">{step.title}</h3>
                   <p className="text-sm text-muted-foreground leading-relaxed text-center lg:text-center">{step.description}</p>
                 </div>
