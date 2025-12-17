@@ -22,10 +22,7 @@ const Hero = () => {
               Join the top 5% of businesses gaining up to 3× more revenue through AI-powered systems and automations.
             </p>
 
-            <div
-              className="animate-fade-up"
-              style={{ animationDelay: "0.4s" }}
-            >
+            <div className="animate-fade-up" style={{ animationDelay: "0.4s" }}>
               <Button variant="hero" size="lg" className="text-lg px-12 py-6 h-auto" asChild>
                 <a href="#contact">Request Free 30-min Consultation</a>
               </Button>
@@ -33,16 +30,13 @@ const Hero = () => {
           </div>
 
           {/* Right Column - Workflow Animation */}
-          <div
-            className="relative hidden lg:block animate-fade-up"
-            style={{ animationDelay: "0.3s" }}
-          >
+          <div className="relative hidden lg:block animate-fade-up" style={{ animationDelay: "0.3s" }}>
             <WorkflowAnimation />
           </div>
         </div>
 
         {/* Scroll indicator */}
-        <div className="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1 animate-bounce opacity-60">
+        <div className="absolute bottom-2 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1 animate-bounce opacity-60">
           <Mouse className="w-5 h-5 text-muted-foreground" />
           <span className="text-xs text-muted-foreground">Scroll</span>
         </div>
