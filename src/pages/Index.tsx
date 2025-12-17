@@ -37,7 +37,7 @@ const Index = () => {
       setShowScrollTop(scrollTop > viewportHeight * 0.8);
 
       // Determine active section
-      const sections = sideNavItems.map(item => document.getElementById(item.id));
+      const sections = sideNavItems.map((item) => document.getElementById(item.id));
       for (let i = sections.length - 1; i >= 0; i--) {
         const section = sections[i];
         if (section) {
@@ -66,12 +66,9 @@ const Index = () => {
   };
 
   return (
-    <div 
-      ref={containerRef}
-      className="min-h-screen bg-background lg:h-screen lg:overflow-y-scroll"
-    >
+    <div ref={containerRef} className="min-h-screen bg-background lg:h-screen lg:overflow-y-scroll">
       <Navigation isPastHero={isPastHero} />
-      
+
       {/* Fixed Logo - appears when past hero (lg screens only) */}
       <div
         className={`hidden lg:flex fixed top-6 left-6 z-50 transition-all duration-300 ${
@@ -113,25 +110,25 @@ const Index = () => {
         ))}
       </nav>
 
-      <section id="hero" className="lg:h-screen lg:flex lg:items-center">
+      <section id="hero" className="">
         <Hero />
       </section>
-      <section id="value" className="lg:h-screen lg:flex lg:items-center">
+      <section id="value" className="">
         <ValueFraming />
       </section>
-      <section id="services" className="lg:h-screen lg:flex lg:items-center">
+      <section id="services" className="">
         <Services />
       </section>
-      <section id="process" className="lg:h-screen lg:flex lg:items-center">
+      <section id="process" className="">
         <Process />
       </section>
-      <section id="audience" className="lg:h-screen lg:flex lg:items-center">
+      <section id="audience" className="">
         <Audience />
       </section>
-      <section id="success" className="lg:h-screen lg:flex lg:items-center">
+      <section id="success" className="">
         <ClientSuccess />
       </section>
-      <section id="contact" className="lg:h-screen lg:flex lg:items-center">
+      <section id="contact" className="">
         <Footer />
       </section>
 
