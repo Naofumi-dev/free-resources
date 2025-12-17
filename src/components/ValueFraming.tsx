@@ -1,4 +1,4 @@
-import { AlertTriangle, CheckCircle, Quote, TrendingDown, TrendingUp } from "lucide-react";
+import { CheckCircle, TrendingDown, TrendingUp } from "lucide-react";
 import AnimatedCurves from "./AnimatedCurves";
 
 const challenges = [
@@ -130,33 +130,12 @@ const ValueFraming = () => {
             </div>
           </div>
 
-          {/* Reid Hoffman Quote - Floating Card Style */}
-          <div className="mt-20 max-w-3xl mx-auto">
-            <div 
-              className="relative bg-card/60 backdrop-blur-sm p-10 rounded-3xl border border-border/30"
-              style={{ 
-                transform: 'rotateX(2deg)',
-                transformStyle: 'preserve-3d'
-              }}
-            >
-              <blockquote className="relative text-center">
-                <div className="absolute -top-6 left-1/2 -translate-x-1/2 w-12 h-12 rounded-2xl bg-gradient-to-br from-primary/20 to-secondary/20 flex items-center justify-center border border-primary/20">
-                  <Quote className="w-5 h-5 text-primary" />
-                </div>
-                <p className="text-xl md:text-2xl font-heading italic text-foreground/90 leading-relaxed mt-4">
-                  "AI is going to reshape every industry and every job."
-                </p>
-                <footer className="mt-6 flex items-center justify-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-gradient-to-br from-primary/30 to-secondary/30 flex items-center justify-center">
-                    <span className="text-sm font-bold text-foreground">RH</span>
-                  </div>
-                  <div className="text-left">
-                    <span className="font-semibold text-foreground block">Reid Hoffman</span>
-                    <span className="text-sm text-muted-foreground">Co-founder, LinkedIn</span>
-                  </div>
-                </footer>
-              </blockquote>
-            </div>
+          {/* Reid Hoffman Quote - Subtle */}
+          <div className="mt-16 text-center">
+            <p className="text-sm text-muted-foreground italic">
+              "AI is going to reshape every industry and every job."
+              <span className="not-italic ml-2">— Reid Hoffman, Co-founder of LinkedIn</span>
+            </p>
           </div>
         </div>
       </div>
