@@ -36,7 +36,7 @@ const Navigation = () => {
             </NavLink>
           </div>
 
-          <Button variant="hero" size="lg" asChild>
+          <Button variant="hero" size="lg" asChild className="lg:hidden">
             <a href="#contact">Let's Talk</a>
           </Button>
         </div>
