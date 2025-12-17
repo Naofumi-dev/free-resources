@@ -1,4 +1,5 @@
 import { AlertTriangle, CheckCircle, Quote } from "lucide-react";
+import AnimatedCurves from "./AnimatedCurves";
 
 const challenges = [
   "Manual processes that limit capacity",
@@ -15,6 +16,7 @@ const advantages = [
 const ValueFraming = () => {
   return (
     <section className="relative py-20 lg:py-12 bg-muted/30 overflow-hidden w-full">
+      <AnimatedCurves />
       <div className="container mx-auto px-6 relative z-10">
         <div className="max-w-5xl mx-auto">
           {/* Section Title */}

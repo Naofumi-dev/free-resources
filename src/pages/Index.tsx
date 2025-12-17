@@ -68,7 +68,7 @@ const Index = () => {
   return (
     <div 
       ref={containerRef}
-      className="min-h-screen bg-background lg:h-screen lg:overflow-y-scroll lg:snap-smooth"
+      className="min-h-screen bg-background lg:h-screen lg:overflow-y-scroll"
     >
       <Navigation isPastHero={isPastHero} />
       
@@ -113,25 +113,25 @@ const Index = () => {
         ))}
       </nav>
 
-      <section id="hero" className="lg:h-screen lg:snap-start lg:snap-always lg:flex lg:items-center">
+      <section id="hero" className="lg:h-screen lg:flex lg:items-center">
         <Hero />
       </section>
-      <section id="value" className="lg:h-screen lg:snap-start lg:snap-always lg:flex lg:items-center">
+      <section id="value" className="lg:h-screen lg:flex lg:items-center">
         <ValueFraming />
       </section>
-      <section id="services" className="lg:h-screen lg:snap-start lg:snap-always lg:flex lg:items-center">
+      <section id="services" className="lg:h-screen lg:flex lg:items-center">
         <Services />
       </section>
-      <section id="process" className="lg:h-screen lg:snap-start lg:snap-always lg:flex lg:items-center">
+      <section id="process" className="lg:h-screen lg:flex lg:items-center">
         <Process />
       </section>
-      <section id="audience" className="lg:h-screen lg:snap-start lg:snap-always lg:flex lg:items-center">
+      <section id="audience" className="lg:h-screen lg:flex lg:items-center">
         <Audience />
       </section>
-      <section id="success" className="lg:h-screen lg:snap-start lg:snap-always lg:flex lg:items-center">
+      <section id="success" className="lg:h-screen lg:flex lg:items-center">
         <ClientSuccess />
       </section>
-      <section id="contact" className="lg:h-screen lg:snap-start lg:snap-always lg:flex lg:items-center">
+      <section id="contact" className="lg:h-screen lg:flex lg:items-center">
         <Footer />
       </section>
 
