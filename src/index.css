@@ -182,4 +182,19 @@ All colors MUST be HSL.
       transform: translateX(-50%);
     }
   }
+
+  /* Smooth snap scrolling */
+  .snap-smooth {
+    scroll-behavior: smooth;
+    scroll-snap-type: y mandatory;
+  }
+
+  .snap-smooth::-webkit-scrollbar {
+    display: none;
+  }
+
+  .snap-smooth {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
 }
