@@ -131,7 +131,7 @@ const Index = () => {
       <section id="audience" className="lg:h-screen lg:flex lg:items-center">
         <Audience />
       </section>
-      <section id="success" className="lg:h-screen lg:flex lg:items-center">
+      <section id="success" className="">
         <ClientSuccess />
       </section>
       <section id="contact" className="lg:h-screen lg:flex lg:items-center">
