@@ -72,24 +72,38 @@ const SystemDesignArt = () => (
         <stop offset="100%" stopColor="hsl(var(--secondary))" stopOpacity="0.5" />
       </linearGradient>
     </defs>
-    {/* Blueprint grid */}
-    {[0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => (
-      <line key={`v${i}`} x1={20 + i * 20} y1="10" x2={20 + i * 20} y2="110" stroke="hsl(var(--primary))" strokeWidth="0.5" strokeOpacity="0.15" />
-    ))}
-    {[0, 1, 2, 3, 4, 5].map((i) => (
-      <line key={`h${i}`} x1="20" y1={10 + i * 20} x2="180" y2={10 + i * 20} stroke="hsl(var(--primary))" strokeWidth="0.5" strokeOpacity="0.15" />
-    ))}
-    {/* Architecture boxes with draw animation */}
-    <rect x="40" y="25" width="50" height="30" fill="none" stroke="url(#designGradient)" strokeWidth="2" rx="4" strokeDasharray="160" strokeDashoffset="160" className="animate-[drawBox_2s_ease-out_forwards]" />
-    <rect x="110" y="25" width="50" height="30" fill="none" stroke="url(#designGradient)" strokeWidth="2" rx="4" strokeDasharray="160" strokeDashoffset="160" className="animate-[drawBox_2s_ease-out_0.3s_forwards]" />
-    <rect x="75" y="70" width="50" height="30" fill="url(#designGradient)" fillOpacity="0.3" stroke="url(#designGradient)" strokeWidth="2" rx="4" strokeDasharray="160" strokeDashoffset="160" className="animate-[drawBox_2s_ease-out_0.6s_forwards]" />
-    {/* Connection lines with draw animation */}
-    <path d="M65 55 L65 65 L100 65 L100 70" fill="none" stroke="hsl(var(--primary))" strokeWidth="1.5" strokeOpacity="0.6" strokeDasharray="50" strokeDashoffset="50" className="animate-[drawLine_1s_ease-out_1s_forwards]" />
-    <path d="M135 55 L135 65 L100 65" fill="none" stroke="hsl(var(--primary))" strokeWidth="1.5" strokeOpacity="0.6" strokeDasharray="50" strokeDashoffset="50" className="animate-[drawLine_1s_ease-out_1.2s_forwards]" />
-    {/* Node dots with pulse */}
-    <circle cx="65" cy="40" r="3" fill="hsl(var(--primary))" className="animate-pulse" />
-    <circle cx="135" cy="40" r="3" fill="hsl(var(--secondary))" className="animate-pulse" style={{ animationDelay: '0.5s' }} />
-    <circle cx="100" cy="85" r="3" fill="hsl(var(--primary))" className="animate-pulse" style={{ animationDelay: '1s' }} />
+    {/* Blueprint grid with fade-in */}
+    <g className="animate-[fadeIn_0.5s_ease-out_forwards]" style={{ opacity: 0 }}>
+      {[0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => (
+        <line key={`v${i}`} x1={20 + i * 20} y1="10" x2={20 + i * 20} y2="110" stroke="hsl(var(--primary))" strokeWidth="0.5" strokeOpacity="0.15" />
+      ))}
+      {[0, 1, 2, 3, 4, 5].map((i) => (
+        <line key={`h${i}`} x1="20" y1={10 + i * 20} x2="180" y2={10 + i * 20} stroke="hsl(var(--primary))" strokeWidth="0.5" strokeOpacity="0.15" />
+      ))}
+    </g>
+    {/* Architecture boxes with scale-in animation */}
+    <g className="animate-[scaleIn_0.4s_ease-out_0.2s_forwards]" style={{ transform: 'scale(0)', transformOrigin: '65px 40px' }}>
+      <rect x="40" y="25" width="50" height="30" fill="hsl(var(--primary))" fillOpacity="0.1" stroke="url(#designGradient)" strokeWidth="2" rx="4" />
+      <circle cx="65" cy="40" r="4" fill="hsl(var(--primary))" className="animate-pulse" />
+    </g>
+    <g className="animate-[scaleIn_0.4s_ease-out_0.4s_forwards]" style={{ transform: 'scale(0)', transformOrigin: '135px 40px' }}>
+      <rect x="110" y="25" width="50" height="30" fill="hsl(var(--secondary))" fillOpacity="0.1" stroke="url(#designGradient)" strokeWidth="2" rx="4" />
+      <circle cx="135" cy="40" r="4" fill="hsl(var(--secondary))" className="animate-pulse" />
+    </g>
+    <g className="animate-[scaleIn_0.4s_ease-out_0.6s_forwards]" style={{ transform: 'scale(0)', transformOrigin: '100px 85px' }}>
+      <rect x="75" y="70" width="50" height="30" fill="url(#designGradient)" fillOpacity="0.3" stroke="url(#designGradient)" strokeWidth="2" rx="4" />
+      <circle cx="100" cy="85" r="4" fill="hsl(var(--primary))" className="animate-pulse" />
+    </g>
+    {/* Connection lines shooting out */}
+    <path d="M65 55 L65 65 L100 65 L100 70" fill="none" stroke="hsl(var(--primary))" strokeWidth="2" strokeOpacity="0.8" strokeDasharray="60" strokeDashoffset="60" className="animate-[drawLine_0.5s_ease-out_0.8s_forwards]" />
+    <path d="M135 55 L135 65 L100 65" fill="none" stroke="hsl(var(--primary))" strokeWidth="2" strokeOpacity="0.8" strokeDasharray="60" strokeDashoffset="60" className="animate-[drawLine_0.5s_ease-out_1s_forwards]" />
+    {/* Data flow particles */}
+    <circle r="2" fill="hsl(var(--primary))" className="animate-[flowDown_1.5s_ease-in-out_1.2s_infinite]">
+      <animateMotion dur="1.5s" repeatCount="indefinite" begin="1.2s" path="M65 55 L65 65 L100 65 L100 70" />
+    </circle>
+    <circle r="2" fill="hsl(var(--secondary))" className="animate-[flowDown_1.5s_ease-in-out_1.5s_infinite]">
+      <animateMotion dur="1.5s" repeatCount="indefinite" begin="1.5s" path="M135 55 L135 65 L100 65" />
+    </circle>
   </svg>
 );
 
@@ -136,25 +150,20 @@ const OptimizationArt = () => (
     <circle cx="70" cy="70" r="4" fill="hsl(var(--primary))" className="animate-[popIn_0.3s_ease-out_0.5s_forwards]" style={{ transform: 'scale(0)' }} />
     <circle cx="110" cy="40" r="4" fill="hsl(var(--primary))" className="animate-[popIn_0.3s_ease-out_1s_forwards]" style={{ transform: 'scale(0)' }} />
     <circle cx="150" cy="25" r="4" fill="hsl(var(--secondary))" className="animate-[popIn_0.3s_ease-out_1.5s_forwards]" style={{ transform: 'scale(0)' }} />
-    {/* Rotating gear icon */}
-    <g transform="translate(165, 60)" className="animate-[spin_4s_linear_infinite]">
-      <circle cx="0" cy="0" r="12" fill="none" stroke="hsl(var(--primary))" strokeWidth="2" strokeOpacity="0.6" />
-      <circle cx="0" cy="0" r="5" fill="hsl(var(--primary))" fillOpacity="0.4" />
-      {[0, 45, 90, 135, 180, 225, 270, 315].map((angle, i) => {
-        const rad = angle * (Math.PI / 180);
-        return (
-          <rect
-            key={i}
-            x={Math.cos(rad) * 10 - 2}
-            y={Math.sin(rad) * 10 - 2}
-            width="4"
-            height="4"
-            fill="hsl(var(--primary))"
-            fillOpacity="0.6"
-            transform={`rotate(${angle}, ${Math.cos(rad) * 10}, ${Math.sin(rad) * 10})`}
-          />
-        );
-      })}
+    
+    {/* Targeting reticle that locks onto data points */}
+    <g className="animate-[targetMove_4s_ease-in-out_infinite]">
+      {/* Outer ring */}
+      <circle cx="0" cy="0" r="14" fill="none" stroke="hsl(var(--primary))" strokeWidth="1.5" strokeOpacity="0.8" strokeDasharray="8 4" className="animate-[spin_3s_linear_infinite]" style={{ transformOrigin: '0 0' }} />
+      {/* Inner ring */}
+      <circle cx="0" cy="0" r="8" fill="none" stroke="hsl(var(--secondary))" strokeWidth="1" strokeOpacity="0.6" />
+      {/* Crosshairs */}
+      <line x1="-18" y1="0" x2="-10" y2="0" stroke="hsl(var(--primary))" strokeWidth="1.5" strokeOpacity="0.8" />
+      <line x1="10" y1="0" x2="18" y2="0" stroke="hsl(var(--primary))" strokeWidth="1.5" strokeOpacity="0.8" />
+      <line x1="0" y1="-18" x2="0" y2="-10" stroke="hsl(var(--primary))" strokeWidth="1.5" strokeOpacity="0.8" />
+      <line x1="0" y1="10" x2="0" y2="18" stroke="hsl(var(--primary))" strokeWidth="1.5" strokeOpacity="0.8" />
+      {/* Center dot */}
+      <circle cx="0" cy="0" r="2" fill="hsl(var(--secondary))" className="animate-pulse" />
     </g>
   </svg>
 );
@@ -162,14 +171,14 @@ const OptimizationArt = () => (
 const DeploymentArt = () => (
   <svg viewBox="0 0 200 120" className="w-full h-full overflow-visible">
     <defs>
-      <linearGradient id="launchGradient" x1="100%" y1="100%" x2="0%" y2="0%">
-        <stop offset="0%" stopColor="hsl(var(--secondary))" />
-        <stop offset="100%" stopColor="hsl(var(--primary))" />
+      <linearGradient id="launchGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stopColor="hsl(var(--primary))" />
+        <stop offset="100%" stopColor="hsl(var(--secondary))" />
       </linearGradient>
-      <linearGradient id="flameGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <linearGradient id="flameGradient" x1="100%" y1="50%" x2="0%" y2="50%">
         <stop offset="0%" stopColor="hsl(var(--secondary))" />
-        <stop offset="50%" stopColor="hsl(45, 100%, 60%)" />
-        <stop offset="100%" stopColor="hsl(var(--secondary))" stopOpacity="0.3" />
+        <stop offset="40%" stopColor="hsl(45, 100%, 60%)" />
+        <stop offset="100%" stopColor="hsl(var(--secondary))" stopOpacity="0" />
       </linearGradient>
       <filter id="glow">
         <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
@@ -181,63 +190,72 @@ const DeploymentArt = () => (
     </defs>
     
     {/* Stars background */}
-    {[...Array(12)].map((_, i) => (
+    {[...Array(15)].map((_, i) => (
       <circle 
         key={i} 
-        cx={20 + (i * 15) % 180} 
-        cy={15 + (i * 23) % 90} 
+        cx={15 + (i * 13) % 185} 
+        cy={10 + (i * 19) % 100} 
         r={0.5 + (i % 3) * 0.5} 
         fill="hsl(var(--primary))" 
-        fillOpacity={0.3 + (i % 3) * 0.2}
+        fillOpacity={0.2 + (i % 3) * 0.15}
         className="animate-[twinkle_2s_ease-in-out_infinite]"
-        style={{ animationDelay: `${i * 0.2}s` }}
+        style={{ animationDelay: `${i * 0.15}s` }}
       />
     ))}
     
-    {/* Planets */}
+    {/* Planets moving left (passing by the rocket) */}
     {/* Large planet with ring */}
-    <g className="animate-[float_4s_ease-in-out_infinite]">
-      <circle cx="35" cy="30" r="14" fill="hsl(var(--primary))" fillOpacity="0.3" />
-      <ellipse cx="35" cy="30" rx="22" ry="6" fill="none" stroke="hsl(var(--primary))" strokeWidth="1.5" strokeOpacity="0.4" transform="rotate(-20, 35, 30)" />
-      <circle cx="35" cy="30" r="10" fill="hsl(var(--primary))" fillOpacity="0.5" />
+    <g className="animate-[planetPass_6s_linear_infinite]">
+      <circle cx="220" cy="35" r="16" fill="hsl(var(--primary))" fillOpacity="0.25" />
+      <ellipse cx="220" cy="35" rx="26" ry="7" fill="none" stroke="hsl(var(--primary))" strokeWidth="1.5" strokeOpacity="0.35" transform="rotate(-15, 220, 35)" />
+      <circle cx="220" cy="35" r="12" fill="hsl(var(--primary))" fillOpacity="0.4" />
     </g>
     
     {/* Small planet */}
-    <g className="animate-[float_3s_ease-in-out_infinite]" style={{ animationDelay: '1s' }}>
-      <circle cx="170" cy="85" r="8" fill="hsl(var(--secondary))" fillOpacity="0.4" />
-      <circle cx="168" cy="83" r="2" fill="hsl(var(--secondary))" fillOpacity="0.2" />
+    <g className="animate-[planetPass_4s_linear_infinite]" style={{ animationDelay: '2s' }}>
+      <circle cx="230" cy="80" r="8" fill="hsl(var(--secondary))" fillOpacity="0.35" />
+      <circle cx="228" cy="78" r="2" fill="hsl(var(--secondary))" fillOpacity="0.2" />
     </g>
     
     {/* Moon */}
-    <g className="animate-[float_5s_ease-in-out_infinite]" style={{ animationDelay: '0.5s' }}>
-      <circle cx="160" cy="25" r="6" fill="hsl(var(--muted-foreground))" fillOpacity="0.3" />
-      <circle cx="158" cy="24" r="1.5" fill="hsl(var(--muted-foreground))" fillOpacity="0.2" />
-      <circle cx="162" cy="27" r="1" fill="hsl(var(--muted-foreground))" fillOpacity="0.2" />
+    <g className="animate-[planetPass_5s_linear_infinite]" style={{ animationDelay: '1s' }}>
+      <circle cx="240" cy="55" r="5" fill="hsl(var(--muted-foreground))" fillOpacity="0.3" />
+      <circle cx="238" cy="54" r="1" fill="hsl(var(--muted-foreground))" fillOpacity="0.2" />
     </g>
     
-    {/* Rocket flying diagonally */}
-    <g className="animate-[rocketLaunch_3s_ease-out_infinite]" filter="url(#glow)">
-      {/* Rocket trail */}
-      <path d="M85 95 Q75 85 65 80" fill="none" stroke="url(#flameGradient)" strokeWidth="4" strokeLinecap="round" className="animate-[flicker_0.15s_ease-in-out_infinite]" />
-      <path d="M82 92 Q70 80 55 72" fill="none" stroke="hsl(var(--secondary))" strokeWidth="2" strokeLinecap="round" strokeOpacity="0.5" className="animate-[flicker_0.2s_ease-in-out_infinite]" />
+    {/* Stationary rocket facing right */}
+    <g transform="translate(55, 60)" filter="url(#glow)">
+      {/* Flame/booster trail going left */}
+      <ellipse cx="-25" cy="0" rx="20" ry="6" fill="url(#flameGradient)" className="animate-[flicker_0.1s_ease-in-out_infinite]" />
+      <ellipse cx="-18" cy="0" rx="12" ry="4" fill="hsl(45, 100%, 60%)" fillOpacity="0.8" className="animate-[flicker_0.15s_ease-in-out_infinite]" />
+      <ellipse cx="-12" cy="0" rx="6" ry="2" fill="hsl(var(--background))" fillOpacity="0.9" />
       
-      {/* Rocket body - rotated 45 degrees for diagonal flight */}
-      <g transform="rotate(-45, 100, 75)">
+      {/* Flame particles shooting left */}
+      <circle r="2" fill="hsl(var(--secondary))" fillOpacity="0.8" className="animate-[particleLeft_0.4s_ease-out_infinite]" />
+      <circle r="1.5" fill="hsl(45, 100%, 60%)" fillOpacity="0.6" className="animate-[particleLeft_0.4s_ease-out_0.1s_infinite]" />
+      <circle r="1" fill="hsl(var(--secondary))" fillOpacity="0.4" className="animate-[particleLeft_0.4s_ease-out_0.2s_infinite]" />
+      
+      {/* Rocket body - facing right */}
+      <g>
         {/* Main body */}
-        <path d="M100 55 L108 80 L104 80 L104 95 L96 95 L96 80 L92 80 Z" fill="url(#launchGradient)" />
-        {/* Rocket nose */}
-        <ellipse cx="100" cy="55" rx="4" ry="6" fill="hsl(var(--primary))" />
+        <ellipse cx="12" cy="0" rx="20" ry="10" fill="url(#launchGradient)" />
+        {/* Nose cone */}
+        <path d="M32 0 L42 0 Q48 0 42 -3 L32 -6 L32 6 L42 3 Q48 0 42 0" fill="hsl(var(--primary))" />
         {/* Window */}
-        <circle cx="100" cy="70" r="4" fill="hsl(var(--background))" stroke="hsl(var(--primary))" strokeWidth="1" />
-        {/* Fins */}
-        <path d="M92 85 L85 95 L92 90 Z" fill="hsl(var(--secondary))" />
-        <path d="M108 85 L115 95 L108 90 Z" fill="hsl(var(--secondary))" />
+        <circle cx="20" cy="0" r="5" fill="hsl(var(--background))" stroke="hsl(var(--primary))" strokeWidth="1" />
+        <circle cx="21" cy="-1" r="2" fill="hsl(var(--primary))" fillOpacity="0.2" />
+        {/* Top fin */}
+        <path d="M-5 -10 L5 -10 L8 -6 L-2 -6 Z" fill="hsl(var(--secondary))" />
+        {/* Bottom fin */}
+        <path d="M-5 10 L5 10 L8 6 L-2 6 Z" fill="hsl(var(--secondary))" />
+        {/* Tail section */}
+        <rect x="-8" y="-8" width="8" height="16" fill="hsl(var(--primary))" fillOpacity="0.8" rx="2" />
       </g>
-      
-      {/* Flame particles */}
-      <circle cx="70" cy="82" r="2" fill="hsl(var(--secondary))" className="animate-[particle_0.5s_ease-out_infinite]" />
-      <circle cx="62" cy="78" r="1.5" fill="hsl(45, 100%, 60%)" className="animate-[particle_0.5s_ease-out_0.1s_infinite]" />
-      <circle cx="55" cy="73" r="1" fill="hsl(var(--secondary))" fillOpacity="0.6" className="animate-[particle_0.5s_ease-out_0.2s_infinite]" />
+    </g>
+    
+    {/* Small asteroid passing */}
+    <g className="animate-[planetPass_3s_linear_infinite]" style={{ animationDelay: '0.5s' }}>
+      <ellipse cx="210" cy="95" rx="4" ry="3" fill="hsl(var(--muted-foreground))" fillOpacity="0.4" transform="rotate(30, 210, 95)" />
     </g>
   </svg>
 );
