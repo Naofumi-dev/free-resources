@@ -63,36 +63,62 @@ export default {
       },
       keyframes: {
         "accordion-down": {
-          from: {
-            height: "0",
-          },
-          to: {
-            height: "var(--radix-accordion-content-height)",
-          },
+          from: { height: "0" },
+          to: { height: "var(--radix-accordion-content-height)" },
         },
         "accordion-up": {
-          from: {
-            height: "var(--radix-accordion-content-height)",
-          },
-          to: {
-            height: "0",
-          },
+          from: { height: "var(--radix-accordion-content-height)" },
+          to: { height: "0" },
         },
         "wave-horizontal": {
-          "0%": {
-            transform: "translateX(0) translateY(-50%)",
-          },
-          "100%": {
-            transform: "translateX(-50%) translateY(-50%)",
-          },
+          "0%": { transform: "translateX(0) translateY(-50%)" },
+          "100%": { transform: "translateX(-50%) translateY(-50%)" },
         },
         "wave-horizontal-reverse": {
-          "0%": {
-            transform: "translateX(-50%) translateY(-50%)",
-          },
-          "100%": {
-            transform: "translateX(0) translateY(-50%)",
-          },
+          "0%": { transform: "translateX(-50%) translateY(-50%)" },
+          "100%": { transform: "translateX(0) translateY(-50%)" },
+        },
+        "drawBox": {
+          to: { strokeDashoffset: "0" },
+        },
+        "drawLine": {
+          to: { strokeDashoffset: "0" },
+        },
+        "drawGraph": {
+          to: { strokeDashoffset: "0" },
+        },
+        "typeCode": {
+          to: { transform: "scaleX(1)" },
+        },
+        "blink": {
+          "0%, 100%": { opacity: "1" },
+          "50%": { opacity: "0" },
+        },
+        "popIn": {
+          to: { transform: "scale(1)" },
+        },
+        "fadeIn": {
+          to: { opacity: "1" },
+        },
+        "twinkle": {
+          "0%, 100%": { opacity: "0.3" },
+          "50%": { opacity: "0.8" },
+        },
+        "float": {
+          "0%, 100%": { transform: "translateY(0)" },
+          "50%": { transform: "translateY(-5px)" },
+        },
+        "rocketLaunch": {
+          "0%": { transform: "translate(20px, 20px)" },
+          "100%": { transform: "translate(-10px, -10px)" },
+        },
+        "flicker": {
+          "0%, 100%": { opacity: "1" },
+          "50%": { opacity: "0.7" },
+        },
+        "particle": {
+          "0%": { opacity: "1", transform: "scale(1)" },
+          "100%": { opacity: "0", transform: "scale(0.5) translate(-10px, -10px)" },
         },
       },
       animation: {
