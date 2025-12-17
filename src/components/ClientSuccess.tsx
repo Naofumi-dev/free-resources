@@ -172,7 +172,7 @@ const ClientSuccess = () => {
         </div>
 
         {/* Testimonials */}
-        <div className="space-y-8 max-w-4xl mx-auto">
+        <div className="space-y-8 max-w-5xl mx-auto">
           {testimonials.map((testimonial, index) => {
             const cardRef = useRef<HTMLDivElement>(null);
             return (

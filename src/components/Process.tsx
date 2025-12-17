@@ -122,7 +122,7 @@ const Process = () => {
                   key={step.title}
                   ref={cardRef}
                   onClick={() => handleCardClick(index)}
-                  className={`relative p-6 rounded-xl transition-all duration-500 card-magnetic-glow cursor-pointer overflow-hidden ${
+                  className={`relative p-6 rounded-xl card-magnetic-glow cursor-pointer overflow-hidden transition-all duration-700 ease-in-out ${
                     isHighlighted 
                       ? 'ring-2 ring-primary/50 shadow-lg shadow-primary/20 bg-gradient-to-br from-primary to-secondary' 
                       : 'bg-card'
