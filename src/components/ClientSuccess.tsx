@@ -1,43 +1,15 @@
 import { useEffect, useRef, useState } from "react";
-import { Play, TrendingUp, Clock, DollarSign, Quote } from "lucide-react";
-import { LucideIcon } from "lucide-react";
+import { Play, TrendingUp, Clock, DollarSign } from "lucide-react";
 
-interface Testimonial {
-  name: string;
-  role: string;
-  quote: string;
-  metrics: { icon: LucideIcon; value: string; label: string }[];
-}
-
-const testimonials: Testimonial[] = [
-  {
-    name: "Sarah Chen",
-    role: "CEO, TechFlow Solutions",
-    quote: "What used to take 20 hours per week now runs automatically. Our team focuses on closing deals, not chasing leads.",
-    metrics: [
-      { icon: TrendingUp, value: "+156%", label: "Conversion Rate" },
-      { icon: Clock, value: "-85%", label: "Response Time" },
-    ],
-  },
-  {
-    name: "Marcus Thompson",
-    role: "Owner, StyleCraft Salon",
-    quote: "The automated booking system paid for itself in the first month. No more missed appointments.",
-    metrics: [
-      { icon: DollarSign, value: "+$8.5K", label: "Monthly Revenue" },
-      { icon: Clock, value: "-72%", label: "No-Show Rate" },
-    ],
-  },
-  {
-    name: "Dr. Amanda Rivera",
-    role: "Director, Urban Dental Care",
-    quote: "Insurance verification used to be a nightmare. Now our staff can focus on patient care instead of paperwork.",
-    metrics: [
-      { icon: DollarSign, value: "$95K", label: "Annual Savings" },
-      { icon: Clock, value: "-65%", label: "Admin Time" },
-    ],
-  },
-];
+const testimonial = {
+  name: "Sarah Chen",
+  role: "CEO, TechFlow Solutions",
+  quote: "What used to take 20 hours per week now runs automatically. Our team focuses on closing deals, not chasing leads.",
+  metrics: [
+    { icon: TrendingUp, value: "+156%", label: "Conversion Rate" },
+    { icon: Clock, value: "-85%", label: "Response Time" },
+  ],
+};
 
 // Flowing lines background
 const FlowBackground = () => (
@@ -73,9 +45,6 @@ const FlowBackground = () => (
 const ClientSuccess = () => {
   const sectionRef = useRef<HTMLElement>(null);
   const [isVisible, setIsVisible] = useState(false);
-  const [activeIndex, setActiveIndex] = useState(0);
-
-  const activeTestimonial = testimonials[activeIndex];
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -133,7 +102,7 @@ const ClientSuccess = () => {
         <div className="max-w-5xl mx-auto">
           {/* Featured Video Testimonial */}
           <div
-            className={`grid md:grid-cols-2 gap-6 bg-card/60 backdrop-blur-sm border border-border/50 rounded-2xl overflow-hidden mb-6 transition-all duration-500 ${
+            className={`grid md:grid-cols-2 gap-6 bg-card/60 backdrop-blur-sm border border-border/50 rounded-2xl overflow-hidden transition-all duration-500 ${
               isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
             }`}
             style={{ transitionDelay: '300ms' }}
@@ -152,17 +121,17 @@ const ClientSuccess = () => {
             {/* Content */}
             <div className="p-6 md:p-8 flex flex-col justify-center">
               <blockquote className="text-xl text-foreground/90 leading-relaxed mb-6">
-                "{activeTestimonial.quote}"
+                "{testimonial.quote}"
               </blockquote>
               
               <div className="mb-6">
-                <div className="font-semibold text-foreground text-lg">{activeTestimonial.name}</div>
-                <div className="text-sm text-muted-foreground">{activeTestimonial.role}</div>
+                <div className="font-semibold text-foreground text-lg">{testimonial.name}</div>
+                <div className="text-sm text-muted-foreground">{testimonial.role}</div>
               </div>
               
               {/* Metrics */}
               <div className="flex gap-6">
-                {activeTestimonial.metrics.map((metric) => {
+                {testimonial.metrics.map((metric) => {
                   const IconComponent = metric.icon;
                   return (
                     <div key={metric.label} className="flex items-center gap-3">
@@ -178,31 +147,6 @@ const ClientSuccess = () => {
                 })}
               </div>
             </div>
-          </div>
-
-          {/* Testimonial Selector */}
-          <div className="grid md:grid-cols-3 gap-4">
-            {testimonials.map((testimonial, index) => (
-              <button
-                key={testimonial.name}
-                onClick={() => setActiveIndex(index)}
-                className={`text-left p-5 rounded-xl border transition-all duration-300 ${
-                  activeIndex === index
-                    ? 'bg-primary/10 border-primary/30'
-                    : 'bg-card/40 border-border/50 hover:border-primary/20 hover:bg-card/60'
-                } ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}
-                style={{ transitionDelay: `${index * 100 + 400}ms` }}
-              >
-                <Quote className={`w-5 h-5 mb-3 ${activeIndex === index ? 'text-primary' : 'text-muted-foreground/30'}`} />
-                <p className="text-sm text-foreground/70 line-clamp-2 mb-3">
-                  "{testimonial.quote}"
-                </p>
-                <div>
-                  <div className="font-medium text-foreground text-sm">{testimonial.name}</div>
-                  <div className="text-xs text-muted-foreground">{testimonial.role}</div>
-                </div>
-              </button>
-            ))}
           </div>
         </div>
       </div>
