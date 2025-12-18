@@ -1,5 +1,6 @@
 import { CheckCircle, TrendingDown, TrendingUp } from "lucide-react";
 import AnimatedCurves from "./AnimatedCurves";
+import logoIcon from "@/assets/logo-icon.png";
 
 const challenges = [
   "Manual processes that limit capacity",
