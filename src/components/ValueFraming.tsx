@@ -15,7 +15,7 @@ const advantages = [
 
 const ValueFraming = () => {
   return (
-    <section className="relative py-20 lg:py-12 bg-muted/30 overflow-hidden w-full min-h-screen flex items-center">
+    <section className="relative snap-x py-20 lg:py-12 bg-muted/30 overflow-hidden w-full min-h-screen flex items-center">
       <AnimatedCurves />
       <div className="container mx-auto px-6 relative z-10">
         <div className="max-w-6xl mx-auto">
@@ -34,12 +34,10 @@ const ValueFraming = () => {
           <div className="grid md:grid-cols-2 gap-12 md:gap-16 perspective-1000">
             {/* Challenge Column - Tilted Left */}
             <div className="relative group [perspective:1000px]">
-              <div 
-                className="relative bg-card/80 backdrop-blur-sm p-8 rounded-3xl border border-border/50 overflow-hidden transition-[border-color] duration-300 hover:border-muted-foreground/30 [transform:rotateY(8deg)_rotateX(2deg)] [transform-style:preserve-3d]"
-              >
+              <div className="relative bg-card/80 backdrop-blur-sm p-8 rounded-3xl border border-border/50 overflow-hidden transition-[border-color] duration-300 hover:border-muted-foreground/30 [transform:rotateY(8deg)_rotateX(2deg)] [transform-style:preserve-3d]">
                 {/* Muted corner accent */}
                 <div className="absolute top-0 left-0 w-32 h-32 bg-gradient-to-br from-muted-foreground/10 to-transparent rounded-br-full" />
-                
+
                 {/* Header */}
                 <div className="relative flex items-center justify-between mb-8">
                   <div className="flex items-center gap-3">
@@ -47,7 +45,9 @@ const ValueFraming = () => {
                       <TrendingDown className="w-5 h-5 text-muted-foreground" />
                     </div>
                     <div>
-                      <span className="text-xs font-semibold text-muted-foreground/60 uppercase tracking-wider">Legacy</span>
+                      <span className="text-xs font-semibold text-muted-foreground/60 uppercase tracking-wider">
+                        Legacy
+                      </span>
                       <h3 className="text-lg font-bold text-muted-foreground">Traditional Approach</h3>
                     </div>
                   </div>
@@ -60,7 +60,9 @@ const ValueFraming = () => {
                       <div className="flex-shrink-0 w-8 h-8 rounded-xl bg-muted/60 flex items-center justify-center border border-dashed border-muted-foreground/20">
                         <span className="text-xs font-mono text-muted-foreground/60">0{index + 1}</span>
                       </div>
-                      <span className="text-foreground/50 text-sm leading-relaxed pt-1 line-through decoration-muted-foreground/30">{challenge}</span>
+                      <span className="text-foreground/50 text-sm leading-relaxed pt-1 line-through decoration-muted-foreground/30">
+                        {challenge}
+                      </span>
                     </li>
                   ))}
                 </ul>
@@ -68,19 +70,17 @@ const ValueFraming = () => {
                 {/* Bottom fade effect */}
                 <div className="absolute bottom-0 left-0 right-0 h-20 bg-gradient-to-t from-muted/30 to-transparent pointer-events-none rounded-b-3xl" />
               </div>
-              
+
               {/* Shadow for 3D effect */}
               <div className="absolute -bottom-4 left-4 right-4 h-8 bg-black/5 blur-xl rounded-full" />
             </div>
 
             {/* Advantage Column - Tilted Right */}
             <div className="relative group [perspective:1000px]">
-              <div 
-                className="relative bg-card p-8 rounded-3xl border-2 border-primary/20 overflow-hidden transition-[border-color,box-shadow] duration-300 hover:border-primary/40 hover:shadow-[0_10px_40px_-10px_hsl(var(--primary)/0.2)] [transform:rotateY(-8deg)_rotateX(2deg)] [transform-style:preserve-3d]"
-              >
+              <div className="relative bg-card p-8 rounded-3xl border-2 border-primary/20 overflow-hidden transition-[border-color,box-shadow] duration-300 hover:border-primary/40 hover:shadow-[0_10px_40px_-10px_hsl(var(--primary)/0.2)] [transform:rotateY(-8deg)_rotateX(2deg)] [transform-style:preserve-3d]">
                 {/* Gradient corner accent */}
                 <div className="absolute top-0 right-0 w-40 h-40 bg-gradient-to-bl from-primary/20 via-secondary/10 to-transparent rounded-bl-full" />
-                
+
                 {/* Header */}
                 <div className="relative flex items-center justify-between mb-8">
                   <div className="flex items-center gap-3">
@@ -110,7 +110,7 @@ const ValueFraming = () => {
                 <div className="absolute -bottom-20 -right-20 w-60 h-60 bg-primary/10 rounded-full blur-3xl pointer-events-none" />
                 <div className="absolute -bottom-10 -left-10 w-40 h-40 bg-secondary/10 rounded-full blur-2xl pointer-events-none" />
               </div>
-              
+
               {/* Shadow for 3D effect */}
               <div className="absolute -bottom-4 left-4 right-4 h-8 bg-primary/10 blur-xl rounded-full" />
             </div>
