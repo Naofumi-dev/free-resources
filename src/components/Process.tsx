@@ -749,7 +749,7 @@ const Process = () => {
       className="relative py-24 lg:py-12 overflow-hidden w-full"
       style={{
         background:
-          "linear-gradient(to bottom #e8e8ef 0%, hsl(270, 40%, 85%) 20%, hsl(240, 30%, 70%) 40%, hsl(210, 25%, 50%) 60%, hsl(220, 20%, 12%) 100%)",
+          "linear-gradient(to bottom, #e8e8ef 0%, hsl(270, 40%, 85%) 20%, hsl(240, 30%, 70%) 40%, hsl(210, 25%, 50%) 60%, hsl(220, 20%, 12%) 100%)",
       }}
     >
       <div className="container mx-auto px-6 relative z-10">
