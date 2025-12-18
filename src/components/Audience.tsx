@@ -19,6 +19,98 @@ const audiences = [
   }
 ];
 
+// Star particle background
+const StarBackground = () => {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const stars = useRef<Array<{
+    x: number;
+    y: number;
+    size: number;
+    opacity: number;
+    pulseSpeed: number;
+    pulsePhase: number;
+  }>>([]);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const resizeCanvas = () => {
+      canvas.width = canvas.offsetWidth * 2;
+      canvas.height = canvas.offsetHeight * 2;
+      ctx.scale(2, 2);
+    };
+
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+
+    // Initialize stars
+    const starCount = 100;
+    stars.current = Array.from({ length: starCount }, () => ({
+      x: Math.random() * canvas.offsetWidth,
+      y: Math.random() * canvas.offsetHeight,
+      size: Math.random() * 2 + 0.5,
+      opacity: Math.random() * 0.5 + 0.2,
+      pulseSpeed: 0.01 + Math.random() * 0.02,
+      pulsePhase: Math.random() * Math.PI * 2,
+    }));
+
+    let animationId: number;
+    let time = 0;
+
+    const animate = () => {
+      const width = canvas.offsetWidth;
+      const height = canvas.offsetHeight;
+      
+      ctx.clearRect(0, 0, width, height);
+      time += 0.016;
+
+      stars.current.forEach((star) => {
+        const pulse = Math.sin(time * star.pulseSpeed * 60 + star.pulsePhase) * 0.5 + 0.5;
+        const currentOpacity = star.opacity * (0.4 + pulse * 0.6);
+        const currentSize = star.size * (0.8 + pulse * 0.4);
+
+        // Draw star glow
+        const gradient = ctx.createRadialGradient(star.x, star.y, 0, star.x, star.y, currentSize * 3);
+        gradient.addColorStop(0, `hsla(225, 100%, 80%, ${currentOpacity})`);
+        gradient.addColorStop(0.5, `hsla(225, 100%, 60%, ${currentOpacity * 0.3})`);
+        gradient.addColorStop(1, `hsla(225, 100%, 50%, 0)`);
+
+        ctx.beginPath();
+        ctx.arc(star.x, star.y, currentSize * 3, 0, Math.PI * 2);
+        ctx.fillStyle = gradient;
+        ctx.fill();
+
+        // Draw star core
+        ctx.beginPath();
+        ctx.arc(star.x, star.y, currentSize, 0, Math.PI * 2);
+        ctx.fillStyle = `hsla(0, 0%, 100%, ${currentOpacity})`;
+        ctx.fill();
+      });
+
+      animationId = requestAnimationFrame(animate);
+    };
+
+    animate();
+
+    return () => {
+      window.removeEventListener('resize', resizeCanvas);
+      cancelAnimationFrame(animationId);
+    };
+  }, []);
+
+  return (
+    <canvas
+      ref={canvasRef}
+      className="absolute inset-0 w-full h-full pointer-events-none"
+      style={{ zIndex: 0 }}
+    />
+  );
+};
+
 const BuildingIllustration = ({ buildProgress }: { buildProgress: number }) => {
   // Building constructs from ground up based on scroll progress
   // Progress 0 = no building, Progress 1 = fully built
@@ -38,8 +130,8 @@ const BuildingIllustration = ({ buildProgress }: { buildProgress: number }) => {
           <stop offset="100%" stopColor="hsl(var(--secondary))" stopOpacity="0.7" />
         </linearGradient>
         <linearGradient id="glassGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="hsl(var(--background))" stopOpacity="0.9" />
-          <stop offset="100%" stopColor="hsl(var(--primary))" stopOpacity="0.2" />
+          <stop offset="0%" stopColor="hsla(225, 100%, 90%, 0.9)" stopOpacity="0.9" />
+          <stop offset="100%" stopColor="hsl(var(--primary))" stopOpacity="0.4" />
         </linearGradient>
         <filter id="buildingGlow">
           <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
@@ -225,22 +317,23 @@ const Audience = () => {
   }, []);
 
   return (
-    <section ref={sectionRef} className="relative py-24 lg:py-12 bg-background overflow-hidden w-full">
-      {/* Radial gradient background - darker edges, lighter center behind building */}
+    <section ref={sectionRef} className="relative py-24 lg:py-12 overflow-hidden w-full" style={{ background: 'linear-gradient(to bottom, hsl(220, 20%, 12%), hsl(220, 25%, 8%))' }}>
+      <StarBackground />
+      {/* Radial gradient overlay - lighter center behind building */}
       <div 
         className="absolute inset-0 pointer-events-none"
         style={{
-          background: 'radial-gradient(ellipse 50% 60% at 50% 50%, transparent 0%, hsl(var(--muted) / 0.4) 70%, hsl(var(--muted) / 0.6) 100%)'
+          background: 'radial-gradient(ellipse 40% 50% at 50% 50%, hsla(220, 20%, 20%, 0.3) 0%, transparent 70%)'
         }}
       />
       
       <div className="container mx-auto px-6 relative z-10">
         <div className="text-center mb-16">
-          <p className="text-sm font-medium tracking-widest text-primary/70 uppercase mb-4">Who We Serve</p>
-          <h2 className="text-4xl md:text-5xl font-bold mb-4">
+          <p className="text-sm font-medium tracking-widest text-primary/50 uppercase mb-4">Who We Serve</p>
+          <h2 className="text-4xl md:text-5xl font-bold mb-4 text-white">
             Designed for <span className="gradient-text">Businesses Ready to Scale</span>
           </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+          <p className="text-lg text-white/60 max-w-2xl mx-auto">
             Strategic solutions for organizations at key growth stages
           </p>
         </div>
@@ -327,28 +420,28 @@ const Audience = () => {
                   onMouseEnter={() => setHoveredCard(index)}
                   onMouseLeave={() => setHoveredCard(null)}
                   className={`text-right cursor-pointer transition-all duration-300 p-4 rounded-xl ${
-                    hoveredCard === index ? 'translate-x-2 bg-white shadow-md' : ''
+                    hoveredCard === index ? 'translate-x-2 bg-white/10 backdrop-blur-sm' : ''
                   }`}
                 >
                   <span className={`text-xs font-mono tracking-wider mb-1 block transition-colors duration-300 ${
-                    hoveredCard === index ? 'text-primary' : 'text-muted-foreground/50'
+                    hoveredCard === index ? 'text-primary' : 'text-white/30'
                   }`}>
                     0{index + 1}
                   </span>
                   <h3 className={`text-base md:text-lg font-semibold leading-tight mb-1 transition-colors duration-300 ${
-                    hoveredCard === index ? 'text-foreground' : 'text-foreground/70'
+                    hoveredCard === index ? 'text-white' : 'text-white/70'
                   }`}>
                     {audience.title}
                   </h3>
                   <p className={`text-sm leading-relaxed transition-all duration-300 ${
-                    hoveredCard === index ? 'text-muted-foreground opacity-100' : 'text-muted-foreground/60 opacity-80'
+                    hoveredCard === index ? 'text-white/70 opacity-100' : 'text-white/40 opacity-80'
                   }`}>
                     {audience.description}
                   </p>
                   <div className={`h-[2px] mt-2 rounded-full transition-all duration-300 ml-auto ${
                     hoveredCard === index 
                       ? 'w-16 bg-gradient-to-r from-primary to-secondary' 
-                      : 'w-8 bg-border/50'
+                      : 'w-8 bg-white/20'
                   }`} />
                 </div>
               ))}
@@ -367,28 +460,28 @@ const Audience = () => {
                   onMouseEnter={() => setHoveredCard(index + 2)}
                   onMouseLeave={() => setHoveredCard(null)}
                   className={`text-left cursor-pointer transition-all duration-300 p-4 rounded-xl ${
-                    hoveredCard === index + 2 ? '-translate-x-2 bg-white shadow-md' : ''
+                    hoveredCard === index + 2 ? '-translate-x-2 bg-white/10 backdrop-blur-sm' : ''
                   }`}
                 >
                   <span className={`text-xs font-mono tracking-wider mb-1 block transition-colors duration-300 ${
-                    hoveredCard === index + 2 ? 'text-secondary' : 'text-muted-foreground/50'
+                    hoveredCard === index + 2 ? 'text-secondary' : 'text-white/30'
                   }`}>
                     0{index + 3}
                   </span>
                   <h3 className={`text-base md:text-lg font-semibold leading-tight mb-1 transition-colors duration-300 ${
-                    hoveredCard === index + 2 ? 'text-foreground' : 'text-foreground/70'
+                    hoveredCard === index + 2 ? 'text-white' : 'text-white/70'
                   }`}>
                     {audience.title}
                   </h3>
                   <p className={`text-sm leading-relaxed transition-all duration-300 ${
-                    hoveredCard === index + 2 ? 'text-muted-foreground opacity-100' : 'text-muted-foreground/60 opacity-80'
+                    hoveredCard === index + 2 ? 'text-white/70 opacity-100' : 'text-white/40 opacity-80'
                   }`}>
                     {audience.description}
                   </p>
                   <div className={`h-[2px] mt-2 rounded-full transition-all duration-300 ${
                     hoveredCard === index + 2 
                       ? 'w-16 bg-gradient-to-r from-secondary to-primary' 
-                      : 'w-8 bg-border/50'
+                      : 'w-8 bg-white/20'
                   }`} />
                 </div>
               ))}

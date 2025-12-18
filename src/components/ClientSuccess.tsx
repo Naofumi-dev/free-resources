@@ -42,6 +42,56 @@ const FlowBackground = () => (
   </div>
 );
 
+// Countup animation hook
+const useCountUp = (end: number, isVisible: boolean, duration: number = 2000, prefix: string = '', suffix: string = '') => {
+  const [count, setCount] = useState(0);
+  const countRef = useRef(0);
+  const startTimeRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    if (!isVisible) return;
+
+    const animate = (timestamp: number) => {
+      if (!startTimeRef.current) startTimeRef.current = timestamp;
+      const progress = Math.min((timestamp - startTimeRef.current) / duration, 1);
+      
+      // Easing function for smooth animation
+      const easeOutQuart = 1 - Math.pow(1 - progress, 4);
+      countRef.current = Math.floor(easeOutQuart * end);
+      setCount(countRef.current);
+
+      if (progress < 1) {
+        requestAnimationFrame(animate);
+      }
+    };
+
+    requestAnimationFrame(animate);
+  }, [end, isVisible, duration]);
+
+  return `${prefix}${count.toLocaleString()}${suffix}`;
+};
+
+const StatCard = ({ value, label, isVisible, delay }: { value: string; label: string; isVisible: boolean; delay: number }) => {
+  // Parse the value to extract number and formatting
+  const numericValue = parseInt(value.replace(/[^0-9]/g, ''));
+  const prefix = value.startsWith('$') ? '$' : value.startsWith('+') ? '+' : value.startsWith('-') ? '-' : '';
+  const suffix = value.includes('+') && !value.startsWith('+') ? '+' : value.includes('K') ? 'K+' : value.includes('M') ? 'M+' : '';
+  
+  const displayValue = useCountUp(numericValue, isVisible, 2000, prefix, suffix);
+
+  return (
+    <div
+      className={`text-center transition-all duration-500 ${
+        isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
+      }`}
+      style={{ transitionDelay: `${delay}ms` }}
+    >
+      <div className="text-4xl md:text-5xl font-bold gradient-text mb-2">{displayValue}</div>
+      <div className="text-sm text-muted-foreground">{label}</div>
+    </div>
+  );
+};
+
 const ClientSuccess = () => {
   const sectionRef = useRef<HTMLElement>(null);
   const [isVisible, setIsVisible] = useState(false);
@@ -64,6 +114,12 @@ const ClientSuccess = () => {
     return () => observer.disconnect();
   }, []);
 
+  const stats = [
+    { value: "127+", label: "Businesses Automated" },
+    { value: "$12M+", label: "Client Cost Savings" },
+    { value: "50K+", label: "Hours Saved" },
+  ];
+
   return (
     <section ref={sectionRef} className="relative py-24 lg:py-12 overflow-hidden w-full" style={{ background: 'linear-gradient(to bottom, #f0f0f5, #ffffff)' }}>
       <FlowBackground />
@@ -79,23 +135,16 @@ const ClientSuccess = () => {
           </p>
         </div>
 
-        {/* Key Stats */}
+        {/* Key Stats with Countup */}
         <div className="flex flex-wrap justify-center gap-12 md:gap-20 mb-16">
-          {[
-            { value: "127+", label: "Businesses Automated" },
-            { value: "$12M+", label: "Client Cost Savings" },
-            { value: "50K+", label: "Hours Saved" },
-          ].map((stat, index) => (
-            <div
-              key={stat.label}
-              className={`text-center transition-all duration-500 ${
-                isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
-              }`}
-              style={{ transitionDelay: `${index * 100}ms` }}
-            >
-              <div className="text-4xl md:text-5xl font-bold gradient-text mb-2">{stat.value}</div>
-              <div className="text-sm text-muted-foreground">{stat.label}</div>
-            </div>
+          {stats.map((stat, index) => (
+            <StatCard 
+              key={stat.label} 
+              value={stat.value} 
+              label={stat.label} 
+              isVisible={isVisible} 
+              delay={index * 100} 
+            />
           ))}
         </div>
 
