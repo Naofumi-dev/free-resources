@@ -117,7 +117,6 @@ const Index = () => {
       <div className="relative">
         {/* Sticky Value Section */}
         <div className="lg:sticky lg:top-0 lg:z-0" id="value">
-          <img src={logoIcon} alt="Scalgent" className="mx-auto h-12 w-auto my-12" />
           <ValueFraming />
         </div>
         {/* Services overlaps Value */}
