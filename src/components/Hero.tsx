@@ -1,13 +1,16 @@
-import { useState, useRef, useEffect } from "react";
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import WorkflowAnimation from "@/components/WorkflowAnimation";
 import CalendlyModal from "@/components/CalendlyModal";
+import { BackgroundBeams } from "@/components/BackgroundBeams";
 
 const Hero = () => {
   const [isCalendlyOpen, setIsCalendlyOpen] = useState(false);
 
   return (
     <section className="relative min-h-[90vh] w-full flex items-center overflow-hidden bg-background">
+      <BackgroundBeams className="z-0" />
+      
       <div className="container mx-auto px-6 relative z-10">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           <div className="text-center lg:text-left">
