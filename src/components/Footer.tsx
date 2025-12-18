@@ -15,7 +15,7 @@ const Footer = () => {
       {/* CTA Section */}
       <div className="relative overflow-hidden bg-gradient-animated">
         <Ripple mainCircleSize={300} mainCircleOpacity={0.15} numCircles={10} className="z-0" />
-        <div className="container mx-auto px-6 py-20 md:py-28 relative z-10">
+        <div className="container mx-auto px-6 py-20 md:py-10 relative z-10">
           <div className="max-w-3xl mx-auto text-center">
             <p className="text-lg text-white/80 mb-4">
               AI-powered operations are no longer optional for growing businesses.
