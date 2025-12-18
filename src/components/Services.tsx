@@ -63,8 +63,17 @@ const Services = () => {
   };
 
   const getCardGlowStyle = (index: number) => {
+    // Reset glow when not hovered
+    if (hoveredIndex !== index) {
+      return {
+        "--glow-x": "50%",
+        "--glow-y": "50%",
+        "--glow-opacity": 0,
+      } as React.CSSProperties;
+    }
+
     const card = cardRefs.current[index];
-    if (!card || !containerRef.current) return { opacity: 0 };
+    if (!card || !containerRef.current) return { "--glow-opacity": 0 } as React.CSSProperties;
 
     const rect = card.getBoundingClientRect();
     const containerRect = containerRef.current.getBoundingClientRect();
