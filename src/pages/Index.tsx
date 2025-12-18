@@ -114,13 +114,11 @@ const Index = () => {
         <Hero />
       </section>
 
-      {/* Centered Logo Divider */}
-      <div className="flex justify-center py-12 lg:py-16">
-        <img src={logoIcon} alt="Scalgent" className="h-12 w-auto" />
-      </div>
-
       <div className="relative">
         {/* Sticky Value Section */}
+        <div className="flex justify-center">
+          <img src={logoIcon} alt="Scalgent" className="h-12 w-auto" />
+        </div>
         <div className="lg:sticky lg:top-0 lg:z-0" id="value">
           <ValueFraming />
         </div>
