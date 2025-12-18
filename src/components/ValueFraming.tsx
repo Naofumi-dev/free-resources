@@ -17,6 +17,7 @@ const ValueFraming = () => {
   return (
     <section className="relative snap-y py-20 lg:py-12 bg-muted/30 overflow-hidden w-full min-h-screen flex items-center">
       <AnimatedCurves />
+      <img src={logoIcon} alt="Scalgent" className="mx-auto h-12 w-auto my-8" />
       <div className="container mx-auto px-6 relative z-10">
         <div className="max-w-6xl mx-auto">
           {/* Section Title */}
