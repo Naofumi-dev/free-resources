@@ -313,10 +313,10 @@ const ProcessCard = ({ step, index, isHighlighted, onCardClick, getGlowStyle, sc
       }}
     >
       {/* Background */}
-      <div className={`absolute inset-0 transition-all duration-500 ${
+      <div className={`absolute inset-0 transition-all duration-500 bg-card ${
         isHighlighted 
-          ? 'bg-gradient-to-b from-primary/5 via-background to-background' 
-          : 'bg-card'
+          ? 'opacity-100' 
+          : 'opacity-70'
       }`} />
       
       {/* Top accent line */}
@@ -457,7 +457,7 @@ const Process = () => {
   }, [mousePos]);
 
   return (
-    <section ref={sectionRef} className="relative py-24 lg:py-12 overflow-hidden w-full" style={{ background: 'linear-gradient(to bottom, #e8e8ef, #f0f0f5)' }}>
+    <section ref={sectionRef} className="relative py-24 lg:py-12 overflow-hidden w-full" style={{ background: 'linear-gradient(to bottom, #e8e8ef, #e8e8ef, hsl(220, 20%, 12%),  hsl(220, 20%, 12%))' }}>
       <div className="container mx-auto px-6 relative z-10">
         <div className="text-center mb-16">
           <p className="text-sm font-medium tracking-widest text-primary/70 uppercase mb-4">Our Process</p>

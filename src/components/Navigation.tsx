@@ -21,7 +21,7 @@ const Navigation = ({ isPastHero = false }: NavigationProps) => {
     <>
       {/* Standard top nav - visible on lg when at hero, always on smaller screens */}
       <nav 
-        className={`sticky top-0 z-50 bg-background/80 backdrop-blur-md border-b border-border/50 transition-all duration-500 ${
+        className={`sticky top-0 z-50 bg-background/50 backdrop-blur-md border-b border-border/50 transition-all duration-500 ${
           isPastHero ? "lg:opacity-0 lg:pointer-events-none lg:-translate-y-full" : "lg:opacity-100 lg:translate-y-0"
         }`}
       >

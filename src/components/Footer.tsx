@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Mail, Linkedin, Check } from "lucide-react";
 import { NavLink } from "@/components/NavLink";
 import { Button } from "@/components/ui/button";
-import logo from "@/assets/logo-new.png";
+import logo from "@/assets/logo-new-white.png";
 import CalendlyModal from "@/components/CalendlyModal";
 import SiriOrb from "@/components/SiriOrb";
 
@@ -70,7 +70,7 @@ const Footer = () => {
       </div>
 
       {/* Footer Links */}
-      <div className="border-t border-border/50">
+      <div className="border-t border-border/50 bg-[#10131a] text-white">
         <div className="container mx-auto px-6 py-12">
           <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
             {/* Brand Column */}
@@ -85,15 +85,15 @@ const Footer = () => {
             <div>
               <h4 className="font-bold mb-4">Scalgent</h4>
               <div className="flex flex-col gap-2">
-                <NavLink to="/" className="text-muted-foreground hover:text-foreground transition-colors text-sm">
+                <NavLink to="/" className="text-muted-foreground hover:text-white transition-colors text-sm">
                   Home
                 </NavLink>
-                <NavLink to="/about" className="text-muted-foreground hover:text-foreground transition-colors text-sm">
+                <NavLink to="/about" className="text-muted-foreground hover:text-white transition-colors text-sm">
                   About
                 </NavLink>
                 <NavLink
                   to="/case-studies"
-                  className="text-muted-foreground hover:text-foreground transition-colors text-sm"
+                  className="text-muted-foreground hover:text-white transition-colors text-sm"
                 >
                   Case Studies
                 </NavLink>
@@ -106,7 +106,7 @@ const Footer = () => {
               <div className="flex flex-col gap-2">
                 <a
                   href="mailto:scalgent1@gmail.com"
-                  className="text-muted-foreground hover:text-foreground transition-colors text-sm"
+                  className="text-muted-foreground hover:text-white transition-colors text-sm"
                 >
                   scalgent1@gmail.com
                 </a>
@@ -119,7 +119,7 @@ const Footer = () => {
               <div className="flex gap-4">
                 <a
                   href="mailto:scalgent1@gmail.com"
-                  className="p-2 rounded-full bg-muted hover:bg-primary/20 transition-colors"
+                  className="p-2 rounded-full bg-muted text-[#10131a] hover:text-white hover:bg-primary/20 transition-colors"
                   aria-label="Email"
                 >
                   <Mail className="w-5 h-5" />
@@ -128,7 +128,7 @@ const Footer = () => {
                   href="https://www.linkedin.com/company/scalgent/about/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-2 rounded-full bg-muted hover:bg-primary/20 transition-colors"
+                  className="p-2 rounded-full bg-muted text-[#10131a] hover:text-white hover:bg-primary/20 transition-colors"
                   aria-label="LinkedIn"
                 >
                   <Linkedin className="w-5 h-5" />
