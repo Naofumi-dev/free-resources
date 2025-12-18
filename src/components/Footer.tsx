@@ -29,7 +29,7 @@ const Footer = () => {
 
             <Button
               size="lg"
-              className="mb-8 bg-white text-primary hover:bg-white/90 text-lg px-12 py-6 h-auto"
+              className="mb-8 bg-white text-primary hover:bg-white/90 text-lg px-12 py-6 h-auto animate-cta-pulse"
               onClick={() => setIsCalendlyOpen(true)}
             >
               Schedule Free 30-min Consultation
@@ -58,6 +58,13 @@ const Footer = () => {
           @keyframes gradientShift {
             0%, 100% { background-position: 0% 50%; }
             50% { background-position: 100% 50%; }
+          }
+          @keyframes ctaPulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.4); }
+            50% { box-shadow: 0 0 20px 8px rgba(255, 255, 255, 0.2); }
+          }
+          .animate-cta-pulse {
+            animation: ctaPulse 3s ease-in-out infinite;
           }
         `}</style>
       </div>
