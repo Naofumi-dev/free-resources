@@ -230,7 +230,7 @@ const Audience = () => {
       <div 
         className="absolute inset-0 pointer-events-none"
         style={{
-          background: 'radial-gradient(ellipse 40% 50% at 50% 55%, transparent 0%, hsl(var(--muted) / 0.5) 50%, hsl(var(--muted) / 0.8) 80%, hsl(var(--foreground) / 0.15) 100%)'
+          background: 'radial-gradient(ellipse 50% 60% at 50% 50%, transparent 0%, hsl(var(--muted) / 0.4) 70%, hsl(var(--muted) / 0.6) 100%)'
         }}
       />
       

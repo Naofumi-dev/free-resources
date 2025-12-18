@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, useCallback } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Play, TrendingUp, Clock, DollarSign } from "lucide-react";
 
 const testimonial = {
@@ -9,36 +9,6 @@ const testimonial = {
     { icon: TrendingUp, value: "+156%", label: "Conversion Rate" },
     { icon: Clock, value: "-85%", label: "Response Time" },
   ],
-};
-
-// CountUp hook for animated numbers
-const useCountUp = (end: number, duration: number = 2000, start: number = 0, isActive: boolean = false) => {
-  const [count, setCount] = useState(start);
-  
-  useEffect(() => {
-    if (!isActive) return;
-    
-    let startTime: number | null = null;
-    let animationFrame: number;
-    
-    const animate = (timestamp: number) => {
-      if (!startTime) startTime = timestamp;
-      const progress = Math.min((timestamp - startTime) / duration, 1);
-      
-      // Ease out cubic for smooth deceleration
-      const easeOut = 1 - Math.pow(1 - progress, 3);
-      setCount(Math.floor(start + (end - start) * easeOut));
-      
-      if (progress < 1) {
-        animationFrame = requestAnimationFrame(animate);
-      }
-    };
-    
-    animationFrame = requestAnimationFrame(animate);
-    return () => cancelAnimationFrame(animationFrame);
-  }, [end, duration, start, isActive]);
-  
-  return count;
 };
 
 // Flowing lines background
@@ -72,55 +42,6 @@ const FlowBackground = () => (
   </div>
 );
 
-// Stat component with countup
-const AnimatedStat = ({ 
-  value, 
-  label, 
-  isVisible, 
-  delay 
-}: { 
-  value: string; 
-  label: string; 
-  isVisible: boolean; 
-  delay: number;
-}) => {
-  // Parse the value to extract number and format
-  const parseValue = (val: string) => {
-    const hasPlus = val.includes('+');
-    const hasDollar = val.includes('$');
-    const hasM = val.includes('M');
-    const hasK = val.includes('K');
-    const numMatch = val.match(/[\d.]+/);
-    const num = numMatch ? parseFloat(numMatch[0]) : 0;
-    return { num, hasPlus, hasDollar, hasM, hasK };
-  };
-
-  const { num, hasPlus, hasDollar, hasM, hasK } = parseValue(value);
-  const count = useCountUp(num, 2000, 0, isVisible);
-
-  const formatValue = () => {
-    let result = '';
-    if (hasDollar) result += '$';
-    result += count;
-    if (hasM) result += 'M';
-    if (hasK) result += 'K';
-    if (hasPlus) result += '+';
-    return result;
-  };
-
-  return (
-    <div
-      className={`text-center transition-all duration-500 ${
-        isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
-      }`}
-      style={{ transitionDelay: `${delay}ms` }}
-    >
-      <div className="text-4xl md:text-5xl font-bold gradient-text mb-2">{formatValue()}</div>
-      <div className="text-sm text-muted-foreground">{label}</div>
-    </div>
-  );
-};
-
 const ClientSuccess = () => {
   const sectionRef = useRef<HTMLElement>(null);
   const [isVisible, setIsVisible] = useState(false);
@@ -143,12 +64,6 @@ const ClientSuccess = () => {
     return () => observer.disconnect();
   }, []);
 
-  const stats = [
-    { value: "127+", label: "Businesses Automated" },
-    { value: "$12M+", label: "Client Cost Savings" },
-    { value: "50K+", label: "Hours Saved" },
-  ];
-
   return (
     <section ref={sectionRef} className="relative py-24 lg:py-12 overflow-hidden w-full" style={{ background: 'linear-gradient(to bottom, #f0f0f5, #ffffff)' }}>
       <FlowBackground />
@@ -164,16 +79,23 @@ const ClientSuccess = () => {
           </p>
         </div>
 
-        {/* Key Stats with CountUp */}
+        {/* Key Stats */}
         <div className="flex flex-wrap justify-center gap-12 md:gap-20 mb-16">
-          {stats.map((stat, index) => (
-            <AnimatedStat
+          {[
+            { value: "127+", label: "Businesses Automated" },
+            { value: "$12M+", label: "Client Cost Savings" },
+            { value: "50K+", label: "Hours Saved" },
+          ].map((stat, index) => (
+            <div
               key={stat.label}
-              value={stat.value}
-              label={stat.label}
-              isVisible={isVisible}
-              delay={index * 100}
-            />
+              className={`text-center transition-all duration-500 ${
+                isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
+              }`}
+              style={{ transitionDelay: `${index * 100}ms` }}
+            >
+              <div className="text-4xl md:text-5xl font-bold gradient-text mb-2">{stat.value}</div>
+              <div className="text-sm text-muted-foreground">{stat.label}</div>
+            </div>
           ))}
         </div>
 
