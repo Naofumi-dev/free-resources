@@ -3,16 +3,15 @@ import { Button } from "@/components/ui/button";
 import WorkflowAnimation from "@/components/WorkflowAnimation";
 import CalendlyModal from "@/components/CalendlyModal";
 
-// Subtle particle background with mouse interaction
-const ParticleBackground = () => {
+// 3D Tilted Grid with animated light rays
+const GridBackground = () => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const mousePos = useRef({ x: 0, y: 0 });
-  const particles = useRef<Array<{
+  const lightRays = useRef<Array<{
     x: number;
     y: number;
-    vx: number;
-    vy: number;
-    size: number;
+    direction: 'horizontal' | 'vertical';
+    speed: number;
+    progress: number;
     opacity: number;
   }>>([]);
 
@@ -24,87 +23,131 @@ const ParticleBackground = () => {
     if (!ctx) return;
 
     const resizeCanvas = () => {
-      canvas.width = canvas.offsetWidth;
-      canvas.height = canvas.offsetHeight;
+      canvas.width = canvas.offsetWidth * 2;
+      canvas.height = canvas.offsetHeight * 2;
+      ctx.scale(2, 2);
     };
 
     resizeCanvas();
     window.addEventListener('resize', resizeCanvas);
 
-    // Initialize particles
-    const particleCount = 50;
-    particles.current = Array.from({ length: particleCount }, () => ({
+    // Initialize light rays
+    const createRay = () => ({
       x: Math.random() * canvas.width,
       y: Math.random() * canvas.height,
-      vx: (Math.random() - 0.5) * 0.3,
-      vy: (Math.random() - 0.5) * 0.3,
-      size: Math.random() * 2 + 1,
-      opacity: Math.random() * 0.3 + 0.1,
-    }));
+      direction: Math.random() > 0.5 ? 'horizontal' as const : 'vertical' as const,
+      speed: 1 + Math.random() * 2,
+      progress: 0,
+      opacity: 0.3 + Math.random() * 0.4,
+    });
 
-    const handleMouseMove = (e: MouseEvent) => {
-      const rect = canvas.getBoundingClientRect();
-      mousePos.current = {
-        x: e.clientX - rect.left,
-        y: e.clientY - rect.top,
-      };
-    };
-
-    canvas.addEventListener('mousemove', handleMouseMove);
+    lightRays.current = Array.from({ length: 8 }, createRay);
 
     let animationId: number;
+    const gridSpacing = 40;
 
     const animate = () => {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const width = canvas.offsetWidth;
+      const height = canvas.offsetHeight;
+      
+      ctx.clearRect(0, 0, width, height);
 
-      particles.current.forEach((particle) => {
-        // Mouse interaction - subtle attraction
-        const dx = mousePos.current.x - particle.x;
-        const dy = mousePos.current.y - particle.y;
-        const dist = Math.sqrt(dx * dx + dy * dy);
+      // Apply 3D perspective transform via drawing
+      ctx.save();
+      
+      // Draw the grid with perspective (left far, right near)
+      const perspectiveOriginX = width * 0.2;
+      const perspectiveOriginY = height * 0.5;
+      
+      // Draw vertical lines with perspective
+      for (let i = -20; i <= 40; i++) {
+        const baseX = i * gridSpacing;
+        const perspectiveFactor = 1 + (baseX / width) * 0.8;
         
-        if (dist < 150 && dist > 0) {
-          const force = (150 - dist) / 150 * 0.02;
-          particle.vx += (dx / dist) * force;
-          particle.vy += (dy / dist) * force;
-        }
-
-        // Apply velocity with damping
-        particle.x += particle.vx;
-        particle.y += particle.vy;
-        particle.vx *= 0.99;
-        particle.vy *= 0.99;
-
-        // Wrap around edges
-        if (particle.x < 0) particle.x = canvas.width;
-        if (particle.x > canvas.width) particle.x = 0;
-        if (particle.y < 0) particle.y = canvas.height;
-        if (particle.y > canvas.height) particle.y = 0;
-
-        // Draw particle
+        const topX = perspectiveOriginX + (baseX - perspectiveOriginX) * 0.6;
+        const bottomX = perspectiveOriginX + (baseX - perspectiveOriginX) * 1.4;
+        
         ctx.beginPath();
-        ctx.arc(particle.x, particle.y, particle.size, 0, Math.PI * 2);
-        ctx.fillStyle = `hsla(225, 100%, 50%, ${particle.opacity})`;
-        ctx.fill();
-      });
+        ctx.moveTo(topX, -50);
+        ctx.lineTo(bottomX, height + 50);
+        ctx.strokeStyle = `hsla(225, 100%, 50%, ${0.08 * perspectiveFactor})`;
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      }
 
-      // Draw subtle connections between nearby particles
-      particles.current.forEach((p1, i) => {
-        particles.current.slice(i + 1).forEach((p2) => {
-          const dx = p1.x - p2.x;
-          const dy = p1.y - p2.y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
+      // Draw horizontal lines with perspective
+      for (let i = -10; i <= 30; i++) {
+        const baseY = i * gridSpacing;
+        
+        ctx.beginPath();
+        ctx.moveTo(-100, baseY);
+        
+        // Create curved line for perspective effect
+        for (let x = -100; x <= width + 100; x += 20) {
+          const perspectiveFactor = 1 + (x / width) * 0.5;
+          const adjustedY = perspectiveOriginY + (baseY - perspectiveOriginY) * perspectiveFactor;
+          ctx.lineTo(x, adjustedY);
+        }
+        
+        ctx.strokeStyle = `hsla(225, 100%, 50%, 0.06)`;
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      }
 
-          if (dist < 100) {
-            ctx.beginPath();
-            ctx.moveTo(p1.x, p1.y);
-            ctx.lineTo(p2.x, p2.y);
-            ctx.strokeStyle = `hsla(225, 100%, 50%, ${0.05 * (1 - dist / 100)})`;
-            ctx.stroke();
+      // Animate light rays
+      lightRays.current.forEach((ray, index) => {
+        ray.progress += ray.speed;
+        
+        const rayLength = 150;
+        
+        if (ray.direction === 'horizontal') {
+          const perspectiveFactor = 1 + (ray.y / height) * 0.5;
+          const startX = ray.progress - rayLength;
+          const endX = ray.progress;
+          
+          const gradient = ctx.createLinearGradient(startX, ray.y, endX, ray.y);
+          gradient.addColorStop(0, `hsla(225, 100%, 60%, 0)`);
+          gradient.addColorStop(0.5, `hsla(225, 100%, 70%, ${ray.opacity})`);
+          gradient.addColorStop(1, `hsla(225, 100%, 60%, 0)`);
+          
+          ctx.beginPath();
+          ctx.moveTo(startX, ray.y * perspectiveFactor);
+          ctx.lineTo(endX, ray.y * perspectiveFactor);
+          ctx.strokeStyle = gradient;
+          ctx.lineWidth = 2;
+          ctx.stroke();
+          
+          if (ray.progress > width + rayLength) {
+            lightRays.current[index] = createRay();
+            lightRays.current[index].progress = -rayLength;
           }
-        });
+        } else {
+          const perspectiveFactor = 1 + (ray.x / width) * 0.8;
+          const startY = ray.progress - rayLength;
+          const endY = ray.progress;
+          
+          const adjustedX = perspectiveOriginX + (ray.x - perspectiveOriginX) * perspectiveFactor;
+          
+          const gradient = ctx.createLinearGradient(adjustedX, startY, adjustedX, endY);
+          gradient.addColorStop(0, `hsla(225, 100%, 60%, 0)`);
+          gradient.addColorStop(0.5, `hsla(225, 100%, 70%, ${ray.opacity})`);
+          gradient.addColorStop(1, `hsla(225, 100%, 60%, 0)`);
+          
+          ctx.beginPath();
+          ctx.moveTo(adjustedX, startY);
+          ctx.lineTo(adjustedX, endY);
+          ctx.strokeStyle = gradient;
+          ctx.lineWidth = 2;
+          ctx.stroke();
+          
+          if (ray.progress > height + rayLength) {
+            lightRays.current[index] = createRay();
+            lightRays.current[index].progress = -rayLength;
+          }
+        }
       });
 
+      ctx.restore();
       animationId = requestAnimationFrame(animate);
     };
 
@@ -112,7 +155,6 @@ const ParticleBackground = () => {
 
     return () => {
       window.removeEventListener('resize', resizeCanvas);
-      canvas.removeEventListener('mousemove', handleMouseMove);
       cancelAnimationFrame(animationId);
     };
   }, []);
@@ -120,7 +162,7 @@ const ParticleBackground = () => {
   return (
     <canvas
       ref={canvasRef}
-      className="absolute inset-0 w-full h-full pointer-events-auto"
+      className="absolute inset-0 w-full h-full pointer-events-none"
       style={{ zIndex: 0 }}
     />
   );
@@ -131,7 +173,7 @@ const Hero = () => {
 
   return (
     <section className="relative min-h-[90vh] lg:min-h-0 lg:h-full w-full flex items-center overflow-hidden bg-background">
-      <ParticleBackground />
+      <GridBackground />
       
       <div className="container mx-auto px-6 relative z-10">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-8 items-center">
