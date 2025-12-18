@@ -119,12 +119,16 @@ const Index = () => {
         <img src={logoIcon} alt="Scalgent" className="h-12 w-auto" />
       </div>
 
-      <section id="value" className="">
-        <ValueFraming />
-      </section>
-      <section id="services" className="">
-        <Services />
-      </section>
+      <div className="relative">
+        {/* Sticky Value Section */}
+        <div className="lg:sticky lg:top-0 lg:z-0" id="value">
+          <ValueFraming />
+        </div>
+        {/* Services overlaps Value */}
+        <section id="services" className="relative lg:z-10">
+          <Services />
+        </section>
+      </div>
       <section id="process" className="">
         <Process />
       </section>
