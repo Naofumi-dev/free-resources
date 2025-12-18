@@ -65,7 +65,7 @@ const ClientSuccess = () => {
   }, []);
 
   return (
-    <section ref={sectionRef} className="relative py-24 lg:py-12 bg-muted/30 overflow-hidden w-full">
+    <section ref={sectionRef} className="relative py-24 lg:py-12 overflow-hidden w-full" style={{ background: 'linear-gradient(to bottom, #f0f0f5, #ffffff)' }}>
       <FlowBackground />
       
       <div className="container mx-auto px-6 relative z-10">

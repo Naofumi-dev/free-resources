@@ -457,7 +457,7 @@ const Process = () => {
   }, [mousePos]);
 
   return (
-    <section ref={sectionRef} className="relative py-24 lg:py-12 bg-muted/30 overflow-hidden w-full">
+    <section ref={sectionRef} className="relative py-24 lg:py-12 overflow-hidden w-full" style={{ background: 'linear-gradient(to bottom, #e8e8ef, #f0f0f5)' }}>
       <div className="container mx-auto px-6 relative z-10">
         <div className="text-center mb-16">
           <p className="text-sm font-medium tracking-widest text-primary/70 uppercase mb-4">Our Process</p>
