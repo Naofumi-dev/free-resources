@@ -119,22 +119,22 @@ const Index = () => {
         <img src={logoIcon} alt="Scalgent" className="h-12 w-auto" />
       </div>
 
-      <section id="value" className="lg:h-screen lg:flex lg:items-center">
+      <section id="value" className="">
         <ValueFraming />
       </section>
-      <section id="services" className="lg:h-screen lg:flex lg:items-center">
+      <section id="services" className="">
         <Services />
       </section>
-      <section id="process" className="lg:h-screen lg:flex lg:items-center">
+      <section id="process" className="">
         <Process />
       </section>
-      <section id="audience" className="lg:h-screen lg:flex lg:items-center">
+      <section id="audience" className="">
         <Audience />
       </section>
-      <section id="success" className="lg:h-screen lg:flex lg:items-center">
+      <section id="success" className="">
         <ClientSuccess />
       </section>
-      <section id="contact" className="lg:h-screen lg:flex lg:items-center">
+      <section id="contact" className="">
         <Footer />
       </section>
 
