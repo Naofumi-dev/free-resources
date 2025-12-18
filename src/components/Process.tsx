@@ -1,6 +1,5 @@
 import { Button } from "@/components/ui/button";
 import { useRef, useState, useEffect, useCallback } from "react";
-
 const steps = [
   {
     step: "01",
@@ -277,13 +276,24 @@ interface ProcessCardProps {
   isHighlighted: boolean;
   onCardClick: (index: number) => void;
   getGlowStyle: (cardRef: HTMLDivElement | null) => React.CSSProperties;
+  scrollProgress: number;
+  totalCards: number;
 }
 
-const ProcessCard = ({ step, index, isHighlighted, onCardClick, getGlowStyle }: ProcessCardProps) => {
+const ProcessCard = ({ step, index, isHighlighted, onCardClick, getGlowStyle, scrollProgress, totalCards }: ProcessCardProps) => {
   const cardRef = useRef<HTMLDivElement>(null);
   const [isHovered, setIsHovered] = useState(false);
   const isAnimating = isHighlighted || isHovered;
   const ArtComponent = artComponents[index];
+
+  // Calculate card-specific animation based on scroll progress
+  // Each card starts animating at a staggered point
+  const cardStartProgress = index / (totalCards + 1);
+  const cardEndProgress = (index + 2) / (totalCards + 1);
+  const cardProgress = Math.max(0, Math.min(1, (scrollProgress - cardStartProgress) / (cardEndProgress - cardStartProgress)));
+  
+  // Card starts 100% below and animates to 0
+  const translateY = (1 - cardProgress) * 100;
 
   return (
     <div 
@@ -291,12 +301,16 @@ const ProcessCard = ({ step, index, isHighlighted, onCardClick, getGlowStyle }: 
       onClick={() => onCardClick(index)}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
-      className={`relative rounded-2xl cursor-pointer overflow-hidden transition-all duration-500 ease-out card-magnetic-glow group ${
+      className={`relative rounded-2xl cursor-pointer overflow-hidden transition-all duration-300 ease-out card-magnetic-glow group ${
         isHighlighted 
           ? 'ring-1 ring-primary/30 shadow-lg shadow-primary/10' 
           : 'hover:ring-1 hover:ring-border'
       }`}
-      style={getGlowStyle(cardRef.current)}
+      style={{
+        ...getGlowStyle(cardRef.current),
+        transform: `translateY(${translateY}%)`,
+        opacity: cardProgress,
+      }}
     >
       {/* Background */}
       <div className={`absolute inset-0 transition-all duration-500 ${
@@ -350,10 +364,45 @@ const ProcessCard = ({ step, index, isHighlighted, onCardClick, getGlowStyle }: 
 
 const Process = () => {
   const containerRef = useRef<HTMLDivElement>(null);
+  const sectionRef = useRef<HTMLDivElement>(null);
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
   const [activeHighlight, setActiveHighlight] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
   const pauseTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+
+  // Track scroll progress within the section
+  useEffect(() => {
+    const handleScroll = () => {
+      if (!sectionRef.current) return;
+      
+      const rect = sectionRef.current.getBoundingClientRect();
+      const windowHeight = window.innerHeight;
+      
+      // Start when section enters viewport, complete when it reaches center
+      const sectionTop = rect.top;
+      const sectionCenter = rect.top + rect.height / 2;
+      
+      // Calculate progress: 0 when section top enters viewport, 1 when center reaches middle of viewport
+      const startPoint = windowHeight; // section top at bottom of viewport
+      const endPoint = windowHeight / 2; // section center at middle of viewport
+      
+      const progress = Math.max(0, Math.min(1, (startPoint - sectionTop) / (startPoint - endPoint + rect.height / 2)));
+      setScrollProgress(progress);
+    };
+
+    // Get the scroll container (the main page container)
+    const scrollContainer = document.querySelector('[class*="lg:overflow-y-scroll"]');
+    if (scrollContainer) {
+      scrollContainer.addEventListener('scroll', handleScroll);
+      handleScroll(); // Initial call
+      return () => scrollContainer.removeEventListener('scroll', handleScroll);
+    } else {
+      window.addEventListener('scroll', handleScroll);
+      handleScroll();
+      return () => window.removeEventListener('scroll', handleScroll);
+    }
+  }, []);
 
   useEffect(() => {
     if (isPaused) return;
@@ -408,7 +457,7 @@ const Process = () => {
   }, [mousePos]);
 
   return (
-    <section className="relative py-24 lg:py-12 bg-muted/30 overflow-hidden w-full">
+    <section ref={sectionRef} className="relative py-24 lg:py-12 bg-muted/30 overflow-hidden w-full">
       <div className="container mx-auto px-6 relative z-10">
         <div className="text-center mb-16">
           <p className="text-sm font-medium tracking-widest text-primary/70 uppercase mb-4">Our Process</p>
@@ -434,6 +483,8 @@ const Process = () => {
                 isHighlighted={index === activeHighlight}
                 onCardClick={handleCardClick}
                 getGlowStyle={getGlowStyle}
+                scrollProgress={scrollProgress}
+                totalCards={steps.length}
               />
             ))}
           </div>

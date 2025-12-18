@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 
 const audiences = [
   {
@@ -19,64 +19,180 @@ const audiences = [
   }
 ];
 
-const BuildingIllustration = () => (
-  <svg viewBox="0 0 120 160" className="w-full h-full">
-    <defs>
-      <linearGradient id="buildingGradient" x1="0%" y1="100%" x2="100%" y2="0%">
-        <stop offset="0%" stopColor="hsl(var(--primary))" stopOpacity="0.9" />
-        <stop offset="100%" stopColor="hsl(var(--secondary))" stopOpacity="0.7" />
-      </linearGradient>
-      <linearGradient id="glassGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stopColor="hsl(var(--background))" stopOpacity="0.9" />
-        <stop offset="100%" stopColor="hsl(var(--primary))" stopOpacity="0.2" />
-      </linearGradient>
-      <filter id="buildingGlow">
-        <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
-        <feMerge>
-          <feMergeNode in="coloredBlur"/>
-          <feMergeNode in="SourceGraphic"/>
-        </feMerge>
-      </filter>
-    </defs>
-    
-    <ellipse cx="60" cy="155" rx="35" ry="4" fill="hsl(var(--primary))" fillOpacity="0.15" />
-    
-    <g filter="url(#buildingGlow)">
-      <rect x="25" y="40" width="70" height="115" fill="url(#buildingGradient)" rx="2" />
-      <rect x="35" y="20" width="50" height="25" fill="url(#buildingGradient)" rx="2" />
-      <rect x="57" y="5" width="6" height="18" fill="hsl(var(--primary))" rx="1" />
-      <circle cx="60" cy="5" r="3" fill="hsl(var(--secondary))" className="animate-pulse" />
+const BuildingIllustration = ({ buildProgress }: { buildProgress: number }) => {
+  // Building constructs from ground up based on scroll progress
+  // Progress 0 = no building, Progress 1 = fully built
+  const buildHeight = 115 * buildProgress; // Main building height
+  const roofVisible = buildProgress > 0.7;
+  const antennaVisible = buildProgress > 0.85;
+  const doorVisible = buildProgress > 0.3;
+  
+  // Calculate which floor rows are visible (0-6, from bottom to top)
+  const visibleFloors = Math.floor(buildProgress * 8);
+
+  return (
+    <svg viewBox="0 0 120 160" className="w-full h-full">
+      <defs>
+        <linearGradient id="buildingGradient" x1="0%" y1="100%" x2="100%" y2="0%">
+          <stop offset="0%" stopColor="hsl(var(--primary))" stopOpacity="0.9" />
+          <stop offset="100%" stopColor="hsl(var(--secondary))" stopOpacity="0.7" />
+        </linearGradient>
+        <linearGradient id="glassGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="hsl(var(--background))" stopOpacity="0.9" />
+          <stop offset="100%" stopColor="hsl(var(--primary))" stopOpacity="0.2" />
+        </linearGradient>
+        <filter id="buildingGlow">
+          <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+          <feMerge>
+            <feMergeNode in="coloredBlur"/>
+            <feMergeNode in="SourceGraphic"/>
+          </feMerge>
+        </filter>
+        <clipPath id="buildingClip">
+          <rect x="0" y={155 - buildHeight} width="120" height={buildHeight + 5} />
+        </clipPath>
+      </defs>
       
-      {[0, 1, 2, 3, 4, 5, 6].map((row) => (
-        [0, 1, 2, 3].map((col) => (
-          <rect
-            key={`window-${row}-${col}`}
-            x={32 + col * 16}
-            y={50 + row * 14}
-            width="10"
-            height="8"
-            fill="url(#glassGradient)"
-            rx="1"
-            className={row % 2 === col % 2 ? "animate-pulse" : ""}
-            style={{ animationDelay: `${(row + col) * 0.2}s`, animationDuration: '3s' }}
+      {/* Ground shadow - always visible */}
+      <ellipse cx="60" cy="155" rx="35" ry="4" fill="hsl(var(--primary))" fillOpacity="0.15" />
+      
+      {/* Building with clip mask for construction effect */}
+      <g filter="url(#buildingGlow)" clipPath="url(#buildingClip)">
+        {/* Main building body */}
+        <rect x="25" y="40" width="70" height="115" fill="url(#buildingGradient)" rx="2" />
+        
+        {/* Roof section */}
+        {roofVisible && (
+          <rect 
+            x="35" y="20" width="50" height="25" 
+            fill="url(#buildingGradient)" rx="2"
+            style={{ 
+              opacity: Math.min(1, (buildProgress - 0.7) / 0.15),
+              transition: 'opacity 0.3s ease-out'
+            }}
           />
-        ))
-      ))}
+        )}
+        
+        {/* Antenna */}
+        {antennaVisible && (
+          <>
+            <rect 
+              x="57" y="5" width="6" height="18" 
+              fill="hsl(var(--primary))" rx="1"
+              style={{ 
+                opacity: Math.min(1, (buildProgress - 0.85) / 0.15),
+                transition: 'opacity 0.3s ease-out'
+              }}
+            />
+            <circle 
+              cx="60" cy="5" r="3" 
+              fill="hsl(var(--secondary))" 
+              className={buildProgress >= 1 ? "animate-pulse" : ""}
+              style={{ 
+                opacity: buildProgress >= 0.95 ? 1 : 0,
+                transition: 'opacity 0.3s ease-out'
+              }}
+            />
+          </>
+        )}
+        
+        {/* Windows - appear floor by floor from bottom */}
+        {[0, 1, 2, 3, 4, 5, 6].map((row) => (
+          [0, 1, 2, 3].map((col) => {
+            const floorIndex = 6 - row; // Reverse so 0 is bottom floor
+            const isVisible = floorIndex < visibleFloors;
+            return (
+              <rect
+                key={`window-${row}-${col}`}
+                x={32 + col * 16}
+                y={50 + row * 14}
+                width="10"
+                height="8"
+                fill="url(#glassGradient)"
+                rx="1"
+                style={{
+                  opacity: isVisible ? 1 : 0,
+                  transition: 'opacity 0.2s ease-out',
+                  transitionDelay: `${col * 50}ms`
+                }}
+                className={isVisible && row % 2 === col % 2 ? "animate-pulse" : ""}
+              />
+            );
+          })
+        ))}
+        
+        {/* Door */}
+        {doorVisible && (
+          <>
+            <rect 
+              x="48" y="135" width="24" height="20" 
+              fill="hsl(var(--background))" fillOpacity="0.8" rx="2"
+              style={{ 
+                opacity: Math.min(1, (buildProgress - 0.3) / 0.1),
+                transition: 'opacity 0.3s ease-out'
+              }}
+            />
+            <rect 
+              x="58" y="138" width="4" height="17" 
+              fill="hsl(var(--primary))" fillOpacity="0.3"
+              style={{ 
+                opacity: Math.min(1, (buildProgress - 0.3) / 0.1),
+                transition: 'opacity 0.3s ease-out'
+              }}
+            />
+          </>
+        )}
+      </g>
       
-      <rect x="48" y="135" width="24" height="20" fill="hsl(var(--background))" fillOpacity="0.8" rx="2" />
-      <rect x="58" y="138" width="4" height="17" fill="hsl(var(--primary))" fillOpacity="0.3" />
-    </g>
-  </svg>
-);
+      {/* Construction crane hint when building */}
+      {buildProgress > 0 && buildProgress < 1 && (
+        <g style={{ opacity: 0.5 }}>
+          <line x1="100" y1={155 - buildHeight - 20} x2="100" y2="155" stroke="hsl(var(--primary))" strokeWidth="2" />
+          <line x1="60" y1={155 - buildHeight - 20} x2="100" y2={155 - buildHeight - 20} stroke="hsl(var(--primary))" strokeWidth="2" />
+        </g>
+      )}
+    </svg>
+  );
+};
 
 const Audience = () => {
   const [hoveredCard, setHoveredCard] = useState<number | null>(null);
+  const [buildProgress, setBuildProgress] = useState(0);
+  const sectionRef = useRef<HTMLDivElement>(null);
 
   const leftCards = audiences.slice(0, 2);
   const rightCards = audiences.slice(2, 4);
 
+  // Track scroll progress for building animation
+  useEffect(() => {
+    const handleScroll = () => {
+      if (!sectionRef.current) return;
+      
+      const rect = sectionRef.current.getBoundingClientRect();
+      const windowHeight = window.innerHeight;
+      
+      // Start when section enters viewport, complete when center reaches middle
+      const startPoint = windowHeight;
+      const endPoint = windowHeight / 2;
+      
+      const progress = Math.max(0, Math.min(1, (startPoint - rect.top) / (startPoint - endPoint + rect.height / 3)));
+      setBuildProgress(progress);
+    };
+
+    const scrollContainer = document.querySelector('[class*="lg:overflow-y-scroll"]');
+    if (scrollContainer) {
+      scrollContainer.addEventListener('scroll', handleScroll);
+      handleScroll();
+      return () => scrollContainer.removeEventListener('scroll', handleScroll);
+    } else {
+      window.addEventListener('scroll', handleScroll);
+      handleScroll();
+      return () => window.removeEventListener('scroll', handleScroll);
+    }
+  }, []);
+
   return (
-    <section className="relative py-24 lg:py-12 bg-background overflow-hidden w-full">
+    <section ref={sectionRef} className="relative py-24 lg:py-12 bg-background overflow-hidden w-full">
       <div className="container mx-auto px-6 relative z-10">
         <div className="text-center mb-16">
           <p className="text-sm font-medium tracking-widest text-primary/70 uppercase mb-4">Who We Serve</p>
@@ -199,7 +315,7 @@ const Audience = () => {
 
             {/* Central Building */}
             <div className="w-32 md:w-40 h-48 md:h-56 flex-shrink-0 z-10">
-              <BuildingIllustration />
+              <BuildingIllustration buildProgress={buildProgress} />
             </div>
 
             {/* Right Cards */}
