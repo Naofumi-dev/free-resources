@@ -15,7 +15,8 @@ const advantages = [
 
 const ValueFraming = () => {
   return (
-    <section className="relative py-20 lg:py-12 bg-muted/30 overflow-hidden w-full">
+    <div className="relative h-[200vh]">
+      <section className="sticky top-0 py-20 lg:py-12 bg-muted/30 overflow-hidden w-full min-h-screen flex items-center">
       <AnimatedCurves />
       <div className="container mx-auto px-6 relative z-10">
         <div className="max-w-6xl mx-auto">
@@ -125,7 +126,8 @@ const ValueFraming = () => {
           </div>
         </div>
       </div>
-    </section>
+      </section>
+    </div>
   );
 };
 
