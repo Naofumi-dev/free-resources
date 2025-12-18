@@ -64,7 +64,7 @@ export const BackgroundBeams = React.memo(({ className }: BackgroundBeamsProps) 
   return (
     <div
       className={cn(
-        "absolute inset-0 overflow-hidden [mask-image:radial-gradient(ellipse_at_center,transparent_50%,black)]",
+        "absolute inset-0 overflow-hidden [mask-image:radial-gradient(ellipse_at_center,transparent_10%,black)]",
         className,
       )}
     >
@@ -151,8 +151,8 @@ export const BackgroundBeams = React.memo(({ className }: BackgroundBeamsProps) 
             key={`path-motion-${index}`}
             d={path}
             stroke={`url(#linearGradient-${index})`}
-            strokeOpacity="0.4"
-            strokeWidth="0.5"
+            strokeOpacity="0.6"
+            strokeWidth="0.6"
           />
         ))}
       </svg>

@@ -370,7 +370,21 @@ const Audience = () => {
       className="relative py-24 lg:py-12 overflow-hidden w-full"
       style={{
         background:
-          "linear-gradient( to bottom, hsl(220, 20%, 12%) 0%, hsl(220, 22%, 10%) 25%, hsl(220, 25%, 8%) 50%, hsl(225, 18%, 6%) 75%, hsl(220, 20%, 5%) 100%)",
+          `
+          linear-gradient(
+            to bottom,
+            hsl(220, 25%, 20%) 0%,
+            hsl(220, 24%, 18%) 10%,
+            hsl(220, 23%, 16%) 20%,
+            hsl(220, 23%, 14%) 30%,
+            hsl(220, 22%, 12%) 40%,
+            hsl(220, 21%, 10%) 50%,
+            hsl(220, 21%, 8%) 60%,
+            hsl(220, 20%, 7%) 75%,
+            hsl(220, 20%, 6%) 90%,
+            hsl(220, 20%, 5%) 100%
+          )
+          `,
       }}
     >
       <StarBackground />
@@ -384,7 +398,7 @@ const Audience = () => {
 
       <div className="container mx-auto px-6 relative z-10">
         <div className="text-center mb-16">
-          <p className="text-sm font-medium tracking-widest text-primary/50 uppercase mb-4">Who We Serve</p>
+          <p className="text-sm font-medium tracking-widest text-white/50 uppercase mb-4">Who We Serve</p>
           <h2 className="text-4xl md:text-5xl font-bold mb-4 text-white">
             Designed for <span className="gradient-text">Businesses Ready to Scale</span>
           </h2>
