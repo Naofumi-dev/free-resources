@@ -31,7 +31,7 @@ const BuildingIllustration = ({ buildProgress }: { buildProgress: number }) => {
   const visibleFloors = Math.floor(buildProgress * 8);
 
   return (
-    <svg viewBox="0 0 120 160" className="w-full h-full">
+    <svg viewBox="0 0 120 180" className="w-full h-full">
       <defs>
         <linearGradient id="buildingGradient" x1="0%" y1="100%" x2="100%" y2="0%">
           <stop offset="0%" stopColor="hsl(var(--primary))" stopOpacity="0.9" />
@@ -52,6 +52,46 @@ const BuildingIllustration = ({ buildProgress }: { buildProgress: number }) => {
           <rect x="0" y={155 - buildHeight} width="120" height={buildHeight + 5} />
         </clipPath>
       </defs>
+      
+      {/* Construction scaffolding - visible during building */}
+      {buildProgress > 0.05 && buildProgress < 0.95 && (
+        <g style={{ opacity: 0.3 }}>
+          {/* Vertical scaffolding poles */}
+          <rect x="20" y={155 - buildHeight - 10} width="2" height={buildHeight + 10} fill="hsl(var(--muted-foreground))" />
+          <rect x="98" y={155 - buildHeight - 10} width="2" height={buildHeight + 10} fill="hsl(var(--muted-foreground))" />
+          {/* Horizontal scaffolding bars */}
+          {[0, 1, 2, 3].map((i) => {
+            const barY = 155 - (i + 1) * 28;
+            if (barY > 155 - buildHeight - 10) return null;
+            return (
+              <rect key={i} x="20" y={barY} width="80" height="1.5" fill="hsl(var(--muted-foreground))" />
+            );
+          })}
+        </g>
+      )}
+      
+      {/* Construction crane - more prominent */}
+      {buildProgress > 0.1 && buildProgress < 0.98 && (
+        <g>
+          {/* Crane tower */}
+          <rect x="105" y={Math.max(10, 155 - buildHeight - 30)} width="4" height={Math.min(145, buildHeight + 30)} fill="hsl(var(--primary))" fillOpacity="0.6" />
+          {/* Crane arm */}
+          <rect x="50" y={Math.max(8, 155 - buildHeight - 32)} width="60" height="3" fill="hsl(var(--primary))" fillOpacity="0.6" />
+          {/* Crane cable */}
+          <line 
+            x1="60" 
+            y1={Math.max(11, 155 - buildHeight - 29)} 
+            x2="60" 
+            y2={155 - buildHeight + 5} 
+            stroke="hsl(var(--primary))" 
+            strokeWidth="1.5" 
+            strokeOpacity="0.5"
+            strokeDasharray="4 2"
+          />
+          {/* Crane hook/load */}
+          <rect x="55" y={155 - buildHeight} width="10" height="8" fill="hsl(var(--secondary))" fillOpacity="0.7" rx="1" />
+        </g>
+      )}
       
       {/* Ground shadow - always visible */}
       <ellipse cx="60" cy="155" rx="35" ry="4" fill="hsl(var(--primary))" fillOpacity="0.15" />
@@ -144,13 +184,6 @@ const BuildingIllustration = ({ buildProgress }: { buildProgress: number }) => {
         )}
       </g>
       
-      {/* Construction crane hint when building */}
-      {buildProgress > 0 && buildProgress < 1 && (
-        <g style={{ opacity: 0.5 }}>
-          <line x1="100" y1={155 - buildHeight - 20} x2="100" y2="155" stroke="hsl(var(--primary))" strokeWidth="2" />
-          <line x1="60" y1={155 - buildHeight - 20} x2="100" y2={155 - buildHeight - 20} stroke="hsl(var(--primary))" strokeWidth="2" />
-        </g>
-      )}
     </svg>
   );
 };
@@ -193,6 +226,14 @@ const Audience = () => {
 
   return (
     <section ref={sectionRef} className="relative py-24 lg:py-12 bg-background overflow-hidden w-full">
+      {/* Radial gradient background - darker edges, lighter center behind building */}
+      <div 
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          background: 'radial-gradient(ellipse 50% 60% at 50% 50%, transparent 0%, hsl(var(--muted) / 0.4) 70%, hsl(var(--muted) / 0.6) 100%)'
+        }}
+      />
+      
       <div className="container mx-auto px-6 relative z-10">
         <div className="text-center mb-16">
           <p className="text-sm font-medium tracking-widest text-primary/70 uppercase mb-4">Who We Serve</p>
@@ -285,8 +326,8 @@ const Audience = () => {
                   key={audience.title}
                   onMouseEnter={() => setHoveredCard(index)}
                   onMouseLeave={() => setHoveredCard(null)}
-                  className={`text-right cursor-pointer transition-all duration-300 ${
-                    hoveredCard === index ? 'translate-x-2' : ''
+                  className={`text-right cursor-pointer transition-all duration-300 p-4 rounded-xl ${
+                    hoveredCard === index ? 'translate-x-2 bg-white shadow-md' : ''
                   }`}
                 >
                   <span className={`text-xs font-mono tracking-wider mb-1 block transition-colors duration-300 ${
@@ -325,8 +366,8 @@ const Audience = () => {
                   key={audience.title}
                   onMouseEnter={() => setHoveredCard(index + 2)}
                   onMouseLeave={() => setHoveredCard(null)}
-                  className={`text-left cursor-pointer transition-all duration-300 ${
-                    hoveredCard === index + 2 ? '-translate-x-2' : ''
+                  className={`text-left cursor-pointer transition-all duration-300 p-4 rounded-xl ${
+                    hoveredCard === index + 2 ? '-translate-x-2 bg-white shadow-md' : ''
                   }`}
                 >
                   <span className={`text-xs font-mono tracking-wider mb-1 block transition-colors duration-300 ${

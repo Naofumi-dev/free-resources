@@ -102,7 +102,7 @@ const ClientSuccess = () => {
         <div className="max-w-5xl mx-auto">
           {/* Featured Video Testimonial */}
           <div
-            className={`grid md:grid-cols-2 gap-6 bg-card/60 backdrop-blur-sm border border-border/50 rounded-2xl overflow-hidden transition-all duration-500 ${
+            className={`grid md:grid-cols-2 gap-6 bg-card/60 backdrop-blur-sm border border-border/50 rounded-2xl overflow-hidden transition-all duration-500 shadow-lg shadow-primary/10 ${
               isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
             }`}
             style={{ transitionDelay: '300ms' }}
