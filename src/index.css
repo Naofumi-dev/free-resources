@@ -8,7 +8,7 @@ All colors MUST be HSL.
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
+    --background: 240 20% 95%;
     --foreground: 0 0% 0%;
 
     --card: 0 0% 100%;
@@ -47,7 +47,13 @@ All colors MUST be HSL.
 
     /* Gradients */
     --gradient-primary: linear-gradient(135deg, hsl(225 100% 50%), hsl(354 52% 65%));
-    --gradient-hero: linear-gradient(90deg, hsl(225 100% 45%) 0%, hsl(225 100% 55%) 30%, hsl(280 60% 55%) 70%, hsl(354 52% 60%) 100%);
+    --gradient-hero: linear-gradient(
+      90deg,
+      hsl(225 100% 45%) 0%,
+      hsl(225 100% 55%) 30%,
+      hsl(280 60% 55%) 70%,
+      hsl(354 52% 60%) 100%
+    );
     --gradient-glow: radial-gradient(circle at center, hsl(225 100% 50% / 0.15), transparent);
 
     /* Shadows & Glows */
@@ -77,11 +83,21 @@ All colors MUST be HSL.
 
   body {
     @apply bg-background text-foreground;
-    font-family: 'Neue Montreal', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-family:
+      "Neue Montreal",
+      -apple-system,
+      BlinkMacSystemFont,
+      "Segoe UI",
+      sans-serif;
   }
 
-  h1, h2, h3, h4, h5, h6 {
-    font-family: 'Visby CF', sans-serif;
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: "Visby CF", sans-serif;
     font-weight: 700;
     letter-spacing: -0.02em;
   }
@@ -104,8 +120,9 @@ All colors MUST be HSL.
 
   .glow-border {
     border: 1px solid transparent;
-    background: linear-gradient(white, white) padding-box,
-                var(--gradient-primary) border-box;
+    background:
+      linear-gradient(white, white) padding-box,
+      var(--gradient-primary) border-box;
     transition: var(--transition-smooth);
   }
 
@@ -114,13 +131,82 @@ All colors MUST be HSL.
   }
 
   .card-glow {
-    box-shadow: var(--shadow-card);
-    transition: var(--transition-smooth);
+    position: relative;
+    transition: all 0.3s ease;
   }
 
   .card-glow:hover {
-    box-shadow: var(--shadow-glow);
+    transform: translateY(-2px);
+    box-shadow:
+      0 10px 40px -15px hsla(var(--primary), 0.2),
+      0 0 60px -15px hsla(var(--secondary), 0.15);
+  }
+
+  /* Magnetic glow effect for cards - follows mouse */
+  .card-magnetic-glow {
+    --glow-x: 50%;
+    --glow-y: 50%;
+    --glow-intensity: 0;
+    position: relative;
+    transition:
+      transform 0.3s ease,
+      border-color 0.3s ease,
+      box-shadow 0.3s ease;
+    border: 2px solid hsl(var(--primary) / 0.2);
+    box-shadow: 0 4px 20px -5px hsl(var(--primary) / 0.1);
+    overflow: hidden;
+  }
+
+  .card-magnetic-glow::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(
+      400px circle at var(--glow-x) var(--glow-y),
+      hsl(210 100% 70% / calc(0.12 * var(--glow-intensity))),
+      transparent 40%
+    );
+    z-index: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+  }
+
+  .card-magnetic-glow:hover {
     transform: translateY(-4px);
+    border-color: hsl(var(--primary) / 0.4);
+    box-shadow:
+      0 10px 40px -10px hsl(var(--primary) / 0.2),
+      0 0 30px -5px hsl(210 100% 70% / 0.1);
+  }
+
+  /* Muted card style */
+  .card-muted {
+    border: 1px solid hsl(var(--border) / 0.5);
+    box-shadow: none;
+    transition: all 0.3s ease;
+  }
+
+  .card-muted:hover {
+    transform: translateY(-2px);
+  }
+
+  /* Card with top gradient border */
+  .card-top-gradient {
+    position: relative;
+  }
+
+  .card-top-gradient::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--gradient-primary);
+    border-radius: inherit;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
   }
 
   .animate-float {
@@ -128,8 +214,13 @@ All colors MUST be HSL.
   }
 
   @keyframes float {
-    0%, 100% { transform: translateY(0px); }
-    50% { transform: translateY(-20px); }
+    0%,
+    100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-20px);
+    }
   }
 
   .animate-glow {
@@ -166,11 +257,72 @@ All colors MUST be HSL.
   }
 
   @keyframes wave-flow {
-    0%, 100% {
+    0%,
+    100% {
       transform: translateX(-2%) translateY(0px);
     }
     50% {
       transform: translateX(2%) translateY(-10px);
     }
+  }
+
+  @keyframes scroll {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+
+  /* Smooth snap scrolling */
+  .snap-smooth {
+    scroll-behavior: smooth;
+    scroll-snap-type: y mandatory;
+  }
+
+  .snap-smooth::-webkit-scrollbar {
+    display: none;
+  }
+
+  .snap-smooth {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  /* Gradient animation for hero CTA */
+  @keyframes gradient-x {
+    0% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+    100% {
+      background-position: 0% 50%;
+    }
+  }
+
+  .animate-gradient-x {
+    animation: gradient-x 3s ease infinite;
+  }
+
+  /* Border glow animation */
+  @keyframes border-glow {
+    0%,
+    100% {
+      box-shadow:
+        0 0 10px hsl(225 100% 50% / 0.3),
+        0 0 20px hsl(225 100% 50% / 0.2);
+    }
+    50% {
+      box-shadow:
+        0 0 20px hsl(354 52% 65% / 0.4),
+        0 0 40px hsl(354 52% 65% / 0.3);
+    }
+  }
+
+  .animate-border-glow {
+    animation: border-glow 2s ease-in-out infinite;
   }
 }

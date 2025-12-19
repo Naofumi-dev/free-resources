@@ -3,12 +3,7 @@ import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { Users, Target, Zap, Award, ChevronLeft, ChevronRight } from "lucide-react";
 import { useState } from "react";
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 
 import kierImage from "@/assets/team/kier-siquete.jpg";
 import robertImage from "@/assets/team/robert-cabras.jpg";
@@ -31,76 +26,75 @@ const team: TeamMember[] = [
     name: "Kier Siquete",
     firstName: "Kier",
     role: "Founder & CEO",
-    description: "Kier is a visionary entrepreneur who began in digital marketing, helping businesses succeed online. He later recognized that manual, repetitive work slows growth, and launched Scalgent to bring smarter systems that free businesses to scale faster.",
+    description:
+      "Kier is a visionary entrepreneur who began in digital marketing, helping businesses succeed online. He later recognized that manual, repetitive work slows growth, and launched Scalgent to bring smarter systems that free businesses to scale faster.",
     image: kierImage,
   },
   {
     name: "Robert Cabras",
     firstName: "Robert",
     role: "AI Automation Specialist",
-    description: "Robert transforms complex, time-draining tasks into smooth automated workflows. With experience in real estate operations and technical VA roles, he is skilled at solving real business problems quickly. Outside work, he stays active through running, hiking, and outdoor adventures.",
+    description:
+      "Robert transforms complex, time-draining tasks into smooth automated workflows. With experience in real estate operations and technical VA roles, he is skilled at solving real business problems quickly. Outside work, he stays active through running, hiking, and outdoor adventures.",
     image: robertImage,
   },
   {
     name: "Armageddon Vivas",
     firstName: "Armageddon",
     role: "SEO Expert & AI Automation Specialist",
-    description: "Armageddon believes time is a company's most valuable asset. He builds automation and SEO systems that eliminate tedious work like data entry and follow-ups, enabling teams to focus on profit, performance, and rest.",
+    description:
+      "Armageddon believes time is a company's most valuable asset. He builds automation and SEO systems that eliminate tedious work like data entry and follow-ups, enabling teams to focus on profit, performance, and rest.",
     image: armageddonImage,
   },
   {
     name: "Dawn Solomon",
     firstName: "Dawn",
     role: "SEO Expert & AI Automation Specialist",
-    description: "Dawn builds AI-driven systems that improve efficiency and strengthen online visibility. He specializes in WordPress, Shopify, and SEO strategies that help businesses grow faster.",
+    description:
+      "Dawn builds AI-driven systems that improve efficiency and strengthen online visibility. He specializes in WordPress, Shopify, and SEO strategies that help businesses grow faster.",
     image: dawnImage,
   },
   {
     name: "Arthur Kim Pisano",
     firstName: "Arthur",
     role: "AI Automation Specialist & GHL Specialist",
-    description: "Kim Arthur creates smart automations, API connections, and streamlined GHL funnels that help businesses operate cleaner and scale faster. Beyond tech, he enjoys camping, outdoor sports, cooking, brewing coffee, and spending time with family.",
+    description:
+      "Kim Arthur creates smart automations, API connections, and streamlined GHL funnels that help businesses operate cleaner and scale faster. Beyond tech, he enjoys camping, outdoor sports, cooking, brewing coffee, and spending time with family.",
     image: arthurImage,
   },
   {
     name: "Cholo Mercado",
     firstName: "Cholo",
     role: "IT & AI Automation Specialist",
-    description: "Cholo streamlines business operations by replacing repetitive tasks with smart automations. Currently studying BSIT, he applies his skills using tools like n8n, Make, Zapier, and GoHighLevel. Outside work, he enjoys basketball, cooking, gaming, and singing.",
+    description:
+      "Cholo streamlines business operations by replacing repetitive tasks with smart automations. Currently studying BSIT, he applies his skills using tools like n8n, Make, Zapier, and GoHighLevel. Outside work, he enjoys basketball, cooking, gaming, and singing.",
     image: choloImage,
   },
   {
     name: "Jayson Ramos",
     firstName: "Jayson",
     role: "Workflow Critic | AI Automation Specialist",
-    description: "Creates automated workflows that eliminate repetitive tasks and improve how businesses operate. Skilled in building practical AI-powered systems that support growth and efficiency. He enjoys playing basketball and watching movies with his wife and daughter.",
+    description:
+      "Creates automated workflows that eliminate repetitive tasks and improve how businesses operate. Skilled in building practical AI-powered systems that support growth and efficiency. He enjoys playing basketball and watching movies with his wife and daughter.",
     image: jaysonImage,
   },
 ];
 
-const visionCards = [
-  {
-    title: "Systemize Every Business",
-    description: "From startups to established enterprises, we build the operational backbone you need.",
-    icon: Target,
-  },
-  {
-    title: "Be the Tech Backbone",
-    description: "Supporting the boldest brands with infrastructure that scales with their ambition.",
-    icon: Zap,
-  },
-  {
-    title: "Turn Founders Into Operators",
-    description: "Empowering business owners to focus on growth while systems handle the rest.",
-    icon: Users,
-  },
-];
+const visionMission = {
+  mission:
+    "Scalgent helps businesses work faster and smarter by fixing broken processes, removing manual work, and building simple AI-powered systems.",
+  vision:
+    "A world where businesses spend less time on chaos and more time growing, with systems that run smoothly, clearly, and efficiently.",
+};
 
 const differentiators = [
+  {
+    title: "Goal-Focused, Not Just Tech-Focused",
+    description: "We don't just build AI systems—we help you reach your goals and dreams using AI as the vehicle.",
+  },
   { title: "Strategy + Execution", description: "We don't just plan—we build and implement." },
   { title: "Scale-Ready Architecture", description: "Systems designed to grow with your business." },
   { title: "Optimization Never Ends", description: "Continuous improvement is built into our process." },
-  { title: "Local Insight, Global Standards", description: "Understanding local needs with world-class execution." },
   { title: "You Own Everything", description: "Full ownership of all systems and processes we create." },
 ];
 
@@ -125,7 +119,7 @@ const About = () => {
 
   const getCardStyle = (position: number) => {
     const baseTransition = "all 0.4s cubic-bezier(0.4, 0, 0.2, 1)";
-    
+
     if (position === 0) {
       return {
         transform: "translateX(0) scale(1)",
@@ -158,36 +152,43 @@ const About = () => {
 
   const getPositionForMember = (memberIndex: number) => {
     const diff = memberIndex - currentIndex;
-    const wrappedDiff = ((diff + team.length + Math.floor(team.length / 2)) % team.length) - Math.floor(team.length / 2);
-    
+    const wrappedDiff =
+      ((diff + team.length + Math.floor(team.length / 2)) % team.length) - Math.floor(team.length / 2);
+
     if (wrappedDiff === 0) return 0;
-    if (wrappedDiff === -1 || (wrappedDiff === team.length - 1)) return -1;
-    if (wrappedDiff === 1 || (wrappedDiff === -(team.length - 1))) return 1;
+    if (wrappedDiff === -1 || wrappedDiff === team.length - 1) return -1;
+    if (wrappedDiff === 1 || wrappedDiff === -(team.length - 1)) return 1;
     return wrappedDiff > 0 ? 2 : -2;
   };
 
   return (
     <div className="min-h-screen bg-background">
       <Navigation />
-      
+
       <main className="pt-16">
         {/* Hero Section */}
-        <section className="container mx-auto px-6 py-20 text-center">
-          <h1 className="text-4xl md:text-6xl font-bold mb-6">
-            How <span className="gradient-text">Scalgent</span> was born
-          </h1>
-          <p className="text-lg text-muted-foreground max-w-3xl mx-auto leading-relaxed">
-            Most traditional businesses still run their digital marketing and SOPs the slow, manual way. It wastes time, adds operational stress, and limits revenue — while AI-ready competitors move faster every day.
-          </p>
-          <p className="text-lg text-muted-foreground max-w-3xl mx-auto leading-relaxed mt-4">
-            Scalgent was built to close that gap.
-          </p>
-          <p className="text-lg text-muted-foreground max-w-3xl mx-auto leading-relaxed mt-4">
-            We design AI-powered marketing systems and automated SOPs that streamline work, remove repetitive tasks, and make scaling easier. With real operator experience, we focus on solutions that actually help teams grow in the real world.
-          </p>
-          <p className="text-lg text-muted-foreground max-w-3xl mx-auto leading-relaxed mt-4">
-            We partner with brands ready to modernize their processes, save hours every week, and scale confidently with AI. If growth is the goal, Scalgent makes it achievable.
-          </p>
+        <section className="container mx-auto px-6 py-20">
+          <div className="max-w-4xl mx-auto">
+            <h1 className="text-4xl md:text-6xl font-bold mb-10 text-center">
+              How <span className="gradient-text">Scalgent</span> was born
+            </h1>
+            <div className="space-y-6 text-lg text-center text-muted-foreground leading-relaxed">
+              <p>
+                Most traditional businesses still run their digital marketing and SOPs the slow, manual way. It wastes
+                time, adds operational stress, and limits revenue—while AI-ready competitors move faster every day.
+              </p>
+              <p className="font-semibold text-foreground">Scalgent was built to close that gap.</p>
+              <p>
+                We design AI-powered marketing systems and automated SOPs that streamline work, remove repetitive tasks,
+                and make scaling easier. With real operator experience, we focus on solutions that actually help teams
+                grow in the real world.
+              </p>
+              <p>
+                We partner with brands ready to modernize their processes, save hours every week, and scale confidently
+                with AI. If growth is the goal, Scalgent makes it achievable.
+              </p>
+            </div>
+          </div>
         </section>
 
         {/* Meet Our Team Section - Carousel Style */}
@@ -220,7 +221,7 @@ const About = () => {
                   const position = getPositionForMember(index);
                   const isCenter = position === 0;
                   const isVisible = Math.abs(position) <= 1;
-                  
+
                   return (
                     <div
                       key={member.name}
@@ -233,11 +234,7 @@ const About = () => {
                         pointerEvents: isVisible ? "auto" : "none",
                       }}
                     >
-                      <img
-                        src={member.image}
-                        alt={member.firstName}
-                        className="w-full h-full object-cover"
-                      />
+                      <img src={member.image} alt={member.firstName} className="w-full h-full object-cover" />
                     </div>
                   );
                 })}
@@ -255,12 +252,8 @@ const About = () => {
 
             {/* Current Member Info */}
             <div className="text-center mt-8">
-              <h3 className="text-2xl md:text-3xl font-bold mb-2">
-                {team[currentIndex].firstName}
-              </h3>
-              <p className="text-muted-foreground max-w-lg mx-auto text-sm md:text-base">
-                {team[currentIndex].role}
-              </p>
+              <h3 className="text-2xl md:text-3xl font-bold mb-2">{team[currentIndex].firstName}</h3>
+              <p className="text-muted-foreground max-w-lg mx-auto text-sm md:text-base">{team[currentIndex].role}</p>
             </div>
           </div>
         </section>
@@ -274,45 +267,33 @@ const About = () => {
             {selectedMember && (
               <div className="flex flex-col items-center text-center">
                 <div className="w-32 h-32 rounded-full overflow-hidden mb-4 border-2 border-primary/30">
-                  <img
-                    src={selectedMember.image}
-                    alt={selectedMember.name}
-                    className="w-full h-full object-cover"
-                  />
+                  <img src={selectedMember.image} alt={selectedMember.name} className="w-full h-full object-cover" />
                 </div>
                 <h3 className="text-xl font-bold mb-1">{selectedMember.name}</h3>
                 <p className="text-primary font-medium text-sm mb-4">{selectedMember.role}</p>
-                <p className="text-muted-foreground text-sm leading-relaxed">
-                  {selectedMember.description}
-                </p>
+                <p className="text-muted-foreground text-sm leading-relaxed">{selectedMember.description}</p>
               </div>
             )}
           </DialogContent>
         </Dialog>
 
-        {/* Vision Section */}
+        {/* Vision & Mission Section */}
         <section className="container mx-auto px-6 py-20">
-          <div className="text-center mb-12">
-            <div className="flex items-center justify-center gap-2 mb-4">
-              <Target className="w-6 h-6 text-primary" />
-              <h2 className="text-3xl md:text-4xl font-bold">The Vision</h2>
-            </div>
-            <p className="text-muted-foreground max-w-xl mx-auto">
-              From startups needing streamlined operations... to established businesses ready to scale bigger and faster.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
-            {visionCards.map((card, index) => (
-              <div
-                key={index}
-                className="bg-muted/30 rounded-2xl p-8 border border-border/50 hover:border-primary/30 transition-all group"
-              >
-                <card.icon className="w-10 h-10 text-primary mb-4 group-hover:scale-110 transition-transform" />
-                <h3 className="font-bold text-xl mb-3">{card.title}</h3>
-                <p className="text-muted-foreground">{card.description}</p>
+          <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div className="bg-muted/30 rounded-2xl p-8 border border-border/50 hover:border-primary/30 transition-all">
+              <div className="flex items-center gap-3 mb-4">
+                <Target className="w-8 h-8 text-primary" />
+                <h2 className="text-2xl md:text-3xl font-bold">Our Mission</h2>
               </div>
-            ))}
+              <p className="text-muted-foreground text-lg leading-relaxed">{visionMission.mission}</p>
+            </div>
+            <div className="bg-muted/30 rounded-2xl p-8 border border-border/50 hover:border-primary/30 transition-all">
+              <div className="flex items-center gap-3 mb-4">
+                <Zap className="w-8 h-8 text-primary" />
+                <h2 className="text-2xl md:text-3xl font-bold">Our Vision</h2>
+              </div>
+              <p className="text-muted-foreground text-lg leading-relaxed">{visionMission.vision}</p>
+            </div>
           </div>
         </section>
 
@@ -340,12 +321,9 @@ const About = () => {
 
         {/* CTA Section */}
         <section className="container mx-auto px-6 py-20 text-center">
-          <h2 className="text-3xl md:text-4xl font-bold mb-6">
+          <h2 className="text-3xl md:text-4xl font-bold mb-8">
             Ready to <span className="gradient-text">Scale Smarter</span>?
           </h2>
-          <p className="text-muted-foreground text-lg mb-8 max-w-xl mx-auto">
-            Let's talk about how we can help streamline your operations and unlock growth.
-          </p>
           <Button variant="hero" size="lg" className="text-lg px-12" asChild>
             <a href="#contact">Let's Talk About Your Business</a>
           </Button>

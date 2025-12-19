@@ -63,36 +63,82 @@ export default {
       },
       keyframes: {
         "accordion-down": {
-          from: {
-            height: "0",
-          },
-          to: {
-            height: "var(--radix-accordion-content-height)",
-          },
+          from: { height: "0" },
+          to: { height: "var(--radix-accordion-content-height)" },
         },
         "accordion-up": {
-          from: {
-            height: "var(--radix-accordion-content-height)",
-          },
-          to: {
-            height: "0",
-          },
+          from: { height: "var(--radix-accordion-content-height)" },
+          to: { height: "0" },
         },
         "wave-horizontal": {
-          "0%": {
-            transform: "translateX(0) translateY(-50%)",
-          },
-          "100%": {
-            transform: "translateX(-50%) translateY(-50%)",
-          },
+          "0%": { transform: "translateX(0) translateY(-50%)" },
+          "100%": { transform: "translateX(-50%) translateY(-50%)" },
         },
         "wave-horizontal-reverse": {
-          "0%": {
-            transform: "translateX(-50%) translateY(-50%)",
-          },
-          "100%": {
-            transform: "translateX(0) translateY(-50%)",
-          },
+          "0%": { transform: "translateX(-50%) translateY(-50%)" },
+          "100%": { transform: "translateX(0) translateY(-50%)" },
+        },
+        "drawBox": {
+          to: { strokeDashoffset: "0" },
+        },
+        "drawLine": {
+          to: { strokeDashoffset: "0" },
+        },
+        "drawGraph": {
+          to: { strokeDashoffset: "0" },
+        },
+        "typeCode": {
+          to: { transform: "scaleX(1)" },
+        },
+        "blink": {
+          "0%, 100%": { opacity: "1" },
+          "50%": { opacity: "0" },
+        },
+        "popIn": {
+          to: { transform: "scale(1)" },
+        },
+        "fadeIn": {
+          to: { opacity: "1" },
+        },
+        "scaleIn": {
+          to: { transform: "scale(1)" },
+        },
+        "twinkle": {
+          "0%, 100%": { opacity: "0.3" },
+          "50%": { opacity: "0.8" },
+        },
+        "float": {
+          "0%, 100%": { transform: "translateY(0)" },
+          "50%": { transform: "translateY(-5px)" },
+        },
+        "rocketLaunch": {
+          "0%": { transform: "translate(20px, 20px)" },
+          "100%": { transform: "translate(-10px, -10px)" },
+        },
+        "flicker": {
+          "0%, 100%": { opacity: "1", transform: "scaleX(1)" },
+          "50%": { opacity: "0.6", transform: "scaleX(0.9)" },
+        },
+        "particle": {
+          "0%": { opacity: "1", transform: "scale(1)" },
+          "100%": { opacity: "0", transform: "scale(0.5) translate(-10px, -10px)" },
+        },
+        "particleLeft": {
+          "0%": { opacity: "1", transform: "translate(-20px, 0) scale(1)" },
+          "100%": { opacity: "0", transform: "translate(-50px, 0) scale(0.3)" },
+        },
+        "targetMove": {
+          "0%, 100%": { transform: "translate(70px, 70px)" },
+          "33%": { transform: "translate(110px, 40px)" },
+          "66%": { transform: "translate(150px, 25px)" },
+        },
+        "planetPass": {
+          "0%": { transform: "translateX(0)" },
+          "100%": { transform: "translateX(-260px)" },
+        },
+        "ripple": {
+          "0%": { transform: "translate(-50%, -50%) scale(1)", opacity: "1" },
+          "100%": { transform: "translate(-50%, -50%) scale(2)", opacity: "0" },
         },
       },
       animation: {
@@ -100,6 +146,7 @@ export default {
         "accordion-up": "accordion-up 0.2s ease-out",
         "wave-horizontal": "wave-horizontal 15s linear infinite",
         "wave-horizontal-reverse": "wave-horizontal-reverse 12s linear infinite",
+        "ripple": "ripple 3s infinite ease-out",
       },
     },
   },

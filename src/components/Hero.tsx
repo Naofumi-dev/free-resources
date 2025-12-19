@@ -1,43 +1,89 @@
+import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
-const Hero = () => {
-  return <section className="relative min-h-[90vh] flex items-center justify-center overflow-hidden bg-background">
-      {/* Horizontal Color Wave */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        <div className="absolute w-[200%] h-32 top-1/2 -translate-y-1/2 left-0 animate-wave-horizontal" style={{
-        background: 'linear-gradient(90deg, transparent 0%, hsl(var(--primary) / 0.15) 15%, hsl(var(--warm-pink) / 0.2) 30%, hsl(var(--primary) / 0.15) 45%, transparent 50%, hsl(var(--primary) / 0.15) 55%, hsl(var(--warm-pink) / 0.2) 70%, hsl(var(--primary) / 0.15) 85%, transparent 100%)',
-        filter: 'blur(60px)'
-      }} />
-        <div className="absolute w-[200%] h-24 top-[45%] -translate-y-1/2 left-0 animate-wave-horizontal-reverse" style={{
-        background: 'linear-gradient(90deg, transparent 0%, hsl(var(--warm-pink) / 0.1) 20%, hsl(var(--primary) / 0.15) 40%, transparent 50%, hsl(var(--warm-pink) / 0.1) 60%, hsl(var(--primary) / 0.15) 80%, transparent 100%)',
-        filter: 'blur(50px)',
-        animationDelay: '-3s'
-      }} />
-        <div className="absolute w-[200%] h-20 top-[55%] -translate-y-1/2 left-0 animate-wave-horizontal" style={{
-        background: 'linear-gradient(90deg, transparent 0%, hsl(var(--primary) / 0.1) 25%, hsl(var(--warm-pink) / 0.15) 50%, hsl(var(--primary) / 0.1) 75%, transparent 100%)',
-        filter: 'blur(40px)',
-        animationDelay: '-5s'
-      }} />
-      </div>
+import WorkflowAnimation from "@/components/WorkflowAnimation";
+import CalendlyModal from "@/components/CalendlyModal";
+import { BackgroundBeams } from "@/components/BackgroundBeams";
+import logoIcon from "@/assets/logo-icon.png";
 
-      {/* Content */}
-      <div className="container mx-auto px-6 text-center max-w-5xl relative z-10">
-        <h1 className="text-5xl md:text-7xl font-heading font-bold mb-6 leading-tight animate-fade-up">
-          <span className="text-foreground block mb-2">Grow Faster and Work Less</span>
-          <span className="gradient-hero-text block">With Modern AI-Powered Operations</span>
-        </h1>
-        
-        <p className="text-xl md:text-2xl font-subheading text-muted-foreground mb-12 max-w-3xl mx-auto animate-fade-up" style={{
-        animationDelay: '0.2s'
-      }}>We help businesses operate like the top 5% by running on AI-powered systems used by companies seeing up to 3× more revenue.</p>
-        
-        <div className="animate-fade-up" style={{
-        animationDelay: '0.4s'
-      }}>
-          <Button variant="hero" size="lg" className="text-lg px-12 py-6 h-auto" asChild>
-            <a href="#contact">Let's Talk About Your Business</a>
-          </Button>
+const Hero = () => {
+  const [isCalendlyOpen, setIsCalendlyOpen] = useState(false);
+  const [scrollYOpacity, setScrollYOpacity] = useState(0);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      // Show logo when scroll position is greater than 0
+      setScrollYOpacity(window.scrollY < 100 ? Math.round(window.scrollY) : 100);
+    };
+
+    // Check on mount (in case page is loaded mid-scroll)
+    handleScroll();
+
+    window.addEventListener("scroll", handleScroll);
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, []);
+
+  return (
+    <section className="relative min-h-[90vh] w-full flex items-center overflow-hidden bg-background">
+      <BackgroundBeams className="z-0" />
+
+      <div className="container mx-auto px-6 relative z-10">
+        <div className="grid lg:grid-cols-2 gap-12 items-center">
+          <div className="text-center lg:text-left">
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-heading font-bold mb-6 leading-tight animate-fade-up">
+              Improve Scalability by{" "}
+              <span className="gradient-hero-text">
+                30–50% through AI Infrastructure
+              </span>
+            </h1>
+
+            <p
+              className="text-lg md:text-xl text-muted-foreground mb-8 max-w-xl mx-auto lg:mx-0 animate-fade-up"
+              style={{ animationDelay: "0.2s" }}
+            >
+              Join the top 5% of businesses gaining up to 3× more revenue
+              through AI-powered systems and automations.
+            </p>
+
+            <div
+              className="animate-fade-up"
+              style={{ animationDelay: "0.4s" }}
+            >
+              <Button
+                variant="hero"
+                size="lg"
+                className="text-lg px-12 py-6 h-auto"
+                onClick={() => setIsCalendlyOpen(true)}
+              >
+                Request Free 30-min Consultation
+              </Button>
+            </div>
+          </div>
+
+          <div
+            className="relative hidden lg:block animate-fade-up"
+            style={{ animationDelay: "0.3s" }}
+          >
+            <WorkflowAnimation />
+          </div>
+        </div>
+
+        {/* Logo that appears only when scrolled */}
+        <div
+          className={`mx-auto my-8 transition-opacity duration-300 ease-in-out opacity-${scrollYOpacity}`}
+        >
+          <img src={logoIcon} alt="Scalgent" className="h-12 w-auto mx-auto" />
         </div>
       </div>
-    </section>;
+
+      <CalendlyModal
+        isOpen={isCalendlyOpen}
+        onClose={() => setIsCalendlyOpen(false)}
+      />
+    </section>
+  );
 };
+
 export default Hero;
