@@ -1,5 +1,8 @@
+'use client';
+
 import { CheckCircle, TrendingDown, TrendingUp } from "lucide-react";
 import AnimatedCurves from "./AnimatedCurves";
+import { motion } from "framer-motion";
 
 const challenges = [
   "Manual processes that limit capacity",
@@ -32,8 +35,14 @@ const ValueFraming = () => {
 
           {/* 3D Tilted Cards Container */}
           <div className="grid md:grid-cols-2 gap-12 md:gap-16 perspective-1000">
-            {/* Challenge Column - Tilted Left */}
-            <div className="relative group [perspective:1000px]">
+            {/* Left Card - Slides from left */}
+            <motion.div
+              className="relative group [perspective:1000px]"
+              initial={{ rotateY: 20, x: -120, opacity: 0.6 }}
+              whileInView={{ rotateY: 8, x: 0, opacity: 1 }}
+              viewport={{ once: true, amount: 0.4 }}
+              transition={{ duration: 1.2, ease: "easeOut" }}
+            >
               <div className="relative bg-card/80 backdrop-blur-sm p-8 rounded-3xl border border-border/50 overflow-hidden transition-[border-color] duration-300 hover:border-muted-foreground/30 [transform:rotateY(8deg)_rotateX(2deg)] [transform-style:preserve-3d]">
                 {/* Muted corner accent */}
                 <div className="absolute top-0 left-0 w-32 h-32 bg-gradient-to-br from-muted-foreground/10 to-transparent rounded-br-full" />
@@ -73,10 +82,16 @@ const ValueFraming = () => {
 
               {/* Shadow for 3D effect */}
               <div className="absolute -bottom-4 left-4 right-4 h-8 bg-black/5 blur-xl rounded-full" />
-            </div>
+            </motion.div>
 
-            {/* Advantage Column - Tilted Right */}
-            <div className="relative group [perspective:1000px]">
+            {/* Right Card - Slides from right */}
+            <motion.div
+              className="relative group [perspective:1000px]"
+              initial={{ rotateY: -20, x: 120, opacity: 0.6 }}
+              whileInView={{ rotateY: -8, x: 0, opacity: 1 }}
+              viewport={{ once: true, amount: 0.4 }}
+              transition={{ duration: 1.2, ease: "easeOut", delay: 0.2 }}
+            >
               <div className="relative bg-card p-8 rounded-3xl border-2 border-primary/20 overflow-hidden transition-[border-color,box-shadow] duration-300 hover:border-primary/40 hover:shadow-[0_10px_40px_-10px_hsl(var(--primary)/0.2)] [transform:rotateY(-8deg)_rotateX(2deg)] [transform-style:preserve-3d]">
                 {/* Gradient corner accent */}
                 <div className="absolute top-0 right-0 w-40 h-40 bg-gradient-to-bl from-primary/20 via-secondary/10 to-transparent rounded-bl-full" />
@@ -113,7 +128,7 @@ const ValueFraming = () => {
 
               {/* Shadow for 3D effect */}
               <div className="absolute -bottom-4 left-4 right-4 h-8 bg-primary/10 blur-xl rounded-full" />
-            </div>
+            </motion.div>
           </div>
 
           {/* Reid Hoffman Quote - Subtle */}
