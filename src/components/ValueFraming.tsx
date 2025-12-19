@@ -1,6 +1,5 @@
 import { CheckCircle, TrendingDown, TrendingUp } from "lucide-react";
 import AnimatedCurves from "./AnimatedCurves";
-import logoIcon from "@/assets/logo-icon.png";
 
 const challenges = [
   "Manual processes that limit capacity",
@@ -16,11 +15,8 @@ const advantages = [
 
 const ValueFraming = () => {
   return (
-    <section className="relative snap-y py-20 lg:py-12 bg-muted/30 overflow-hidden w-full min-h-screen flex items-center">
+    <section className="relative snap-y bg-muted/30 overflow-hidden w-full py-5 flex items-center">
       <AnimatedCurves />
-      <div className="mx-auto my-8">
-        <img src={logoIcon} alt="Scalgent" className="h-12 w-auto" />
-      </div>
       <div className="container mx-auto px-6 relative z-10">
         <div className="max-w-6xl mx-auto">
           {/* Section Title */}

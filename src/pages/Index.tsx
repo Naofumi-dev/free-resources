@@ -66,7 +66,7 @@ const Index = () => {
   };
 
   return (
-    <div ref={containerRef} className="min-h-screen bg-background lg:h-screen lg:overflow-y-scroll relative">
+    <div ref={containerRef} className="min-h-screen bg-background relative">
       <Navigation isPastHero={isPastHero} />
 
       {/* Fixed Logo - appears when past hero (lg screens only) */}

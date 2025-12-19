@@ -1,16 +1,34 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import WorkflowAnimation from "@/components/WorkflowAnimation";
 import CalendlyModal from "@/components/CalendlyModal";
 import { BackgroundBeams } from "@/components/BackgroundBeams";
+import logoIcon from "@/assets/logo-icon.png";
 
 const Hero = () => {
   const [isCalendlyOpen, setIsCalendlyOpen] = useState(false);
+  const [scrollYOpacity, setScrollYOpacity] = useState(0);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      // Show logo when scroll position is greater than 0
+      setScrollYOpacity(window.scrollY < 100 ? Math.round(window.scrollY) : 100);
+    };
+
+    // Check on mount (in case page is loaded mid-scroll)
+    handleScroll();
+
+    window.addEventListener("scroll", handleScroll);
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, []);
 
   return (
     <section className="relative min-h-[90vh] w-full flex items-center overflow-hidden bg-background">
       <BackgroundBeams className="z-0" />
-      
+
       <div className="container mx-auto px-6 relative z-10">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           <div className="text-center lg:text-left">
@@ -51,6 +69,13 @@ const Hero = () => {
             <WorkflowAnimation />
           </div>
         </div>
+
+        {/* Logo that appears only when scrolled */}
+        <div
+          className={`mx-auto my-8 transition-opacity duration-300 ease-in-out opacity-${scrollYOpacity}`}
+        >
+          <img src={logoIcon} alt="Scalgent" className="h-12 w-auto mx-auto" />
+        </div>
       </div>
 
       <CalendlyModal
@@ -62,4 +87,3 @@ const Hero = () => {
 };
 
 export default Hero;
-
