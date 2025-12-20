@@ -151,44 +151,44 @@ const ClientSuccess = () => {
         <div className="max-w-5xl mx-auto">
           {/* Featured Video Testimonial */}
           <div
-            className={`grid md:grid-cols-2 gap-6 bg-card/60 backdrop-blur-sm border border-border/50 rounded-2xl overflow-hidden transition-all duration-500 shadow-lg shadow-primary/10 ${
+            className={`flex flex-col md:grid md:grid-cols-2 gap-0 md:gap-6 bg-card/60 backdrop-blur-sm border border-border/50 rounded-2xl overflow-hidden transition-all duration-500 shadow-lg shadow-primary/10 ${
               isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
             }`}
             style={{ transitionDelay: '300ms' }}
           >
             {/* Video Thumbnail */}
-            <div className="relative aspect-video md:aspect-auto min-h-[280px] flex items-center justify-center cursor-pointer group bg-gradient-to-br from-primary/10 via-transparent to-secondary/10">
-              <div className="relative z-10 w-20 h-20 rounded-full bg-background/90 backdrop-blur-sm flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300">
-                <Play className="w-8 h-8 text-primary ml-1" fill="currentColor" />
+            <div className="relative aspect-video flex items-center justify-center cursor-pointer group bg-gradient-to-br from-primary/10 via-transparent to-secondary/10">
+              <div className="relative z-10 w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-background/90 backdrop-blur-sm flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300">
+                <Play className="w-6 h-6 sm:w-8 sm:h-8 text-primary ml-1" fill="currentColor" />
               </div>
               <div className="absolute inset-0 bg-gradient-to-t from-background/30 to-transparent" />
-              <div className="absolute bottom-4 left-4 px-3 py-1.5 bg-background/80 backdrop-blur-sm rounded-full text-xs text-muted-foreground">
+              <div className="absolute bottom-3 left-3 sm:bottom-4 sm:left-4 px-2.5 py-1 sm:px-3 sm:py-1.5 bg-background/80 backdrop-blur-sm rounded-full text-xs text-muted-foreground">
                 Watch Case Study
               </div>
             </div>
 
             {/* Content */}
-            <div className="p-6 md:p-8 flex flex-col justify-center">
-              <blockquote className="text-xl text-foreground/90 leading-relaxed mb-6">
+            <div className="p-5 sm:p-6 md:p-8 flex flex-col justify-center">
+              <blockquote className="text-base sm:text-lg md:text-xl text-foreground/90 leading-relaxed mb-4 sm:mb-6">
                 "{testimonial.quote}"
               </blockquote>
               
-              <div className="mb-6">
-                <div className="font-semibold text-foreground text-lg">{testimonial.name}</div>
-                <div className="text-sm text-muted-foreground">{testimonial.role}</div>
+              <div className="mb-4 sm:mb-6">
+                <div className="font-semibold text-foreground text-base sm:text-lg">{testimonial.name}</div>
+                <div className="text-xs sm:text-sm text-muted-foreground">{testimonial.role}</div>
               </div>
               
               {/* Metrics */}
-              <div className="flex gap-6">
+              <div className="flex flex-wrap gap-4 sm:gap-6">
                 {testimonial.metrics.map((metric) => {
                   const IconComponent = metric.icon;
                   return (
-                    <div key={metric.label} className="flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
-                        <IconComponent className="w-5 h-5 text-primary" />
+                    <div key={metric.label} className="flex items-center gap-2 sm:gap-3">
+                      <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-lg bg-primary/10 flex items-center justify-center">
+                        <IconComponent className="w-4 h-4 sm:w-5 sm:h-5 text-primary" />
                       </div>
                       <div>
-                        <div className="text-lg font-bold gradient-text">{metric.value}</div>
+                        <div className="text-base sm:text-lg font-bold gradient-text">{metric.value}</div>
                         <div className="text-xs text-muted-foreground">{metric.label}</div>
                       </div>
                     </div>
