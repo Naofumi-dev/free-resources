@@ -54,10 +54,11 @@ const Hero = () => {
               <Button
                 variant="hero"
                 size="lg"
-                className="text-lg px-12 py-6 h-auto"
+                className="text-base sm:text-lg px-6 sm:px-12 py-5 sm:py-6 h-auto w-full sm:w-auto"
                 onClick={() => setIsCalendlyOpen(true)}
               >
-                Request Free 30-min Consultation
+                <span className="hidden sm:inline">Request Free 30-min Consultation</span>
+                <span className="sm:hidden">Free Consultation</span>
               </Button>
             </div>
           </div>
