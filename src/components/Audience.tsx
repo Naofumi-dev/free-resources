@@ -396,208 +396,239 @@ const Audience = () => {
         }}
       />
 
-      <div className="container mx-auto px-6 relative z-10">
-        <div className="text-center mb-16">
-          <p className="text-sm font-medium tracking-widest text-white/50 uppercase mb-4">Who We Serve</p>
-          <h2 className="text-4xl md:text-5xl font-bold mb-4 text-white">
+      <div className="container mx-auto px-4 sm:px-6 relative z-10">
+        <div className="text-center mb-8 sm:mb-16">
+          <p className="text-xs sm:text-sm font-medium tracking-widest text-white/50 uppercase mb-3 sm:mb-4">Who We Serve</p>
+          <h2 className="text-2xl sm:text-4xl md:text-5xl font-bold mb-3 sm:mb-4 text-white">
             Designed for <span className="gradient-text">Businesses Ready to Scale</span>
           </h2>
-          <p className="text-lg text-white/60 max-w-2xl mx-auto">
+          <p className="text-sm sm:text-lg text-white/60 max-w-2xl mx-auto">
             Strategic solutions for organizations at key growth stages
           </p>
         </div>
 
         <div className="relative max-w-6xl mx-auto">
-          {/* SVG Connection Lines */}
-          <svg
-            className="absolute inset-0 w-full h-full pointer-events-none z-0"
-            viewBox="0 0 1000 400"
-            preserveAspectRatio="xMidYMid meet"
-          >
-            <defs>
-              <linearGradient id="lineGradientL" x1="0%" y1="50%" x2="100%" y2="50%">
-                <stop offset="0%" stopColor="hsl(var(--primary))" stopOpacity="0.1" />
-                <stop offset="100%" stopColor="hsl(var(--primary))" stopOpacity="0.6" />
-              </linearGradient>
-              <linearGradient id="lineGradientR" x1="100%" y1="50%" x2="0%" y2="50%">
-                <stop offset="0%" stopColor="hsl(var(--secondary))" stopOpacity="0.1" />
-                <stop offset="100%" stopColor="hsl(var(--secondary))" stopOpacity="0.6" />
-              </linearGradient>
-            </defs>
-
-            {/* Left card 1 to building */}
-            <path
-              d="M 250 100 Q 350 100 420 180"
-              fill="none"
-              stroke="url(#lineGradientL)"
-              strokeWidth={hoveredCard === 0 ? "3" : "1.5"}
-              strokeDasharray={hoveredCard === 0 ? "0" : "8 4"}
-              className="transition-all duration-300"
-            />
-            <circle
-              cx="420"
-              cy="180"
-              r="5"
-              fill="hsl(var(--primary))"
-              fillOpacity={hoveredCard === 0 ? 1 : 0.5}
-              className="transition-all duration-300"
-            />
-
-            {/* Left card 2 to building */}
-            <path
-              d="M 250 300 Q 350 300 420 220"
-              fill="none"
-              stroke="url(#lineGradientL)"
-              strokeWidth={hoveredCard === 1 ? "3" : "1.5"}
-              strokeDasharray={hoveredCard === 1 ? "0" : "8 4"}
-              className="transition-all duration-300"
-            />
-            <circle
-              cx="420"
-              cy="220"
-              r="5"
-              fill="hsl(var(--primary))"
-              fillOpacity={hoveredCard === 1 ? 1 : 0.5}
-              className="transition-all duration-300"
-            />
-
-            {/* Right card 1 to building */}
-            <path
-              d="M 750 100 Q 650 100 580 180"
-              fill="none"
-              stroke="url(#lineGradientR)"
-              strokeWidth={hoveredCard === 2 ? "3" : "1.5"}
-              strokeDasharray={hoveredCard === 2 ? "0" : "8 4"}
-              className="transition-all duration-300"
-            />
-            <circle
-              cx="580"
-              cy="180"
-              r="5"
-              fill="hsl(var(--secondary))"
-              fillOpacity={hoveredCard === 2 ? 1 : 0.5}
-              className="transition-all duration-300"
-            />
-
-            {/* Right card 2 to building */}
-            <path
-              d="M 750 300 Q 650 300 580 220"
-              fill="none"
-              stroke="url(#lineGradientR)"
-              strokeWidth={hoveredCard === 3 ? "3" : "1.5"}
-              strokeDasharray={hoveredCard === 3 ? "0" : "8 4"}
-              className="transition-all duration-300"
-            />
-            <circle
-              cx="580"
-              cy="220"
-              r="5"
-              fill="hsl(var(--secondary))"
-              fillOpacity={hoveredCard === 3 ? 1 : 0.5}
-              className="transition-all duration-300"
-            />
-
-            {/* Animated data flow dots */}
-            <circle r="4" fill="hsl(var(--primary))">
-              <animateMotion dur="2.5s" repeatCount="indefinite" path="M 250 100 Q 350 100 420 180" />
-            </circle>
-            <circle r="4" fill="hsl(var(--primary))">
-              <animateMotion dur="2.5s" repeatCount="indefinite" path="M 250 300 Q 350 300 420 220" begin="0.6s" />
-            </circle>
-            <circle r="4" fill="hsl(var(--secondary))">
-              <animateMotion dur="2.5s" repeatCount="indefinite" path="M 750 100 Q 650 100 580 180" begin="1.2s" />
-            </circle>
-            <circle r="4" fill="hsl(var(--secondary))">
-              <animateMotion dur="2.5s" repeatCount="indefinite" path="M 750 300 Q 650 300 580 220" begin="1.8s" />
-            </circle>
-          </svg>
-
-          <div className="flex items-center justify-between gap-8 min-h-[400px]">
-            {/* Left Cards */}
-            <div className="flex flex-col justify-between h-[350px] w-1/3 z-10">
-              {leftCards.map((audience, index) => (
-                <div
-                  key={audience.title}
-                  onMouseEnter={() => setHoveredCard(index)}
-                  onMouseLeave={() => setHoveredCard(null)}
-                  className={`text-right cursor-pointer transition-all duration-300 p-4 rounded-xl ${
-                    hoveredCard === index ? "translate-x-2 bg-white/10 backdrop-blur-sm" : ""
-                  }`}
-                >
-                  <span
-                    className={`text-xs font-mono tracking-wider mb-1 block transition-colors duration-300 ${
-                      hoveredCard === index ? "text-primary" : "text-white/30"
-                    }`}
-                  >
-                    0{index + 1}
-                  </span>
-                  <h3
-                    className={`text-base md:text-lg font-semibold leading-tight mb-1 transition-colors duration-300 ${
-                      hoveredCard === index ? "text-white" : "text-white/70"
-                    }`}
-                  >
-                    {audience.title}
-                  </h3>
-                  <p
-                    className={`text-sm leading-relaxed transition-all duration-300 ${
-                      hoveredCard === index ? "text-white/70 opacity-100" : "text-white/40 opacity-80"
-                    }`}
-                  >
-                    {audience.description}
-                  </p>
-                  <div
-                    className={`h-[2px] mt-2 rounded-full transition-all duration-300 ml-auto ${
-                      hoveredCard === index ? "w-16 bg-gradient-to-r from-primary to-secondary" : "w-8 bg-white/20"
-                    }`}
-                  />
-                </div>
-              ))}
-            </div>
-
-            {/* Central Building */}
-            <div className="w-32 md:w-40 h-48 md:h-56 flex-shrink-0 z-10">
+          {/* Mobile Layout: Building on top, cards below */}
+          <div className="sm:hidden flex flex-col items-center gap-8">
+            {/* Building for mobile */}
+            <div className="w-32 h-44 flex-shrink-0">
               <BuildingIllustration buildProgress={buildProgress} />
             </div>
-
-            {/* Right Cards */}
-            <div className="flex flex-col justify-between h-[350px] w-1/3 z-10">
-              {rightCards.map((audience, index) => (
+            
+            {/* All cards stacked for mobile */}
+            <div className="w-full space-y-4">
+              {audiences.map((audience, index) => (
                 <div
                   key={audience.title}
-                  onMouseEnter={() => setHoveredCard(index + 2)}
-                  onMouseLeave={() => setHoveredCard(null)}
-                  className={`text-left cursor-pointer transition-all duration-300 p-4 rounded-xl ${
-                    hoveredCard === index + 2 ? "-translate-x-2 bg-white/10 backdrop-blur-sm" : ""
-                  }`}
+                  className="text-center p-4 rounded-xl bg-white/5 backdrop-blur-sm border border-white/10"
                 >
-                  <span
-                    className={`text-xs font-mono tracking-wider mb-1 block transition-colors duration-300 ${
-                      hoveredCard === index + 2 ? "text-secondary" : "text-white/30"
-                    }`}
-                  >
-                    0{index + 3}
+                  <span className="text-xs font-mono tracking-wider mb-1 block text-primary">
+                    0{index + 1}
                   </span>
-                  <h3
-                    className={`text-base md:text-lg font-semibold leading-tight mb-1 transition-colors duration-300 ${
-                      hoveredCard === index + 2 ? "text-white" : "text-white/70"
-                    }`}
-                  >
+                  <h3 className="text-base font-semibold leading-tight mb-2 text-white">
                     {audience.title}
                   </h3>
-                  <p
-                    className={`text-sm leading-relaxed transition-all duration-300 ${
-                      hoveredCard === index + 2 ? "text-white/70 opacity-100" : "text-white/40 opacity-80"
-                    }`}
-                  >
+                  <p className="text-sm leading-relaxed text-white/60">
                     {audience.description}
                   </p>
-                  <div
-                    className={`h-[2px] mt-2 rounded-full transition-all duration-300 ${
-                      hoveredCard === index + 2 ? "w-16 bg-gradient-to-r from-secondary to-primary" : "w-8 bg-white/20"
-                    }`}
-                  />
                 </div>
               ))}
+            </div>
+          </div>
+
+          {/* Desktop Layout: Cards on sides, building in center */}
+          <div className="hidden sm:block">
+            {/* SVG Connection Lines */}
+            <svg
+              className="absolute inset-0 w-full h-full pointer-events-none z-0"
+              viewBox="0 0 1000 400"
+              preserveAspectRatio="xMidYMid meet"
+            >
+              <defs>
+                <linearGradient id="lineGradientL" x1="0%" y1="50%" x2="100%" y2="50%">
+                  <stop offset="0%" stopColor="hsl(var(--primary))" stopOpacity="0.1" />
+                  <stop offset="100%" stopColor="hsl(var(--primary))" stopOpacity="0.6" />
+                </linearGradient>
+                <linearGradient id="lineGradientR" x1="100%" y1="50%" x2="0%" y2="50%">
+                  <stop offset="0%" stopColor="hsl(var(--secondary))" stopOpacity="0.1" />
+                  <stop offset="100%" stopColor="hsl(var(--secondary))" stopOpacity="0.6" />
+                </linearGradient>
+              </defs>
+
+              {/* Left card 1 to building */}
+              <path
+                d="M 250 100 Q 350 100 420 180"
+                fill="none"
+                stroke="url(#lineGradientL)"
+                strokeWidth={hoveredCard === 0 ? "3" : "1.5"}
+                strokeDasharray={hoveredCard === 0 ? "0" : "8 4"}
+                className="transition-all duration-300"
+              />
+              <circle
+                cx="420"
+                cy="180"
+                r="5"
+                fill="hsl(var(--primary))"
+                fillOpacity={hoveredCard === 0 ? 1 : 0.5}
+                className="transition-all duration-300"
+              />
+
+              {/* Left card 2 to building */}
+              <path
+                d="M 250 300 Q 350 300 420 220"
+                fill="none"
+                stroke="url(#lineGradientL)"
+                strokeWidth={hoveredCard === 1 ? "3" : "1.5"}
+                strokeDasharray={hoveredCard === 1 ? "0" : "8 4"}
+                className="transition-all duration-300"
+              />
+              <circle
+                cx="420"
+                cy="220"
+                r="5"
+                fill="hsl(var(--primary))"
+                fillOpacity={hoveredCard === 1 ? 1 : 0.5}
+                className="transition-all duration-300"
+              />
+
+              {/* Right card 1 to building */}
+              <path
+                d="M 750 100 Q 650 100 580 180"
+                fill="none"
+                stroke="url(#lineGradientR)"
+                strokeWidth={hoveredCard === 2 ? "3" : "1.5"}
+                strokeDasharray={hoveredCard === 2 ? "0" : "8 4"}
+                className="transition-all duration-300"
+              />
+              <circle
+                cx="580"
+                cy="180"
+                r="5"
+                fill="hsl(var(--secondary))"
+                fillOpacity={hoveredCard === 2 ? 1 : 0.5}
+                className="transition-all duration-300"
+              />
+
+              {/* Right card 2 to building */}
+              <path
+                d="M 750 300 Q 650 300 580 220"
+                fill="none"
+                stroke="url(#lineGradientR)"
+                strokeWidth={hoveredCard === 3 ? "3" : "1.5"}
+                strokeDasharray={hoveredCard === 3 ? "0" : "8 4"}
+                className="transition-all duration-300"
+              />
+              <circle
+                cx="580"
+                cy="220"
+                r="5"
+                fill="hsl(var(--secondary))"
+                fillOpacity={hoveredCard === 3 ? 1 : 0.5}
+                className="transition-all duration-300"
+              />
+
+              {/* Animated data flow dots */}
+              <circle r="4" fill="hsl(var(--primary))">
+                <animateMotion dur="2.5s" repeatCount="indefinite" path="M 250 100 Q 350 100 420 180" />
+              </circle>
+              <circle r="4" fill="hsl(var(--primary))">
+                <animateMotion dur="2.5s" repeatCount="indefinite" path="M 250 300 Q 350 300 420 220" begin="0.6s" />
+              </circle>
+              <circle r="4" fill="hsl(var(--secondary))">
+                <animateMotion dur="2.5s" repeatCount="indefinite" path="M 750 100 Q 650 100 580 180" begin="1.2s" />
+              </circle>
+              <circle r="4" fill="hsl(var(--secondary))">
+                <animateMotion dur="2.5s" repeatCount="indefinite" path="M 750 300 Q 650 300 580 220" begin="1.8s" />
+              </circle>
+            </svg>
+
+            <div className="flex items-center justify-between gap-8 min-h-[400px]">
+              {/* Left Cards */}
+              <div className="flex flex-col justify-between h-[350px] w-1/3 z-10">
+                {leftCards.map((audience, index) => (
+                  <div
+                    key={audience.title}
+                    onMouseEnter={() => setHoveredCard(index)}
+                    onMouseLeave={() => setHoveredCard(null)}
+                    className={`text-right cursor-pointer transition-all duration-300 p-4 rounded-xl ${
+                      hoveredCard === index ? "translate-x-2 bg-white/10 backdrop-blur-sm" : ""
+                    }`}
+                  >
+                    <span
+                      className={`text-xs font-mono tracking-wider mb-1 block transition-colors duration-300 ${
+                        hoveredCard === index ? "text-primary" : "text-white/30"
+                      }`}
+                    >
+                      0{index + 1}
+                    </span>
+                    <h3
+                      className={`text-base md:text-lg font-semibold leading-tight mb-1 transition-colors duration-300 ${
+                        hoveredCard === index ? "text-white" : "text-white/70"
+                      }`}
+                    >
+                      {audience.title}
+                    </h3>
+                    <p
+                      className={`text-sm leading-relaxed transition-all duration-300 ${
+                        hoveredCard === index ? "text-white/70 opacity-100" : "text-white/40 opacity-80"
+                      }`}
+                    >
+                      {audience.description}
+                    </p>
+                    <div
+                      className={`h-[2px] mt-2 rounded-full transition-all duration-300 ml-auto ${
+                        hoveredCard === index ? "w-16 bg-gradient-to-r from-primary to-secondary" : "w-8 bg-white/20"
+                      }`}
+                    />
+                  </div>
+                ))}
+              </div>
+
+              {/* Central Building */}
+              <div className="w-32 md:w-40 h-48 md:h-56 flex-shrink-0 z-10">
+                <BuildingIllustration buildProgress={buildProgress} />
+              </div>
+
+              {/* Right Cards */}
+              <div className="flex flex-col justify-between h-[350px] w-1/3 z-10">
+                {rightCards.map((audience, index) => (
+                  <div
+                    key={audience.title}
+                    onMouseEnter={() => setHoveredCard(index + 2)}
+                    onMouseLeave={() => setHoveredCard(null)}
+                    className={`text-left cursor-pointer transition-all duration-300 p-4 rounded-xl ${
+                      hoveredCard === index + 2 ? "-translate-x-2 bg-white/10 backdrop-blur-sm" : ""
+                    }`}
+                  >
+                    <span
+                      className={`text-xs font-mono tracking-wider mb-1 block transition-colors duration-300 ${
+                        hoveredCard === index + 2 ? "text-secondary" : "text-white/30"
+                      }`}
+                    >
+                      0{index + 3}
+                    </span>
+                    <h3
+                      className={`text-base md:text-lg font-semibold leading-tight mb-1 transition-colors duration-300 ${
+                        hoveredCard === index + 2 ? "text-white" : "text-white/70"
+                      }`}
+                    >
+                      {audience.title}
+                    </h3>
+                    <p
+                      className={`text-sm leading-relaxed transition-all duration-300 ${
+                        hoveredCard === index + 2 ? "text-white/70 opacity-100" : "text-white/40 opacity-80"
+                      }`}
+                    >
+                      {audience.description}
+                    </p>
+                    <div
+                      className={`h-[2px] mt-2 rounded-full transition-all duration-300 ${
+                        hoveredCard === index + 2 ? "w-16 bg-gradient-to-r from-secondary to-primary" : "w-8 bg-white/20"
+                      }`}
+                    />
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </div>
