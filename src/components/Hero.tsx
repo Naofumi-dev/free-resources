@@ -26,7 +26,7 @@ const Hero = () => {
   }, []);
 
   return (
-    <section className="relative min-h-[90vh] pt-[20vh] lg:pt-0 w-full flex items-center overflow-hidden bg-background">
+    <section className="relative min-h-[90vh] pt-[25vh] lg:pt-0 w-full flex items-center overflow-hidden bg-background">
       <BackgroundBeams className="z-0" />
 
       <div className="container mx-auto px-6 relative z-10">
