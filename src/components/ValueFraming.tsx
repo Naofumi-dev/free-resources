@@ -1,9 +1,6 @@
-'use client';
-
 import { CheckCircle, TrendingDown, TrendingUp } from "lucide-react";
 import AnimatedCurves from "./AnimatedCurves";
 import { motion } from "framer-motion";
-
 const challenges = [
   "Manual processes that limit capacity",
   "Disconnected tools and fragmented data",
@@ -40,7 +37,7 @@ const ValueFraming = () => {
               className="relative group [perspective:1000px]"
               initial={{ rotateY: 20, x: -120, opacity: 0.6 }}
               whileInView={{ rotateY: 8, x: 0, opacity: 1 }}
-              viewport={{ once: true, amount: 0.4 }}
+              viewport={{ once: true, amount: 0.3, margin: "-100px" }}
               transition={{ duration: 1.2, ease: "easeOut" }}
             >
               <div className="relative bg-card/80 backdrop-blur-sm p-8 rounded-3xl border border-border/50 overflow-hidden transition-[border-color] duration-300 hover:border-muted-foreground/30 [transform:rotateY(8deg)_rotateX(2deg)] [transform-style:preserve-3d]">
@@ -89,7 +86,7 @@ const ValueFraming = () => {
               className="relative group [perspective:1000px]"
               initial={{ rotateY: -20, x: 120, opacity: 0.6 }}
               whileInView={{ rotateY: -8, x: 0, opacity: 1 }}
-              viewport={{ once: true, amount: 0.4 }}
+              viewport={{ once: true, amount: 0.3, margin: "-100px" }}
               transition={{ duration: 1.2, ease: "easeOut", delay: 0.2 }}
             >
               <div className="relative bg-card p-8 rounded-3xl border-2 border-primary/20 overflow-hidden transition-[border-color,box-shadow] duration-300 hover:border-primary/40 hover:shadow-[0_10px_40px_-10px_hsl(var(--primary)/0.2)] [transform:rotateY(-8deg)_rotateX(2deg)] [transform-style:preserve-3d]">
