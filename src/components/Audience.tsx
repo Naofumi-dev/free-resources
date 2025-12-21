@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useId, useRef } from "react";
 
 const audiences = [
   {
@@ -112,6 +112,14 @@ const StarBackground = () => {
 const BuildingIllustration = ({ buildProgress }: { buildProgress: number }) => {
   // Building constructs from ground up based on scroll progress
   // Progress 0 = no building, Progress 1 = fully built
+  const uid = useId().replace(/:/g, "_");
+  const ids = {
+    buildingGradient: `buildingGradient_${uid}`,
+    glassGradient: `glassGradient_${uid}`,
+    buildingGlow: `buildingGlow_${uid}`,
+    buildingClip: `buildingClip_${uid}`,
+  };
+
   const buildHeight = 115 * buildProgress; // Main building height
   const roofVisible = buildProgress > 0.7;
   const antennaVisible = buildProgress > 0.85;
@@ -121,24 +129,24 @@ const BuildingIllustration = ({ buildProgress }: { buildProgress: number }) => {
   const visibleFloors = Math.floor(buildProgress * 8);
 
   return (
-    <svg viewBox="0 0 120 180" className="w-full h-full">
+    <svg viewBox="0 0 120 180" className="w-full h-full" aria-hidden="true">
       <defs>
-        <linearGradient id="buildingGradient" x1="0%" y1="100%" x2="100%" y2="0%">
+        <linearGradient id={ids.buildingGradient} x1="0%" y1="100%" x2="100%" y2="0%">
           <stop offset="0%" stopColor="hsl(var(--primary))" stopOpacity="0.9" />
           <stop offset="100%" stopColor="hsl(var(--secondary))" stopOpacity="0.7" />
         </linearGradient>
-        <linearGradient id="glassGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+        <linearGradient id={ids.glassGradient} x1="0%" y1="0%" x2="100%" y2="100%">
           <stop offset="0%" stopColor="hsla(225, 100%, 90%, 0.9)" stopOpacity="0.9" />
           <stop offset="100%" stopColor="hsl(var(--primary))" stopOpacity="0.4" />
         </linearGradient>
-        <filter id="buildingGlow">
+        <filter id={ids.buildingGlow}>
           <feGaussianBlur stdDeviation="3" result="coloredBlur" />
           <feMerge>
             <feMergeNode in="coloredBlur" />
             <feMergeNode in="SourceGraphic" />
           </feMerge>
         </filter>
-        <clipPath id="buildingClip">
+        <clipPath id={ids.buildingClip}>
           <rect x="0" y={155 - buildHeight} width="120" height={buildHeight + 5} />
         </clipPath>
       </defs>
@@ -219,9 +227,9 @@ const BuildingIllustration = ({ buildProgress }: { buildProgress: number }) => {
       <ellipse cx="60" cy="155" rx="35" ry="4" fill="hsl(var(--primary))" fillOpacity="0.15" />
 
       {/* Building with clip mask for construction effect */}
-      <g filter="url(#buildingGlow)" clipPath="url(#buildingClip)">
+      <g filter={`url(#${ids.buildingGlow})`} clipPath={`url(#${ids.buildingClip})`}>
         {/* Main building body */}
-        <rect x="25" y="40" width="70" height="115" fill="url(#buildingGradient)" rx="2" />
+        <rect x="25" y="40" width="70" height="115" fill={`url(#${ids.buildingGradient})`} rx="2" />
 
         {/* Roof section */}
         {roofVisible && (
@@ -230,7 +238,7 @@ const BuildingIllustration = ({ buildProgress }: { buildProgress: number }) => {
             y="20"
             width="50"
             height="25"
-            fill="url(#buildingGradient)"
+            fill={`url(#${ids.buildingGradient})`}
             rx="2"
             style={{
               opacity: Math.min(1, (buildProgress - 0.7) / 0.15),
@@ -280,7 +288,7 @@ const BuildingIllustration = ({ buildProgress }: { buildProgress: number }) => {
                 y={50 + row * 14}
                 width="10"
                 height="8"
-                fill="url(#glassGradient)"
+                fill={`url(#${ids.glassGradient})`}
                 rx="1"
                 style={{
                   opacity: isVisible ? 1 : 0,
