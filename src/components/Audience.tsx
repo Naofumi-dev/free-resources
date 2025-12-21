@@ -585,7 +585,7 @@ const Audience = () => {
               </div>
 
               {/* Central Building */}
-              <div className="w-32 md:w-40 h-48 md:h-56 flex-shrink-0 z-10">
+              <div className="w-32 md:w-40 xl:w-48 h-48 md:h-56 xl:h-64 flex-shrink-0 z-10">
                 <BuildingIllustration buildProgress={buildProgress} />
               </div>
 
