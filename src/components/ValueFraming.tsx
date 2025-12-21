@@ -15,7 +15,7 @@ const advantages = [
 
 const ValueFraming = () => {
   return (
-    <section className="relative snap-y bg-muted/30 overflow-hidden w-full py-5 flex items-center">
+    <section className="snap-y bg-muted/30 overflow-hidden w-full py-5 flex items-center">
       <AnimatedCurves />
       <div className="container mx-auto px-6">
         <div className="max-w-6xl mx-auto">
