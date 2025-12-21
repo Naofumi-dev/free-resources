@@ -542,9 +542,9 @@ const Audience = () => {
               </circle>
             </svg>
 
-            <div className="flex items-center justify-between gap-8 min-h-[400px]">
+            <div className="flex items-center justify-center gap-8 min-h-[400px]">
               {/* Left Cards */}
-              <div className="flex flex-col justify-between h-[350px] w-1/3 z-10">
+              <div className="flex flex-col justify-between h-[350px] w-1/4 z-10">
                 {leftCards.map((audience, index) => (
                   <div
                     key={audience.title}
@@ -585,12 +585,12 @@ const Audience = () => {
               </div>
 
               {/* Central Building */}
-              <div className="w-32 md:w-40 xl:w-48 h-48 md:h-56 xl:h-64 flex-shrink-0 z-10">
+              <div className="w-40 md:w-48 lg:w-56 xl:w-64 h-56 md:h-64 lg:h-72 xl:h-80 flex-shrink-0 z-10 flex items-center justify-center">
                 <BuildingIllustration buildProgress={buildProgress} />
               </div>
 
               {/* Right Cards */}
-              <div className="flex flex-col justify-between h-[350px] w-1/3 z-10">
+              <div className="flex flex-col justify-between h-[350px] w-1/4 z-10">
                 {rightCards.map((audience, index) => (
                   <div
                     key={audience.title}
