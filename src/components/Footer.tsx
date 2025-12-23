@@ -106,10 +106,10 @@ const Footer = () => {
               <h4 className="font-bold mb-4">Contact</h4>
               <div className="flex flex-col gap-2">
                 <a
-                  href="mailto:scalgent1@gmail.com"
+                  href="mailto:contact@scalgent.com"
                   className="text-muted-foreground hover:text-white transition-colors text-sm"
                 >
-                  scalgent1@gmail.com
+                  contact@scalgent.com
                 </a>
               </div>
             </div>
@@ -139,9 +139,7 @@ const Footer = () => {
           </div>
 
           <div className="text-center mt-8 pt-8 border-t border-border/50">
-            <p className="text-sm text-muted-foreground">
-              © {new Date().getFullYear()} Scalgent. All rights reserved.
-            </p>
+            <p className="text-sm text-muted-foreground">© {new Date().getFullYear()} Scalgent. All rights reserved.</p>
           </div>
         </div>
       </div>
