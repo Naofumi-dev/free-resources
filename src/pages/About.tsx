@@ -274,31 +274,37 @@ const About = () => {
           </div>
         </section>
 
-        {/* --- CAPABILITIES --- */}
-        <section className="py-32 border-t border-slate-100">
+        {/* --- EDGE SECTION --- */}
+        <section className="py-32 bg-slate-900 text-white">
           <div className="container px-6">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-16">
               {[
                 {
                   icon: Cpu,
-                  title: "Custom Logic",
-                  desc: "Proprietary automation logic built specifically for your unique KPIs.",
+                  label: "01",
+                  title: "Goal-Focused Architecture",
+                  desc: "Systems built for your specific KPIs, not generic automation templates.",
                 },
                 {
                   icon: Layers,
-                  title: "Zero Friction",
-                  desc: "End-to-end implementation. We build, test, and manage the deployment.",
+                  label: "02",
+                  title: "Strategy + Execution",
+                  desc: "We are both the architects and the builders. Zero hand-off friction.",
                 },
                 {
                   icon: ShieldCheck,
-                  title: "Full IP Rights",
-                  desc: "You own every line of code and every workflow configuration we build.",
+                  label: "03",
+                  title: "Scale-Ready IP",
+                  desc: "You own every line of logic and every workflow we deploy. No lock-in.",
                 },
               ].map((item, i) => (
-                <motion.div key={i} {...fadeInUp} transition={{ delay: i * 0.2 }}>
-                  <item.icon className="w-8 h-8 text-primary mb-6" />
-                  <h3 className="text-xl font-bold mb-4">{item.title}</h3>
-                  <p className="text-slate-500 text-sm leading-relaxed font-light">{item.desc}</p>
+                <motion.div key={i} {...fadeInUp} transition={{ delay: i * 0.2 }} className="relative group">
+                  <span className="text-[60px] font-bold text-white/5 absolute -top-10 -left-4 pointer-events-none group-hover:text-primary/10 transition-colors">
+                    {item.label}
+                  </span>
+                  <item.icon className="w-8 h-8 text-primary mb-8" />
+                  <h3 className="text-2xl font-bold mb-4">{item.title}</h3>
+                  <p className="text-slate-400 font-light leading-relaxed">{item.desc}</p>
                 </motion.div>
               ))}
             </div>
