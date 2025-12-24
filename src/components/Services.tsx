@@ -97,7 +97,7 @@ const Services = () => {
   };
 
   return (
-    <section className="relative py-24 lg:py-32 overflow-hidden w-full z-10" id="services" style={{ backgroundColor: '#e8e8ef' }}>
+    <section className="relative py-24 lg:py-32 overflow-hidden w-full bg-[#e8e8ef]" id="services">
       {/* Subtle grid pattern background */}
       <div
         className="absolute inset-0 opacity-[0.02]"

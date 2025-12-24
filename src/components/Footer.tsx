@@ -15,34 +15,35 @@ const Footer = () => {
       {/* CTA Section */}
       <div className="relative overflow-hidden bg-gradient-animated">
         <Ripple mainCircleSize={300} mainCircleOpacity={0.15} numCircles={10} className="z-0" />
-        <div className="container mx-auto px-6 py-20 md:py-10 relative z-10">
+        <div className="container mx-auto px-4 sm:px-6 py-12 sm:py-20 md:py-10 relative z-10">
           <div className="max-w-3xl mx-auto text-center">
-            <p className="text-lg text-white/80 mb-4">
+            <p className="text-base sm:text-lg text-white/80 mb-3 sm:mb-4">
               AI-powered operations are no longer optional for growing businesses.
             </p>
-            <h2 className="text-4xl md:text-5xl font-bold mb-4 text-white">
+            <h2 className="text-2xl sm:text-4xl md:text-5xl font-bold mb-3 sm:mb-4 text-white">
               They are the foundation of scalable, efficient growth.
             </h2>
-            <p className="text-lg text-white/80 mb-8">
+            <p className="text-base sm:text-lg text-white/80 mb-6 sm:mb-8">
               Let's discuss how AI-powered systems can support your business objectives.
             </p>
 
             <Button
               size="lg"
-              className="mb-8 bg-white text-primary hover:bg-white/90 text-lg px-12 py-6 h-auto animate-cta-pulse"
+              className="mb-6 sm:mb-8 bg-white text-primary hover:bg-white/90 text-sm sm:text-lg px-6 sm:px-12 py-4 sm:py-6 h-auto animate-cta-pulse w-full sm:w-auto"
               onClick={() => setIsCalendlyOpen(true)}
             >
-              Schedule Free 30-min Consultation
+              <span className="sm:hidden">Free Consultation</span>
+              <span className="hidden sm:inline">Schedule Free 30-min Consultation</span>
             </Button>
 
             {/* Trust Indicators */}
-            <div className="grid grid-cols-2 gap-3 max-w-md mx-auto">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-3 max-w-md mx-auto">
               {trustIndicators.map((indicator, index) => (
                 <div
                   key={index}
-                  className="flex items-center gap-2 text-sm text-white/80 justify-center md:justify-start"
+                  className="flex items-center gap-2 text-xs sm:text-sm text-white/80 justify-center sm:justify-start"
                 >
-                  <Check className="w-4 h-4 text-white flex-shrink-0" />
+                  <Check className="w-3 h-3 sm:w-4 sm:h-4 text-white flex-shrink-0" />
                   {indicator}
                 </div>
               ))}
@@ -105,10 +106,10 @@ const Footer = () => {
               <h4 className="font-bold mb-4">Contact</h4>
               <div className="flex flex-col gap-2">
                 <a
-                  href="mailto:scalgent1@gmail.com"
+                  href="mailto:contact@scalgent.com"
                   className="text-muted-foreground hover:text-white transition-colors text-sm"
                 >
-                  scalgent1@gmail.com
+                  contact@scalgent.com
                 </a>
               </div>
             </div>
@@ -138,9 +139,7 @@ const Footer = () => {
           </div>
 
           <div className="text-center mt-8 pt-8 border-t border-border/50">
-            <p className="text-sm text-muted-foreground">
-              © {new Date().getFullYear()} Scalgent. All rights reserved.
-            </p>
+            <p className="text-sm text-muted-foreground">© {new Date().getFullYear()} Scalgent. All rights reserved.</p>
           </div>
         </div>
       </div>

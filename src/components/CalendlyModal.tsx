@@ -1,9 +1,4 @@
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 
 interface CalendlyModalProps {
   isOpen: boolean;
@@ -19,7 +14,7 @@ const CalendlyModal = ({ isOpen, onClose }: CalendlyModalProps) => {
         </DialogHeader>
         <div className="p-6 pt-4">
           <iframe
-            src="https://calendly.com/scalgent1/30min?hide_gdpr_banner=1"
+            src="https://calendar.app.google/RPWB6sHWv1aaxLZt6"
             width="100%"
             height="600"
             frameBorder="0"
