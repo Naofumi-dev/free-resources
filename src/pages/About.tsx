@@ -10,19 +10,18 @@ import {
   TrendingUp,
   ArrowRight,
   Lightbulb,
-  Handshake,
   Cpu,
   Globe,
   ShieldCheck,
   Sparkles,
+  Layers,
+  Activity,
 } from "lucide-react";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
 import BackgroundBeams from "@/components/BackgroundBeams";
-import CalendlyModal from "@/components/CalendlyModal";
 
-// Team and Data remain same as original...
 import kierImage from "@/assets/team/kier-siquete.jpg";
 import robertImage from "@/assets/team/robert-cabras.jpg";
 import armageddonImage from "@/assets/team/armageddon-vivas.jpg";
@@ -89,149 +88,143 @@ const team: TeamMember[] = [
 
 const About = () => {
   const [selectedMember, setSelectedMember] = useState<TeamMember | null>(null);
-  const [isCalendlyOpen, setIsCalendlyOpen] = useState(false);
   const targetRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: targetRef });
 
   const opacity = useTransform(scrollYProgress, [0, 0.2], [1, 0]);
-  const scale = useTransform(scrollYProgress, [0, 0.2], [1, 0.9]);
+  const y = useTransform(scrollYProgress, [0, 0.2], [0, -50]);
 
   return (
-    <div className="min-h-screen bg-[#030712] text-slate-50 selection:bg-primary/30">
+    <div className="min-h-screen bg-white text-slate-900 selection:bg-primary/10 overflow-x-hidden">
       <Navigation />
 
       <main className="relative">
-        {/* --- HERO: BEYOND MINIMALISM --- */}
-        <section ref={targetRef} className="relative h-screen flex items-center justify-center overflow-hidden">
+        {/* --- HERO: MINIMALIST HI-TECH --- */}
+        <section ref={targetRef} className="relative h-[85vh] flex items-center justify-center overflow-hidden">
           <div className="absolute inset-0 z-0">
-            <BackgroundBeams className="opacity-60" />
-            <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#030712]/50 to-[#030712]" />
+            <BackgroundBeams className="opacity-30" />
+            <div className="absolute inset-0 bg-gradient-to-b from-transparent to-white" />
           </div>
 
-          <motion.div style={{ opacity, scale }} className="container relative z-10 px-6 text-center">
+          <motion.div style={{ opacity, y }} className="container relative z-10 px-6 text-center">
             <motion.div
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
             >
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-primary/20 bg-primary/5 text-primary text-xs font-mono mb-8 tracking-widest uppercase">
-                <Sparkles className="w-3 h-3" /> System Architecture v2.0
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-slate-200 bg-slate-50 text-slate-500 text-[10px] font-mono mb-8 tracking-[0.2em] uppercase">
+                <Activity className="w-3 h-3 text-primary" /> Operational Intelligence
               </div>
-              <h1 className="text-6xl md:text-8xl font-bold tracking-tighter mb-8 leading-[0.9]">
-                ENGINEERING <br />
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-blue-400 to-emerald-400">
-                  AUTONOMY
-                </span>
+              <h1 className="text-5xl md:text-8xl font-bold tracking-tight mb-8">
+                The Future of <br />
+                <span className="text-primary italic">Scalability.</span>
               </h1>
-              <p className="text-lg md:text-xl text-slate-400 max-w-2xl mx-auto font-light leading-relaxed">
-                Scalgent builds high-fidelity AI nervous systems for modern enterprises. We don't just automate; we
-                evolve your operations.
+              <p className="text-lg md:text-xl text-slate-500 max-w-2xl mx-auto font-light leading-relaxed">
+                We engineer autonomous workflows that allow businesses to outpace their competition through
+                high-fidelity AI systems.
               </p>
             </motion.div>
           </motion.div>
-
-          <div className="absolute bottom-12 left-1/2 -translate-x-1/2 flex flex-col items-center gap-4">
-            <span className="text-[10px] font-mono uppercase tracking-[0.3em] text-slate-500">Scroll to Explore</span>
-            <motion.div
-              animate={{ y: [0, 10, 0] }}
-              transition={{ repeat: Infinity, duration: 2 }}
-              className="w-px h-12 bg-gradient-to-b from-primary to-transparent"
-            />
-          </div>
         </section>
 
-        {/* --- THE CORE: NEUMORPHIC GRID --- */}
-        <section className="py-32 container px-6">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            <div className="lg:col-span-5">
-              <h2 className="text-4xl md:text-5xl font-bold mb-6 tracking-tight">
-                The Bottleneck <br />
-                <span className="text-slate-500">Ends Here.</span>
+        {/* --- STRATEGY: BORDERS & DATA --- */}
+        <section className="py-24 border-y border-slate-100 bg-slate-50/50">
+          <div className="container px-6 grid grid-cols-1 lg:grid-cols-3 gap-12">
+            <div className="lg:col-span-1">
+              <span className="text-primary font-mono text-xs font-bold tracking-widest uppercase mb-4 block">
+                01 / Objective
+              </span>
+              <h2 className="text-4xl font-bold tracking-tight mb-6">
+                Our Core <br />
+                Philosophy.
               </h2>
-              <p className="text-slate-400 mb-8 leading-relaxed">
-                Legacy systems are the "silent killer" of growth. We replace friction with flow using cross-platform
-                neural integration and automated SOPs.
+              <p className="text-slate-500 leading-relaxed">
+                Most agencies focus on tools. We focus on <strong>Architecture</strong>. We bridge the gap between
+                manual chaos and systematic growth.
               </p>
-              <div className="space-y-4">
-                {[
-                  { icon: Cpu, text: "AI-First Logic Engines" },
-                  { icon: Globe, text: "Global Scale Architecture" },
-                  { icon: ShieldCheck, text: "100% Data Sovereignty" },
-                ].map((item, i) => (
-                  <div key={i} className="flex items-center gap-3 text-sm font-mono text-slate-300">
-                    <item.icon className="w-4 h-4 text-primary" />
-                    {item.text}
-                  </div>
-                ))}
-              </div>
             </div>
 
-            <div className="lg:col-span-7 grid grid-cols-1 md:grid-cols-2 gap-4">
-              <motion.div
-                whileHover={{ y: -5 }}
-                className="p-8 rounded-3xl bg-slate-900/50 border border-slate-800 backdrop-blur-md relative overflow-hidden group"
-              >
-                <div className="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
-                  <Lightbulb size={80} />
+            <div className="lg:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-px bg-slate-200 border border-slate-200 rounded-3xl overflow-hidden shadow-sm">
+              {[
+                {
+                  title: "The Friction",
+                  desc: "Manual tasks drain 40% of executive time, creating invisible growth ceilings.",
+                  icon: Lightbulb,
+                  color: "text-orange-500",
+                },
+                {
+                  title: "The Solution",
+                  desc: "Automated neural pathways that handle marketing, ops, and data sync 24/7.",
+                  icon: Zap,
+                  color: "text-primary",
+                },
+                {
+                  title: "The Mission",
+                  desc: "Empowering operators with high-leverage systems for sustainable success.",
+                  icon: Target,
+                  color: "text-blue-500",
+                },
+                {
+                  title: "The Vision",
+                  desc: "A world where human talent is reserved for creative strategy, not data entry.",
+                  icon: Globe,
+                  color: "text-emerald-500",
+                },
+              ].map((item, i) => (
+                <div key={i} className="bg-white p-10 hover:bg-slate-50 transition-colors group">
+                  <item.icon className={`w-6 h-6 ${item.color} mb-6 transition-transform group-hover:scale-110`} />
+                  <h3 className="text-xl font-bold mb-3">{item.title}</h3>
+                  <p className="text-sm text-slate-500 leading-relaxed">{item.desc}</p>
                 </div>
-                <h3 className="text-xl font-bold mb-4 flex items-center gap-2">
-                  <span className="w-8 h-[1px] bg-red-500" /> Friction
-                </h3>
-                <p className="text-sm text-slate-400">
-                  Manual digital marketing and fragmented SOPs lead to 40% efficiency leaks in traditional models.
-                </p>
-              </motion.div>
-
-              <motion.div
-                whileHover={{ y: -5 }}
-                className="p-8 rounded-3xl bg-primary/5 border border-primary/20 backdrop-blur-md relative overflow-hidden group"
-              >
-                <div className="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity text-primary">
-                  <Zap size={80} />
-                </div>
-                <h3 className="text-xl font-bold mb-4 flex items-center gap-2 text-primary">
-                  <span className="w-8 h-[1px] bg-primary" /> Velocity
-                </h3>
-                <p className="text-sm text-slate-300">
-                  Scalgent closes the gap. Our systems eliminate repetitive tasks, allowing your core talent to focus on
-                  high-leverage growth.
-                </p>
-              </motion.div>
+              ))}
             </div>
           </div>
         </section>
 
-        {/* --- THE TEAM: BENTO GRID --- */}
-        <section className="py-32 bg-[#050a18]">
+        {/* --- TEAM: B&W MINIMALISM --- */}
+        <section className="py-32">
           <div className="container px-6">
-            <div className="mb-20">
-              <h2 className="text-3xl font-mono text-primary mb-4 tracking-tighter">// THE_OPERATORS</h2>
-              <p className="text-5xl font-bold tracking-tight">
-                Built by Engineers. <br />
-                Led by Visionaries.
+            <div className="flex flex-col md:flex-row justify-between items-end mb-20 gap-8">
+              <div className="max-w-xl">
+                <span className="text-primary font-mono text-xs font-bold tracking-widest uppercase mb-4 block">
+                  02 / Human Capital
+                </span>
+                <h2 className="text-5xl font-bold tracking-tight">The Operators.</h2>
+              </div>
+              <p className="text-slate-400 font-mono text-xs uppercase tracking-widest border-b border-slate-200 pb-2">
+                Total Personnel: [ 07 ]
               </p>
             </div>
 
-            <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-3">
+            <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-4">
               {team.map((member, i) => (
                 <motion.div
                   key={member.name}
-                  initial={{ opacity: 0, scale: 0.9 }}
-                  whileInView={{ opacity: 1, scale: 1 }}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: i * 0.05 }}
                   onClick={() => setSelectedMember(member)}
-                  className="relative aspect-[3/4] group cursor-pointer overflow-hidden rounded-2xl bg-slate-900"
+                  className="group cursor-pointer"
                 >
-                  <img
-                    src={member.image}
-                    alt={member.name}
-                    className="absolute inset-0 w-full h-full object-cover grayscale transition-all duration-500 group-hover:grayscale-0 group-hover:scale-110 opacity-60 group-hover:opacity-100"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent" />
-                  <div className="absolute bottom-0 left-0 p-4 translate-y-2 group-hover:translate-y-0 transition-transform">
-                    <p className="text-[10px] font-mono text-primary uppercase mb-1">{member.role.split(" ")[0]}</p>
-                    <p className="text-xs font-bold leading-none">{member.name}</p>
+                  <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-slate-100 border border-slate-100">
+                    <img
+                      src={member.image}
+                      alt={member.name}
+                      className="absolute inset-0 w-full h-full object-cover grayscale transition-all duration-700 group-hover:grayscale-0 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-white via-white/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                    <div className="absolute inset-x-0 bottom-0 p-4 translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300">
+                      <p className="text-[10px] font-bold text-primary uppercase tracking-tighter truncate">
+                        {member.role}
+                      </p>
+                    </div>
+                  </div>
+                  <div className="mt-4">
+                    <p className="text-xs font-bold tracking-tight group-hover:text-primary transition-colors">
+                      {member.name.split(" ")[0]}{" "}
+                      <span className="text-slate-300 font-light">/ {member.name.split(" ")[1]}</span>
+                    </p>
                   </div>
                 </motion.div>
               ))}
@@ -239,40 +232,45 @@ const About = () => {
           </div>
         </section>
 
-        {/* --- CTA: HIGH TECH TERMINAL --- */}
-        <section className="py-32 relative">
+        {/* --- DIFFERENTIATORS: BORDERLESS MINIMALISM --- */}
+        <section className="py-32 bg-slate-900 text-white">
           <div className="container px-6">
-            <div className="max-w-5xl mx-auto rounded-[2rem] bg-gradient-to-br from-slate-900 to-black border border-slate-800 p-12 md:p-20 relative overflow-hidden text-center">
-              <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-primary to-transparent opacity-50" />
-
-              <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
-                <Handshake className="w-12 h-12 text-primary mx-auto mb-8 opacity-50" />
-                <h2 className="text-4xl md:text-6xl font-bold mb-6 tracking-tight">
-                  Ready to <span className="italic font-light">Synthesize?</span>
-                </h2>
-                <p className="text-slate-400 text-lg mb-10 max-w-xl mx-auto">
-                  Deploy a custom AI workforce today. No overhead, no technical debt, just pure operational power.
-                </p>
-
-                <div className="flex flex-col md:flex-row items-center justify-center gap-6">
-                  <motion.button
-                    onClick={() => setIsCalendlyOpen(true)}
-                    whileHover={{ scale: 1.05 }}
-                    whileTap={{ scale: 0.95 }}
-                    className="px-8 py-4 bg-primary text-black font-bold rounded-full flex items-center gap-2 group shadow-[0_0_20px_rgba(59,130,246,0.3)]"
-                  >
-                    INITIALIZE GROWTH
-                    <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-                  </motion.button>
-                  <div className="flex gap-6">
-                    {["24/7 Support", "Custom APIs", "Zero Latency"].map((label) => (
-                      <span key={label} className="text-[10px] font-mono text-slate-500 uppercase tracking-widest">
-                        {label}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </motion.div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-16">
+              {[
+                {
+                  icon: Cpu,
+                  label: "01",
+                  title: "Goal-Focused Architecture",
+                  desc: "Systems built for your specific KPIs, not generic automation templates.",
+                },
+                {
+                  icon: Layers,
+                  label: "02",
+                  title: "Strategy + Execution",
+                  desc: "We are both the architects and the builders. Zero hand-off friction.",
+                },
+                {
+                  icon: ShieldCheck,
+                  label: "03",
+                  title: "Scale-Ready IP",
+                  desc: "You own every line of logic and every workflow we deploy. No lock-in.",
+                },
+              ].map((item, i) => (
+                <motion.div
+                  key={i}
+                  initial={{ opacity: 0 }}
+                  whileInView={{ opacity: 1 }}
+                  viewport={{ once: true }}
+                  className="relative group"
+                >
+                  <span className="text-[60px] font-bold text-white/5 absolute -top-10 -left-4 pointer-events-none group-hover:text-primary/10 transition-colors">
+                    {item.label}
+                  </span>
+                  <item.icon className="w-8 h-8 text-primary mb-8" />
+                  <h3 className="text-2xl font-bold mb-4">{item.title}</h3>
+                  <p className="text-slate-400 font-light leading-relaxed">{item.desc}</p>
+                </motion.div>
+              ))}
             </div>
           </div>
         </section>
@@ -280,36 +278,31 @@ const About = () => {
         <Footer />
       </main>
 
-      {/* --- MODAL: GLASSMORPHISM --- */}
+      {/* --- DIALOG: MINIMALIST LIGHT --- */}
       <AnimatePresence>
         {selectedMember && (
           <Dialog open={!!selectedMember} onOpenChange={() => setSelectedMember(null)}>
-            <DialogContent className="sm:max-w-[600px] p-0 bg-transparent border-none overflow-hidden">
-              <motion.div
-                initial={{ opacity: 0, scale: 0.9, y: 20 }}
-                animate={{ opacity: 1, scale: 1, y: 0 }}
-                className="bg-slate-900/80 backdrop-blur-2xl border border-white/10 rounded-3xl p-8 flex flex-col md:flex-row gap-8 items-center md:items-start"
-              >
-                <img src={selectedMember.image} className="w-32 h-32 rounded-2xl object-cover ring-4 ring-primary/20" />
-                <div>
-                  <h3 className="text-3xl font-bold mb-1">{selectedMember.name}</h3>
-                  <p className="text-primary font-mono text-sm mb-6 uppercase tracking-tighter">
-                    {selectedMember.role}
-                  </p>
-                  <p className="text-slate-300 leading-relaxed font-light">{selectedMember.description}</p>
-                  <div className="mt-8 flex gap-4">
-                    <div className="w-8 h-8 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-primary/20 cursor-pointer transition-colors">
-                      <Globe className="w-4 h-4" />
-                    </div>
+            <DialogContent className="sm:max-w-[500px] p-0 border-none bg-white rounded-[2rem] overflow-hidden shadow-2xl">
+              <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="p-10">
+                <div className="flex items-center gap-6 mb-8">
+                  <img src={selectedMember.image} className="w-24 h-24 rounded-2xl object-cover grayscale" />
+                  <div>
+                    <h3 className="text-2xl font-bold">{selectedMember.name}</h3>
+                    <p className="text-primary font-mono text-xs uppercase tracking-widest">{selectedMember.role}</p>
                   </div>
                 </div>
+                <p className="text-slate-500 leading-relaxed font-light italic">"{selectedMember.description}"</p>
+                <button
+                  onClick={() => setSelectedMember(null)}
+                  className="mt-8 text-xs font-bold tracking-widest uppercase flex items-center gap-2 text-slate-400 hover:text-primary transition-colors"
+                >
+                  Close Profile <ArrowRight className="w-3 h-3" />
+                </button>
               </motion.div>
             </DialogContent>
           </Dialog>
         )}
       </AnimatePresence>
-
-      <CalendlyModal isOpen={isCalendlyOpen} onClose={() => setIsCalendlyOpen(false)} />
     </div>
   );
 };
