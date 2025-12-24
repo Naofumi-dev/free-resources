@@ -34,8 +34,9 @@ const ValueFraming = () => {
             {/* Left Card */}
             <motion.div
               className="relative"
-              initial={{ opacity: 0, x: -40 }}
-              whileInView={{ opacity: 1, x: 0 }}
+              initial={{ opacity: 0, x: -40, rotate: 0 }}
+              whileInView={{ opacity: 1, x: 0, rotate: -2 }}
+              whileHover={{ rotate: 0, scale: 1.02 }}
               viewport={{ once: true, amount: 0.3 }}
               transition={{ duration: 0.6, ease: "easeOut" }}
             >
@@ -78,8 +79,9 @@ const ValueFraming = () => {
             {/* Right Card */}
             <motion.div
               className="relative"
-              initial={{ opacity: 0, x: 40 }}
-              whileInView={{ opacity: 1, x: 0 }}
+              initial={{ opacity: 0, x: 40, rotate: 0 }}
+              whileInView={{ opacity: 1, x: 0, rotate: 2 }}
+              whileHover={{ rotate: 0, scale: 1.02 }}
               viewport={{ once: true, amount: 0.3 }}
               transition={{ duration: 0.6, ease: "easeOut", delay: 0.15 }}
             >
