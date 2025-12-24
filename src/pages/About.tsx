@@ -31,11 +31,7 @@ const AnimatedIllustration = ({ type }: { type: "mission" | "vision" | "problem"
       <div className="absolute inset-0 opacity-10">
         <div
           className="absolute inset-0"
-          style={{
-            backgroundImage: "radial-gradient(#3b82f6 1px, transparent 1px)",
-            size: "20px 20px",
-            backgroundSize: "20px 20px",
-          }}
+          style={{ backgroundImage: "radial-gradient(#3b82f6 1px, transparent 1px)", backgroundSize: "20px 20px" }}
         />
       </div>
       {type === "mission" && (
@@ -64,16 +60,22 @@ const AnimatedIllustration = ({ type }: { type: "mission" | "vision" | "problem"
         </motion.div>
       )}
       {type === "problem" && (
-        <div className="flex gap-2">
-          {[1, 2, 3].map((i) => (
+        <div className="flex items-center justify-center gap-3">
+          <motion.div
+            animate={{ x: [-5, 5, -5] }}
+            transition={{ repeat: Infinity, duration: 2 }}
+            className="p-4 bg-white border border-slate-200 rounded-lg shadow-sm"
+          >
+            <Layers className="w-8 h-8 text-slate-300" />
+          </motion.div>
+          <div className="w-12 h-[1px] bg-slate-200 relative">
             <motion.div
-              key={i}
-              animate={{ height: [20, 40, 20] }}
-              transition={{ duration: 1, delay: i * 0.2, repeat: Infinity }}
-              className="w-2 bg-slate-300 rounded-full"
+              animate={{ left: ["0%", "100%", "0%"] }}
+              transition={{ repeat: Infinity, duration: 3 }}
+              className="absolute -top-1 w-2 h-2 rounded-full bg-red-400"
             />
-          ))}
-          <Lightbulb className="w-10 h-10 text-slate-400 mx-2" />
+          </div>
+          <Lightbulb className="w-10 h-10 text-slate-400" />
         </div>
       )}
       {type === "solution" && (
@@ -84,7 +86,12 @@ const AnimatedIllustration = ({ type }: { type: "mission" | "vision" | "problem"
           }}
           transition={{ duration: 2, repeat: Infinity }}
         >
-          <Zap className="w-16 h-16 text-primary fill-primary/10" />
+          <div className="flex items-center gap-4">
+            <Cpu className="w-12 h-12 text-primary" />
+            <motion.div animate={{ opacity: [0.2, 1, 0.2] }} transition={{ repeat: Infinity, duration: 1.5 }}>
+              <Zap className="w-10 h-10 text-primary fill-primary/10" />
+            </motion.div>
+          </div>
         </motion.div>
       )}
     </div>
@@ -104,87 +111,81 @@ const About = () => {
           <BackgroundBeams className="opacity-20" />
           <motion.div {...fadeInUp} className="text-center z-10">
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-slate-200 bg-slate-50 text-slate-500 text-[10px] font-mono mb-8 tracking-[0.2em] uppercase">
-              <Activity className="w-3 h-3 text-primary animate-pulse" /> Scalgent OS v2
+              <Activity className="w-3 h-3 text-primary animate-pulse" /> Scalgent Intel v2.0
             </div>
             <h1 className="text-6xl md:text-9xl font-bold tracking-tighter mb-8 leading-[0.85]">
               CRAFTING <br /> <span className="text-primary">AUTONOMY.</span>
             </h1>
-            <p className="text-lg text-slate-500 max-w-xl mx-auto font-light">
-              We engineer high-fidelity systems that transform manual friction into scalable operational velocity.
+            <p className="text-lg text-slate-500 max-w-xl mx-auto font-light leading-relaxed">
+              We build the architectural nervous systems for the next generation of industry leaders.
             </p>
           </motion.div>
         </section>
 
         {/* --- MISSION & VISION: EMPHASIS SECTION --- */}
-        <section className="py-32 bg-slate-50 border-y border-slate-100">
+        <section className="py-32 bg-white">
           <div className="container px-6">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-16">
-              <motion.div {...fadeInUp} className="group">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-20">
+              <motion.div {...fadeInUp} className="flex flex-col">
                 <AnimatedIllustration type="mission" />
-                <span className="text-primary font-mono text-xs font-bold tracking-widest uppercase mb-4 block">
-                  Our Purpose
-                </span>
-                <h2 className="text-4xl font-bold mb-6 tracking-tight">The Mission.</h2>
-                <p className="text-xl text-slate-500 font-light leading-relaxed">
-                  To partner with businesses to strengthen their operations by solving real problems, building practical
-                  systems, and enabling teams to scale confidently and succeed sustainably.
-                </p>
+                <div className="pl-4 border-l-2 border-primary/20">
+                  <span className="text-primary font-mono text-[10px] font-bold tracking-widest uppercase mb-4 block">
+                    The Mission
+                  </span>
+                  <h2 className="text-4xl font-bold mb-6 tracking-tight">Purpose-Built Growth.</h2>
+                  <p className="text-xl text-slate-500 font-light leading-relaxed">
+                    Scalgent partners with businesses to strengthen their operations by solving real problems, building
+                    practical systems, and enabling teams to scale confidently and succeed sustainably.
+                  </p>
+                </div>
               </motion.div>
 
-              <motion.div {...fadeInUp} transition={{ delay: 0.2 }} className="group">
+              <motion.div {...fadeInUp} transition={{ delay: 0.2 }} className="flex flex-col">
                 <AnimatedIllustration type="vision" />
-                <span className="text-primary font-mono text-xs font-bold tracking-widest uppercase mb-4 block">
-                  The North Star
-                </span>
-                <h2 className="text-4xl font-bold mb-6 tracking-tight">The Vision.</h2>
-                <p className="text-xl text-slate-500 font-light leading-relaxed">
-                  A world where businesses thrive through strong, well-supported operations — empowered by clear systems
-                  that enable growth, resilience, and long-term success.
-                </p>
+                <div className="pl-4 border-l-2 border-primary/20">
+                  <span className="text-primary font-mono text-[10px] font-bold tracking-widest uppercase mb-4 block">
+                    The Vision
+                  </span>
+                  <h2 className="text-4xl font-bold mb-6 tracking-tight">Systemic Resilience.</h2>
+                  <p className="text-xl text-slate-500 font-light leading-relaxed">
+                    A world where businesses thrive through strong, well-supported operations — empowered by clear
+                    systems that enable growth, resilience, and long-term success.
+                  </p>
+                </div>
               </motion.div>
             </div>
           </div>
         </section>
 
-        {/* --- CORE PHILOSOPHY: PROBLEM/SOLUTION --- */}
-        <section className="py-32">
+        {/* --- OUR CORE PHILOSOPHY: PROBLEM & SOLUTION --- */}
+        <section className="py-32 bg-slate-50 border-y border-slate-100">
           <div className="container px-6">
-            <motion.div {...fadeInUp} className="max-w-3xl mb-20">
+            <motion.div {...fadeInUp} className="text-center max-w-2xl mx-auto mb-20">
               <span className="text-slate-400 font-mono text-xs font-bold tracking-widest uppercase mb-4 block">
-                01 / Methodology
+                Core Philosophy
               </span>
-              <h2 className="text-5xl font-bold tracking-tight">
-                Architecture over <br />
-                Tools.
-              </h2>
+              <h2 className="text-5xl font-bold tracking-tight">The Problem We Solve.</h2>
             </motion.div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-              <motion.div
-                {...fadeInUp}
-                className="p-12 rounded-[2.5rem] bg-white border border-slate-100 shadow-sm relative overflow-hidden group"
-              >
-                <div className="relative z-10">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-12 max-w-5xl mx-auto">
+              <motion.div {...fadeInUp} className="group">
+                <div className="bg-white p-10 rounded-[2rem] border border-slate-200 h-full hover:shadow-xl hover:shadow-slate-200/50 transition-all duration-500">
                   <AnimatedIllustration type="problem" />
-                  <h3 className="text-2xl font-bold mb-4 text-slate-400">The Friction</h3>
-                  <p className="text-slate-500 leading-relaxed">
-                    Most businesses run digital marketing and SOPs manually. This wastes time, adds stress, and creates
-                    a ceiling for revenue while competitors move faster.
+                  <h3 className="text-2xl font-bold mb-4 text-slate-800">The Modern Bottleneck</h3>
+                  <p className="text-slate-500 leading-relaxed font-light">
+                    Traditional businesses run their digital marketing and SOPs through manual, high-friction labor.
+                    This creates operational stress and revenue plateaus that AI-ready competitors bypass daily.
                   </p>
                 </div>
               </motion.div>
 
-              <motion.div
-                {...fadeInUp}
-                transition={{ delay: 0.2 }}
-                className="p-12 rounded-[2.5rem] bg-slate-900 text-white shadow-2xl relative overflow-hidden group"
-              >
-                <div className="relative z-10">
+              <motion.div {...fadeInUp} transition={{ delay: 0.2 }} className="group">
+                <div className="bg-slate-900 p-10 rounded-[2rem] border border-slate-800 h-full text-white hover:shadow-2xl hover:shadow-primary/10 transition-all duration-500">
                   <AnimatedIllustration type="solution" />
-                  <h3 className="text-2xl font-bold mb-4 text-primary">The Scalgent Gap</h3>
-                  <p className="text-slate-400 leading-relaxed">
-                    We design AI-powered marketing systems and automated SOPs that remove repetitive tasks. No more
-                    bottlenecks, just seamless growth pipelines.
+                  <h3 className="text-2xl font-bold mb-4 text-primary">The Scalgent Protocol</h3>
+                  <p className="text-slate-400 leading-relaxed font-light">
+                    We engineer AI-powered marketing systems and automated SOPs that replace manual repetition with
+                    autonomous intelligence. We don't just add tools; we change how you scale.
                   </p>
                 </div>
               </motion.div>
@@ -193,11 +194,15 @@ const About = () => {
         </section>
 
         {/* --- TEAM: OPERATOR GRID --- */}
-        <section className="py-32 bg-white">
+        <section className="py-32">
           <div className="container px-6">
             <motion.div {...fadeInUp} className="flex justify-between items-end mb-16">
-              <h2 className="text-5xl font-bold tracking-tight">Operators.</h2>
-              <span className="font-mono text-[10px] text-slate-400 uppercase tracking-widest">Active_Members: 07</span>
+              <div>
+                <span className="text-primary font-mono text-[10px] font-bold tracking-widest uppercase mb-2 block">
+                  Personnel
+                </span>
+                <h2 className="text-5xl font-bold tracking-tight">The Operators.</h2>
+              </div>
             </motion.div>
 
             <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-4">
@@ -252,51 +257,49 @@ const About = () => {
                   onClick={() => setSelectedMember(member)}
                   className="group cursor-pointer"
                 >
-                  <div className="relative aspect-[3/4] overflow-hidden rounded-2xl bg-slate-100 grayscale hover:grayscale-0 transition-all duration-700">
+                  <div className="relative aspect-[3/4] overflow-hidden rounded-2xl bg-slate-100 grayscale hover:grayscale-0 transition-all duration-700 border border-slate-100">
                     <img
                       src={member.img}
                       alt={member.name}
                       className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
-                    <div className="absolute bottom-3 left-3 right-3 text-white opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all">
-                      <p className="text-[10px] font-mono text-primary font-bold uppercase">{member.role}</p>
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+                    <div className="absolute bottom-3 left-3 text-white opacity-0 group-hover:opacity-100 transition-all">
+                      <p className="text-[9px] font-mono text-primary font-bold uppercase">{member.role}</p>
                     </div>
                   </div>
-                  <p className="mt-3 text-xs font-bold">
-                    {member.name.split(" ")[0]} <span className="text-slate-300">/ {member.name.split(" ")[1]}</span>
-                  </p>
+                  <p className="mt-3 text-[11px] font-bold uppercase tracking-tight">{member.name}</p>
                 </motion.div>
               ))}
             </div>
           </div>
         </section>
 
-        {/* --- DIFFERENTIATORS --- */}
-        <section className="py-32 border-t border-slate-100">
+        {/* --- EDGE SECTION --- */}
+        <section className="py-32 bg-slate-50">
           <div className="container px-6">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-16">
               {[
                 {
                   icon: Cpu,
-                  title: "Architecture First",
-                  desc: "We don't just plan—we build scale-ready systems designed to grow with you.",
+                  title: "Scale-Ready IP",
+                  desc: "You own every line of logic and every workflow we deploy. No lock-in.",
                 },
                 {
                   icon: Layers,
-                  title: "Complete Ownership",
-                  desc: "You own every system, every line of logic, and every process we build.",
+                  title: "Full Execution",
+                  desc: "We are both the architects and the builders. Zero hand-off friction.",
                 },
                 {
                   icon: ShieldCheck,
-                  title: "Continuous Optimization",
+                  title: "Endless Optimization",
                   desc: "Optimization never ends. We refine until the system is bulletproof.",
                 },
               ].map((item, i) => (
                 <motion.div key={i} {...fadeInUp} transition={{ delay: i * 0.2 }}>
                   <item.icon className="w-8 h-8 text-primary mb-6" />
                   <h3 className="text-xl font-bold mb-4">{item.title}</h3>
-                  <p className="text-slate-500 text-sm leading-relaxed">{item.desc}</p>
+                  <p className="text-slate-500 text-sm leading-relaxed font-light">{item.desc}</p>
                 </motion.div>
               ))}
             </div>
@@ -317,6 +320,12 @@ const About = () => {
                   {selectedMember.role}
                 </p>
                 <p className="text-slate-500 font-light leading-relaxed">{selectedMember.bio}</p>
+                <button
+                  onClick={() => setSelectedMember(null)}
+                  className="mt-8 text-[10px] font-bold uppercase tracking-widest text-slate-300 hover:text-primary transition-colors"
+                >
+                  Close Profile
+                </button>
               </div>
             </DialogContent>
           </Dialog>
