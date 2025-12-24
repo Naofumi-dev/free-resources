@@ -121,10 +121,10 @@ const About = () => {
           <BackgroundBeams className="opacity-20" />
           <motion.div {...fadeInUp} className="text-center z-10">
             <h1 className="text-6xl md:text-[120px] font-bold tracking-tighter leading-[0.8] mb-8">
-              SCAL<span className="text-primary italic">GENT</span>
+              SCAL<span className="gradient-hero-text">GENT</span>
             </h1>
             <p className="text-sm md:text-base font-mono uppercase tracking-[0.4em] text-slate-400">
-              Architecting Autonomy for Modern Enterprise
+              Scaling made simple.
             </p>
           </motion.div>
         </section>
@@ -134,9 +134,7 @@ const About = () => {
           <div className="container px-6">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
               <motion.div {...fadeInUp}>
-                <span className="text-primary font-mono text-xs font-bold tracking-widest uppercase mb-6 block">
-                  01 // The Mission
-                </span>
+                <span className="text-sm font-medium tracking-widest text-primary uppercase">01 // The Mission</span>
                 <h2 className="text-4xl md:text-6xl font-bold tracking-tight mb-8">
                   Purpose-Built <br />
                   Growth.
