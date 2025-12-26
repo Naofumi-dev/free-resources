@@ -1,8 +1,9 @@
 import { useState, useEffect, useRef } from "react";
-import { ArrowUp, Sparkles, Zap, Settings, Users, BarChart3, Mail, Home } from "lucide-react";
+import { ArrowUp, Sparkles, Zap, Settings, Users, BarChart3, Mail, Home, Rocket } from "lucide-react";
 import Navigation from "@/components/Navigation";
 import Hero from "@/components/Hero";
 import ValueFraming from "@/components/ValueFraming";
+import FastMethodology from "@/components/sections/home/FastMethodology";
 import Services from "@/components/Services";
 import Process from "@/components/Process";
 import Audience from "@/components/Audience";
@@ -13,6 +14,7 @@ import logoIcon from "@/assets/logo-icon.png";
 const sideNavItems = [
   { id: "hero", icon: Home, label: "Home" },
   { id: "value", icon: Sparkles, label: "Value" },
+  { id: "methodology", icon: Rocket, label: "Methodology" },
   { id: "services", icon: Zap, label: "Services" },
   { id: "process", icon: Settings, label: "Process" },
   { id: "audience", icon: Users, label: "Audience" },
@@ -124,6 +126,10 @@ const Index = () => {
           <Services />
         </section>
       </div>
+
+      <section id="methodology">
+        <FastMethodology />
+      </section>
       <section id="process" className="">
         <Process />
       </section>
