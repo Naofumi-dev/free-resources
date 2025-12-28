@@ -1,14 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { ArrowUp, Sparkles, Zap, Settings, Users, BarChart3, Mail, Home, Rocket } from "lucide-react";
-import Navigation from "@/components/Navigation";
-import Hero from "@/components/Hero";
-import ValueFraming from "@/components/ValueFraming";
-import FastMethodology from "@/components/sections/home/FastMethodology";
-import Services from "@/components/Services";
-import Process from "@/components/Process";
-import Audience from "@/components/Audience";
-import ClientSuccess from "@/components/ClientSuccess";
-import Footer from "@/components/Footer";
+import { Navigation, Footer } from "@/components/shared";
+import { Hero, ValueFraming, FastMethodology, Services, Process, Audience, ClientSuccess } from "@/components/sections/home";
 import logoIcon from "@/assets/logo-icon.png";
 
 const sideNavItems = [
