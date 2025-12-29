@@ -1,5 +1,4 @@
-import Navigation from "@/components/Navigation";
-import Footer from "@/components/Footer";
+import { Navigation, Footer } from "@/components/shared";
 import { TrendingUp, Clock, DollarSign } from "lucide-react";
 
 const caseStudies = [
