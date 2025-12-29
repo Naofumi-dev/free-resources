@@ -1,8 +1,6 @@
 import { useState } from "react";
-import Navigation from "@/components/Navigation";
-import Footer from "@/components/Footer";
+import { Navigation, Footer, CalendlyModal } from "@/components/shared";
 import ServiceModal from "@/components/ServiceModal";
-import CalendlyModal from "@/components/CalendlyModal";
 import {
   ServicesHero,
   ServicesGrid,
