@@ -114,14 +114,14 @@ const Index = () => {
         <div className="lg:sticky lg:top-0 lg:z-0" id="value">
           <ValueFraming />
         </div>
-        {/* Services overlaps Value */}
-        <section id="services" className="relative lg:z-10">
-          <Services />
+        {/* Methodology overlaps Value - the highlight section */}
+        <section id="methodology" className="relative lg:z-10">
+          <FastMethodology />
         </section>
       </div>
 
-      <section id="methodology">
-        <FastMethodology />
+      <section id="services">
+        <Services />
       </section>
       <section id="process" className="">
         <Process />
