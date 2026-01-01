@@ -28,18 +28,63 @@ const methodologySteps = [
   },
 ];
 
-// Compact animated circuit illustration
-const CircuitIllustration = ({ activeStep }: { activeStep: number | null }) => {
+// Floating particles background
+const FloatingParticles = () => {
+  const particles = Array.from({ length: 25 }, (_, i) => ({
+    id: i,
+    size: Math.random() * 3 + 1,
+    x: Math.random() * 100,
+    y: Math.random() * 100,
+    duration: Math.random() * 15 + 10,
+    delay: Math.random() * 5,
+  }));
+
   return (
-    <div className="relative w-full max-w-xs mx-auto">
-      <svg viewBox="0 0 200 200" className="w-full h-auto">
+    <div className="absolute inset-0 overflow-hidden pointer-events-none">
+      {particles.map((particle) => (
+        <motion.div
+          key={particle.id}
+          className="absolute rounded-full bg-primary/15"
+          style={{
+            width: particle.size,
+            height: particle.size,
+            left: `${particle.x}%`,
+            top: `${particle.y}%`,
+          }}
+          animate={{
+            y: [0, -20, 0],
+            x: [0, Math.random() * 10 - 5, 0],
+            opacity: [0.15, 0.4, 0.15],
+          }}
+          transition={{
+            duration: particle.duration,
+            delay: particle.delay,
+            repeat: Infinity,
+            ease: "easeInOut",
+          }}
+        />
+      ))}
+    </div>
+  );
+};
+
+// Abstract flow illustration - represents continuous improvement cycle
+const FlowIllustration = ({ activeStep }: { activeStep: number | null }) => {
+  return (
+    <div className="relative w-full max-w-[280px] mx-auto">
+      <svg viewBox="0 0 280 200" className="w-full h-auto">
         <defs>
-          <linearGradient id="circuitGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+          <linearGradient id="flowGradient" x1="0%" y1="0%" x2="100%" y2="100%">
             <stop offset="0%" stopColor="hsl(var(--primary))" />
             <stop offset="100%" stopColor="hsl(var(--secondary))" />
           </linearGradient>
-          <filter id="circuitGlow">
-            <feGaussianBlur stdDeviation="2" result="blur" />
+          <linearGradient id="flowGradientFade" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stopColor="hsl(var(--primary))" stopOpacity="0.6" />
+            <stop offset="50%" stopColor="hsl(var(--secondary))" stopOpacity="0.8" />
+            <stop offset="100%" stopColor="hsl(var(--primary))" stopOpacity="0.6" />
+          </linearGradient>
+          <filter id="flowGlow">
+            <feGaussianBlur stdDeviation="3" result="blur" />
             <feMerge>
               <feMergeNode in="blur" />
               <feMergeNode in="SourceGraphic" />
@@ -47,135 +92,133 @@ const CircuitIllustration = ({ activeStep }: { activeStep: number | null }) => {
           </filter>
         </defs>
 
-        {/* Central rotating ring */}
-        <motion.circle
-          cx="100"
-          cy="100"
-          r="70"
+        {/* Background wave path */}
+        <motion.path
+          d="M 20 100 Q 70 40, 140 100 T 260 100"
           fill="none"
           stroke="hsl(var(--border))"
           strokeWidth="1"
-          strokeDasharray="4 6"
-          animate={{ rotate: 360 }}
-          transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
-          style={{ transformOrigin: "100px 100px" }}
+          strokeDasharray="4 4"
         />
 
-        {/* Animated pulse ring */}
-        <motion.circle
-          cx="100"
-          cy="100"
-          r="50"
+        {/* Animated flowing line */}
+        <motion.path
+          d="M 20 100 Q 70 40, 140 100 T 260 100"
           fill="none"
-          stroke="url(#circuitGradient)"
-          strokeWidth="1"
-          animate={{
-            r: [50, 60, 50],
-            opacity: [0.3, 0.6, 0.3],
-          }}
-          transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+          stroke="url(#flowGradient)"
+          strokeWidth="2"
+          strokeLinecap="round"
+          initial={{ pathLength: 0 }}
+          animate={{ pathLength: 1 }}
+          transition={{ duration: 2, ease: "easeInOut" }}
         />
 
-        {/* Four step nodes positioned in a square */}
-        {[0, 1, 2, 3].map((i) => {
-          const angle = (i * 90 - 45) * (Math.PI / 180);
-          const cx = 100 + Math.cos(angle) * 55;
-          const cy = 100 + Math.sin(angle) * 55;
-          const isActive = activeStep === i;
-          const letters = ["F", "A", "S", "T"];
+        {/* Data flow particles along the path */}
+        {[0, 1, 2].map((i) => (
+          <motion.circle
+            key={`flow-particle-${i}`}
+            r="4"
+            fill="hsl(var(--primary))"
+            filter="url(#flowGlow)"
+            animate={{
+              offsetDistance: ["0%", "100%"],
+              opacity: [0, 1, 1, 0],
+            }}
+            transition={{
+              duration: 3,
+              delay: i * 1,
+              repeat: Infinity,
+              ease: "easeInOut",
+            }}
+            style={{
+              offsetPath: "path('M 20 100 Q 70 40, 140 100 T 260 100')",
+            }}
+          />
+        ))}
 
+        {/* Four step nodes along the curve */}
+        {[
+          { x: 40, y: 80, letter: "F", index: 0 },
+          { x: 100, y: 55, letter: "A", index: 1 },
+          { x: 170, y: 110, letter: "S", index: 2 },
+          { x: 240, y: 85, letter: "T", index: 3 },
+        ].map((node) => {
+          const isActive = activeStep === node.index;
           return (
-            <g key={i}>
-              {/* Connection line to center */}
-              <motion.line
-                x1="100"
-                y1="100"
-                x2={cx}
-                y2={cy}
-                stroke="url(#circuitGradient)"
-                strokeWidth={isActive ? 2 : 1}
-                strokeDasharray="3 3"
-                animate={{
-                  strokeDashoffset: [0, -12],
-                  opacity: isActive ? 0.8 : 0.3,
-                }}
-                transition={{
-                  strokeDashoffset: { duration: 1, repeat: Infinity, ease: "linear" },
-                  opacity: { duration: 0.3 },
-                }}
-              />
-
-              {/* Node outer ring */}
+            <g key={node.letter}>
+              {/* Pulse ring */}
               <motion.circle
-                cx={cx}
-                cy={cy}
-                r="18"
+                cx={node.x}
+                cy={node.y}
+                r="16"
                 fill="none"
-                stroke="url(#circuitGradient)"
+                stroke="url(#flowGradient)"
                 strokeWidth="1"
                 animate={{
-                  r: isActive ? [18, 22, 18] : 18,
-                  opacity: isActive ? [0.8, 0.3, 0.8] : 0.2,
+                  r: isActive ? [16, 22, 16] : 16,
+                  opacity: isActive ? [0.6, 0.2, 0.6] : 0.2,
                 }}
                 transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
               />
 
-              {/* Node circle */}
+              {/* Node background */}
               <motion.circle
-                cx={cx}
-                cy={cy}
+                cx={node.x}
+                cy={node.y}
                 r="14"
                 fill="hsl(var(--muted))"
-                stroke="url(#circuitGradient)"
+                stroke="url(#flowGradient)"
                 strokeWidth={isActive ? 2 : 1}
-                filter={isActive ? "url(#circuitGlow)" : undefined}
-                animate={{ scale: isActive ? 1.1 : 1 }}
+                filter={isActive ? "url(#flowGlow)" : undefined}
+                animate={{ scale: isActive ? 1.15 : 1 }}
                 transition={{ duration: 0.3 }}
-                style={{ transformOrigin: `${cx}px ${cy}px` }}
+                style={{ transformOrigin: `${node.x}px ${node.y}px` }}
               />
 
-              {/* Node letter */}
+              {/* Letter */}
               <text
-                x={cx}
-                y={cy}
+                x={node.x}
+                y={node.y}
                 textAnchor="middle"
                 dominantBaseline="central"
                 className="text-xs font-bold fill-foreground"
               >
-                {letters[i]}
+                {node.letter}
               </text>
             </g>
           );
         })}
 
-        {/* Center dot */}
-        <motion.circle
-          cx="100"
-          cy="100"
-          r="6"
-          fill="url(#circuitGradient)"
-          animate={{
-            scale: [1, 1.2, 1],
-            opacity: [0.8, 1, 0.8],
-          }}
-          transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+        {/* Decorative arcs */}
+        <motion.path
+          d="M 60 140 Q 140 180, 220 140"
+          fill="none"
+          stroke="url(#flowGradientFade)"
+          strokeWidth="1"
+          strokeDasharray="6 4"
+          animate={{ strokeDashoffset: [0, -20] }}
+          transition={{ duration: 3, repeat: Infinity, ease: "linear" }}
         />
 
-        {/* Orbiting data particle */}
-        <motion.circle
-          r="3"
-          fill="hsl(var(--primary))"
-          filter="url(#circuitGlow)"
-          animate={{
-            cx: [100 + 55, 100, 100 - 55, 100, 100 + 55],
-            cy: [100, 100 - 55, 100, 100 + 55, 100],
-          }}
-          transition={{
-            duration: 4,
-            repeat: Infinity,
-            ease: "linear",
-          }}
-        />
+        {/* Small orbiting dots */}
+        {[0, 1].map((i) => (
+          <motion.circle
+            key={`orbit-${i}`}
+            r="2"
+            fill="hsl(var(--secondary))"
+            opacity={0.5}
+            animate={{
+              cx: [140 + Math.cos(i * Math.PI) * 60, 140 + Math.cos(i * Math.PI + Math.PI) * 60],
+              cy: [100 + Math.sin(i * Math.PI) * 30, 100 + Math.sin(i * Math.PI + Math.PI) * 30],
+            }}
+            transition={{
+              duration: 6 + i * 2,
+              repeat: Infinity,
+              ease: "linear",
+              repeatType: "reverse",
+            }}
+          />
+        ))}
       </svg>
     </div>
   );
@@ -222,6 +265,9 @@ const FastMethodology = () => {
           transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
         />
       </motion.div>
+
+      {/* Floating Particles */}
+      <FloatingParticles />
 
       <div className="container mx-auto px-6 relative z-10">
         <div className="max-w-7xl mx-auto">
@@ -277,7 +323,7 @@ const FastMethodology = () => {
               </motion.p>
             </motion.div>
 
-            {/* Compact Illustration */}
+            {/* Flow Illustration */}
             <motion.div
               className="hidden lg:block"
               initial={{ opacity: 0, scale: 0.9 }}
@@ -285,7 +331,7 @@ const FastMethodology = () => {
               viewport={{ once: true }}
               transition={{ duration: 0.8, delay: 0.4 }}
             >
-              <CircuitIllustration activeStep={hoveredIndex} />
+              <FlowIllustration activeStep={hoveredIndex} />
             </motion.div>
           </div>
 
