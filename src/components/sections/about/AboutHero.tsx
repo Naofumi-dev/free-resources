@@ -10,7 +10,7 @@ const fadeInUp = {
 
 const AboutHero = () => {
   return (
-    <section className="relative h-[70vh] flex items-center justify-center overflow-hidden px-6">
+    <section className="relative h-[100vh] flex items-center justify-center overflow-hidden px-6">
       <BackgroundBeams className="opacity-20" />
       <motion.div {...fadeInUp} className="text-center z-10">
         <h1 className="text-6xl md:text-[120px] font-bold tracking-tighter leading-[0.8] mb-8">
