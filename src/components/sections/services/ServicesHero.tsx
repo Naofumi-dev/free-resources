@@ -1,6 +1,6 @@
+import { BackgroundBeams } from "@/components/common";
 import { Button } from "@/components/ui/button";
 import { Check } from "lucide-react";
-import { AnimatedCurves } from "@/components/common";
 
 const heroChecklist = [
   "No obligation, no pressure",
@@ -15,21 +15,20 @@ interface ServicesHeroProps {
 
 const ServicesHero = ({ onOpenCalendly }: ServicesHeroProps) => {
   return (
-    <section className="py-20 md:py-28 bg-background relative overflow-hidden">
-      <AnimatedCurves />
+    <section className="min-h-[90vh] flex items-center justify-center bg-background relative overflow-hidden pt-20">
+      <BackgroundBeams className="opacity-40" />
       <div className="container mx-auto px-6 relative z-10">
         <div className="max-w-4xl mx-auto text-center">
           <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-6 leading-tight">
-            We build intelligent automation systems that cut operational costs by{" "}
-            <span className="gradient-text">40%</span> while scaling your revenue — without hiring more staff
+            An operational partner you can <span className="gradient-text">rely on</span> to scale.
           </h1>
           <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto mb-8">
-            Comprehensive solutions combining AI automation, web development, SEO, and digital marketing to transform
-            growing businesses into industry leaders
+            We combine AI-powered automation with deep technical expertise to solve your 
+            most complex operational challenges and build sustainable systems for growth.
           </p>
 
           <Button size="lg" className="mb-8" onClick={onOpenCalendly}>
-            Schedule Your Free Consultation
+            Schedule 30-min consultation
           </Button>
 
           <div className="grid grid-cols-2 gap-3 max-w-md mx-auto">

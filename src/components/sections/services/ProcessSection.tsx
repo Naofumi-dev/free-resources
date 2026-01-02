@@ -11,34 +11,32 @@ const processSteps: ProcessStep[] = [
   {
     icon: Phone,
     number: "01",
-    title: "Data Gathering",
-    description:
-      "We analyze your current systems, workflows, and goals to understand where automation can make the biggest impact.",
+    title: "Business Analysis",
+    description: "Review processes to identify automation opportunities with precision.",
   },
   {
     icon: FileSearch,
     number: "02",
-    title: "System Planning",
-    description: "Our team designs a comprehensive blueprint tailored to your specific needs and objectives.",
+    title: "System Design",
+    description: "Develop a strategic roadmap for optimal architecture and scalability.",
   },
   {
     icon: Settings,
     number: "03",
     title: "Development",
-    description: "We build and integrate your custom solutions with precision and attention to detail.",
+    description: "Build custom automation systems with deep technical precision.",
   },
   {
     icon: CheckCircle,
     number: "04",
-    title: "Optimization & Training",
-    description:
-      "Fine-tuning for peak performance while ensuring your team is fully equipped to manage the new systems.",
+    title: "Optimization",
+    description: "Fine-tune performance and train teams on workflows for maximum ROI.",
   },
   {
     icon: Rocket,
     number: "05",
     title: "Deployment",
-    description: "Launch with confidence and ongoing support to ensure long-term success.",
+    description: "Launch with ongoing monitoring for reliable, long-term operation.",
   },
 ];
 
