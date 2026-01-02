@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { NavLink } from "@/components/NavLink";
+import { NavLink } from "@/components/shared/NavLink";
 import { Button } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
 import logo from "@/assets/logo-new.png";

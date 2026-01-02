@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
-import WorkflowAnimation from "@/components/WorkflowAnimation";
-import CalendlyModal from "@/components/CalendlyModal";
+import WorkflowAnimation from "@/components/shared/WorkflowAnimation";
+import CalendlyModal from "@/components/shared/CalendlyModal";
 import { BackgroundBeams } from "@/components/common";
 import logoIcon from "@/assets/logo-icon.png";
 
