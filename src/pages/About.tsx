@@ -1,25 +1,25 @@
 import { Navigation, Footer } from "@/components/shared";
 import {
   AboutHero,
+  WhyScalgentSection,
   MissionSection,
   VisionSection,
-  PhilosophySection,
+  DifferentiatorsSection,
   TeamSection,
-  EdgeSection,
 } from "@/components/sections/about";
 
 const About = () => {
   return (
-    <div className="min-h-screen bg-white text-slate-900 selection:bg-primary/10 overflow-x-hidden">
+    <div className="min-h-screen bg-background text-foreground selection:bg-primary/10 overflow-x-hidden">
       <Navigation />
 
       <main>
         <AboutHero />
+        <WhyScalgentSection />
         <MissionSection />
         <VisionSection />
-        <PhilosophySection />
+        <DifferentiatorsSection />
         <TeamSection />
-        <EdgeSection />
         <Footer />
       </main>
     </div>

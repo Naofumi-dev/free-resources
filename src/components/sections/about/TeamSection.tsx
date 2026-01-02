@@ -1,6 +1,4 @@
-import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Dialog, DialogContent } from "@/components/ui/dialog";
+import { motion } from "framer-motion";
 
 import kierImage from "@/assets/team/kier-siquete.jpg";
 import robertImage from "@/assets/team/robert-cabras.jpg";
@@ -17,115 +15,113 @@ interface TeamMember {
   description: string;
 }
 
-const fadeInUp = {
-  initial: { opacity: 0, y: 60 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true },
-  transition: { duration: 1, ease: "easeOut" as const },
-};
-
 const team: TeamMember[] = [
   {
     name: "Kier Siquete",
     role: "Founder & CEO",
     image: kierImage,
-    description: "Visionary entrepreneur focusing on smarter, autonomous systems.",
+    description: "Leads Scalgent's vision of building sustainable operational partnerships.",
   },
   {
     name: "Robert Cabras",
-    role: "AI Specialist",
+    role: "Operations Specialist",
     image: robertImage,
-    description: "Transforms complex tasks into smooth automated workflows.",
+    description: "Designs systems that streamline workflows and enable teams to focus on growth.",
   },
   {
     name: "Armageddon Vivas",
-    role: "SEO & AI",
+    role: "SEO & Digital Strategy",
     image: armageddonImage,
-    description: "Builds systems that eliminate tedious work for high performance.",
+    description: "Builds visibility strategies that drive sustainable organic growth.",
   },
   {
     name: "Dawn Solomon",
-    role: "SEO & AI",
+    role: "Solutions Architect",
     image: dawnImage,
-    description: "Specializes in AI-driven strategies for WordPress and Shopify.",
+    description: "Creates tailored solutions for e-commerce and digital platforms.",
   },
   {
     name: "Arthur Kim",
-    role: "AI & GHL",
+    role: "Integration Specialist",
     image: arthurImage,
-    description: "Creates smart automations and API connections for clean scaling.",
+    description: "Connects systems and tools to create seamless operational workflows.",
   },
   {
     name: "Cholo Mercado",
-    role: "IT & AI",
+    role: "Technical Lead",
     image: choloImage,
-    description: "Expert in n8n, Make, and GoHighLevel automated architectures.",
+    description: "Oversees technical architecture and ensures reliable system performance.",
   },
   {
     name: "Jayson Ramos",
-    role: "Workflow Critic",
+    role: "Process Analyst",
     image: jaysonImage,
-    description: "Eliminates repetitive tasks to improve daily operations.",
+    description: "Identifies inefficiencies and implements improvements that save time.",
   },
 ];
 
 const TeamSection = () => {
-  const [selectedMember, setSelectedMember] = useState<TeamMember | null>(null);
-
   return (
-    <>
-      <section className="py-32 bg-slate-50">
-        <div className="container px-6">
-          <motion.div {...fadeInUp} className="flex flex-col md:flex-row justify-between items-end mb-16 gap-8">
-            <h2 className="text-5xl font-bold tracking-tight">The Operators.</h2>
-            <p className="font-mono text-[10px] text-slate-400 uppercase tracking-widest">Active_Members: 07</p>
-          </motion.div>
+    <section className="py-24 bg-muted/30">
+      <div className="container px-6">
+        <motion.div
+          initial={{ opacity: 0, y: 40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8 }}
+          className="text-center mb-16"
+        >
+          <span className="text-primary font-mono text-xs font-semibold tracking-[0.2em] uppercase mb-6 block">
+            The Team
+          </span>
+          <h2 className="text-3xl md:text-5xl font-bold tracking-tight mb-4">
+            People who care.
+          </h2>
+          <p className="text-lg text-muted-foreground font-light max-w-2xl mx-auto">
+            Experienced professionals committed to your success. We bring reliability, 
+            expertise, and a genuine investment in helping your business thrive.
+          </p>
+        </motion.div>
 
-          <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-4">
-            {team.map((member, i) => (
-              <motion.div
-                key={member.name}
-                initial={{ opacity: 0, y: 60 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 1, ease: "easeOut", delay: i * 0.1 }}
-                onClick={() => setSelectedMember(member)}
-                className="group cursor-pointer"
-              >
-                <div className="relative aspect-[3/4] overflow-hidden rounded-2xl grayscale transition-all duration-700 group-hover:grayscale-0">
+        {/* Team grid with thumbnails */}
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-7 gap-6 lg:gap-4">
+          {team.map((member, i) => (
+            <motion.div
+              key={member.name}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: i * 0.08 }}
+              className="group text-center"
+            >
+              {/* Thumbnail */}
+              <div className="relative mb-4">
+                <div className="w-16 h-16 mx-auto rounded-2xl overflow-hidden bg-muted">
                   <img
                     src={member.image}
                     alt={member.name}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                    className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
                 </div>
-                <p className="mt-4 text-[10px] font-bold uppercase tracking-widest text-slate-400 group-hover:text-primary transition-colors">
-                  {member.name.split(" ")[0]}
-                </p>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <AnimatePresence>
-        {selectedMember && (
-          <Dialog open={!!selectedMember} onOpenChange={() => setSelectedMember(null)}>
-            <DialogContent className="sm:max-w-[450px] p-0 border-none bg-white rounded-3xl overflow-hidden">
-              <div className="p-10">
-                <img src={selectedMember.image} alt={selectedMember.name} className="w-20 h-20 rounded-2xl grayscale mb-6" />
-                <h3 className="text-2xl font-bold">{selectedMember.name}</h3>
-                <p className="text-primary font-mono text-[10px] uppercase tracking-widest mb-6">
-                  {selectedMember.role}
-                </p>
-                <p className="text-slate-500 font-light leading-relaxed">{selectedMember.description}</p>
+                {/* Hover glow */}
+                <motion.div
+                  className="absolute inset-0 w-16 h-16 mx-auto rounded-2xl bg-primary/20 blur-xl opacity-0 group-hover:opacity-100 transition-opacity -z-10"
+                />
               </div>
-            </DialogContent>
-          </Dialog>
-        )}
-      </AnimatePresence>
-    </>
+
+              {/* Info */}
+              <h3 className="font-semibold text-sm text-foreground mb-0.5 group-hover:text-primary transition-colors">
+                {member.name}
+              </h3>
+              <p className="text-xs text-muted-foreground mb-2">{member.role}</p>
+              <p className="text-xs text-muted-foreground/70 leading-relaxed hidden sm:block">
+                {member.description}
+              </p>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    </section>
   );
 };
 
