@@ -1,111 +1,21 @@
-import { useEffect, useRef, useState } from "react";
-import Navigation from "@/components/Navigation";
-import Footer from "@/components/Footer";
-import { Button } from "@/components/ui/button";
-import {
-  Phone,
-  FileSearch,
-  Settings,
-  Rocket,
-  CheckCircle,
-  Quote,
-  ChevronLeft,
-  ChevronRight,
-  Check,
-} from "lucide-react";
+import { useState } from "react";
+import { Navigation, Footer, CalendlyModal } from "@/components/shared";
 import ServiceModal from "@/components/ServiceModal";
-import CalendlyModal from "@/components/CalendlyModal";
-import AnimatedCurves from "@/components/AnimatedCurves";
+import {
+  ServicesHero,
+  ServicesGrid,
+  TestimonialsSection,
+  ProcessSection,
+  TrustReliabilitySection,
+  type Service,
+} from "@/components/sections/services";
+import { Button } from "@/components/ui/button";
+import { motion } from "framer-motion";
 
-const services = [
-  {
-    title: "SEO",
-    description:
-      "We use proprietary keyword gap analysis and AI content optimization to rank your service pages in the top 3 positions within 4-6 months. Perfect for B2B service companies ready to scale organic lead generation.",
-    features: ["Technical SEO Audits", "Keyword Research", "Content Optimization", "Link Building"],
-    projects: [
-      {
-        title: "E-commerce SEO Overhaul",
-        description: "Increased organic traffic by 340% for a retail client in 6 months.",
-        image: "/placeholder.svg",
-      },
-      {
-        title: "B2B Lead Generation",
-        description: "Ranked 15 high-value keywords on page 1 for a SaaS company.",
-        image: "/placeholder.svg",
-      },
-      {
-        title: "Local SEO Campaign",
-        description: "Dominated local search results for a multi-location service business.",
-        image: "/placeholder.svg",
-      },
-      {
-        title: "Content Strategy",
-        description: "Built a content hub that generates 50K monthly organic visitors.",
-        image: "/placeholder.svg",
-      },
-    ],
-  },
-  {
-    title: "Web Development",
-    description:
-      "We build conversion-optimized websites using React/Next.js that load in under 2 seconds and convert 35% better than industry averages. Each project includes mobile-first design, SEO foundation, and 6 months of performance monitoring.",
-    features: ["Custom Websites", "Landing Pages", "E-commerce", "Web Applications"],
-    projects: [
-      {
-        title: "SaaS Platform Rebuild",
-        description: "Redesigned platform that reduced bounce rate by 45%.",
-        image: "/placeholder.svg",
-      },
-      {
-        title: "E-commerce Store",
-        description: "Built a high-converting store with 2.5x improvement in sales.",
-        image: "/placeholder.svg",
-      },
-      {
-        title: "Corporate Website",
-        description: "Modern website with CMS that increased inquiries by 80%.",
-        image: "/placeholder.svg",
-      },
-      {
-        title: "Web Application",
-        description: "Custom dashboard that streamlined client operations.",
-        image: "/placeholder.svg",
-      },
-    ],
-  },
-  {
-    title: "Digital Marketing",
-    description:
-      "Data-driven campaigns across Google Ads, Meta, and LinkedIn that generate qualified leads at 60% lower cost than traditional agencies. Real-time dashboard tracking and weekly optimization calls included.",
-    features: ["Paid Advertising", "Social Media", "Email Marketing", "Analytics & Reporting"],
-    projects: [
-      {
-        title: "Lead Gen Campaign",
-        description: "Generated 500+ qualified leads per month at $12 CPL.",
-        image: "/placeholder.svg",
-      },
-      {
-        title: "Brand Awareness",
-        description: "Increased brand recognition by 200% in target market.",
-        image: "/placeholder.svg",
-      },
-      {
-        title: "Retargeting Strategy",
-        description: "Recovered 35% of abandoned carts through smart retargeting.",
-        image: "/placeholder.svg",
-      },
-      {
-        title: "Social Media Growth",
-        description: "Grew social following by 10x with engaged audience.",
-        image: "/placeholder.svg",
-      },
-    ],
-  },
+const services: Service[] = [
   {
     title: "AI Powered Automations",
-    description:
-      "Custom AI workflows that handle repetitive tasks automatically—from lead qualification to customer onboarding to data entry. Save 15-20 hours per employee per week while eliminating human error.",
+    description: "Custom AI workflows that handle repetitive tasks automatically—from lead qualification to customer onboarding. Save 15-20 hours per employee per week while eliminating human error.",
     features: ["Workflow Automation", "AI Chatbots", "Lead Scoring", "Process Optimization"],
     projects: [
       {
@@ -118,22 +28,48 @@ const services = [
         description: "AI that qualifies leads 24/7 with 95% accuracy.",
         image: "/placeholder.svg",
       },
+    ],
+    partnershipNote: "Our automation-first approach serves as the foundation for all our operational improvements.",
+  },
+  {
+    title: "Web Development",
+    description: "High-performance, conversion-optimized websites built with React and Next.js that load in under 2 seconds and convert at least 35% better than industry averages.",
+    features: ["Custom Websites", "Landing Pages", "E-commerce", "Web Applications"],
+    projects: [
       {
-        title: "Data Entry Automation",
-        description: "Eliminated manual data entry saving 100+ hours monthly.",
+        title: "SaaS Platform Rebuild",
+        description: "Redesigned platform that reduced bounce rate by 45%.",
         image: "/placeholder.svg",
       },
       {
-        title: "Support Automation",
-        description: "AI chatbot handling 70% of support tickets autonomously.",
+        title: "Corporate Website",
+        description: "Modern website with CMS that increased inquiries by 80%.",
         image: "/placeholder.svg",
       },
     ],
+    partnershipNote: "Your website is the digital hub where your automated systems and marketing efforts converge.",
+  },
+  {
+    title: "Digital Marketing",
+    description: "Data-driven multi-channel campaigns designed to generate qualified leads at 60% lower cost than traditional agencies, with full transparency and real-time tracking.",
+    features: ["Paid Advertising", "Social Media", "Email Marketing", "Analytics & Reporting"],
+    projects: [
+      {
+        title: "Lead Gen Campaign",
+        description: "Generated 500+ qualified leads per month at $12 CPL.",
+        image: "/placeholder.svg",
+      },
+      {
+        title: "Brand Awareness",
+        description: "Increased brand recognition by 200% in target market.",
+        image: "/placeholder.svg",
+      },
+    ],
+    partnershipNote: "We align your marketing with your operations to ensure lead quality and sales efficiency.",
   },
   {
     title: "Integrated Solutions",
-    description:
-      "Connect all your tools into one unified system where data flows automatically between your CRM, marketing platform, website, and analytics. Get a single source of truth for your business metrics.",
+    description: "Unifying your technical stack to ensure data flows seamlessly between your CRM, marketing platforms, and internal tools for a single source of truth.",
     features: ["Multi-Channel Strategy", "Unified Analytics", "Cross-Platform Integration", "Holistic Optimization"],
     projects: [
       {
@@ -146,22 +82,12 @@ const services = [
         description: "Single dashboard showing all business metrics live.",
         image: "/placeholder.svg",
       },
-      {
-        title: "Marketing Automation",
-        description: "Unified marketing stack that increased efficiency by 60%.",
-        image: "/placeholder.svg",
-      },
-      {
-        title: "Data Pipeline",
-        description: "Custom data pipeline processing 1M+ records daily.",
-        image: "/placeholder.svg",
-      },
     ],
+    partnershipNote: "Integration ensures that your growth is supported by a stable and scalable technical backbone.",
   },
   {
     title: "Custom Solutions",
-    description:
-      "Unique challenges need unique solutions. We design and build bespoke automation systems, custom web applications, and specialized integrations that solve problems off-the-shelf software can't touch.",
+    description: "Bespoke automation systems and specialized software designed to solve unique operational challenges that off-the-shelf software can't address.",
     features: ["Custom Development", "Bespoke Automations", "Specialized Integrations", "Unique Workflows"],
     projects: [
       {
@@ -174,59 +100,26 @@ const services = [
         description: "Developed unique automation system saving $500K annually.",
         image: "/placeholder.svg",
       },
+    ],
+    partnershipNote: "We build the custom tools needed to maintain your competitive advantage as you scale.",
+  },
+  {
+    title: "Strategic Operations",
+    description: "Holistic operational consulting to identify bottlenecks and design long-term roadmaps for sustainable, automated business growth and maturity.",
+    features: ["Operational Audits", "Growth Roadmapping", "Efficiency Consulting", "Technology Strategy"],
+    projects: [
       {
-        title: "Custom Integration",
-        description: "Connected legacy systems with modern tools seamlessly.",
+        title: "Operational Overhaul",
+        description: "Streamlined multi-department workflows for a global firm.",
         image: "/placeholder.svg",
       },
       {
-        title: "Bespoke Application",
-        description: "Created tailored solution for unique business requirements.",
+        title: "Scale Roadmap",
+        description: "Designed 24-month automation strategy for a growth-stage SaaS.",
         image: "/placeholder.svg",
       },
     ],
-  },
-];
-
-const heroChecklist = [
-  "No obligation, no pressure",
-  "30-minute strategy session",
-  "Custom roadmap included",
-  "Same-day response",
-];
-
-const processSteps = [
-  {
-    icon: Phone,
-    number: "01",
-    title: "Data Gathering",
-    description:
-      "We analyze your current systems, workflows, and goals to understand where automation can make the biggest impact.",
-  },
-  {
-    icon: FileSearch,
-    number: "02",
-    title: "System Planning",
-    description: "Our team designs a comprehensive blueprint tailored to your specific needs and objectives.",
-  },
-  {
-    icon: Settings,
-    number: "03",
-    title: "Development",
-    description: "We build and integrate your custom solutions with precision and attention to detail.",
-  },
-  {
-    icon: CheckCircle,
-    number: "04",
-    title: "Optimization & Training",
-    description:
-      "Fine-tuning for peak performance while ensuring your team is fully equipped to manage the new systems.",
-  },
-  {
-    icon: Rocket,
-    number: "05",
-    title: "Deployment",
-    description: "Launch with confidence and ongoing support to ensure long-term success.",
+    partnershipNote: "Strategic oversight ensures that every implementation serves your long-term business goals.",
   },
 ];
 
@@ -254,284 +147,123 @@ const testimonials = [
   },
 ];
 
-// Fade in on scroll hook
-const useFadeInOnScroll = () => {
-  const ref = useRef<HTMLDivElement>(null);
-  const [isVisible, setIsVisible] = useState(false);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-        }
-      },
-      { threshold: 0.1 },
-    );
-
-    if (ref.current) {
-      observer.observe(ref.current);
-    }
-
-    return () => observer.disconnect();
-  }, []);
-
-  return { ref, isVisible };
-};
-
 const CoreServices = () => {
-  const [currentTestimonial, setCurrentTestimonial] = useState(0);
-  const [selectedService, setSelectedService] = useState<(typeof services)[0] | null>(null);
+  const [selectedService, setSelectedService] = useState<Service | null>(null);
   const [isCalendlyOpen, setIsCalendlyOpen] = useState(false);
-  const socialProofRef = useFadeInOnScroll();
-
-  const nextTestimonial = () => {
-    setCurrentTestimonial((prev) => (prev + 1) % testimonials.length);
-  };
-
-  const prevTestimonial = () => {
-    setCurrentTestimonial((prev) => (prev - 1 + testimonials.length) % testimonials.length);
-  };
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-background text-foreground selection:bg-primary/20">
       <Navigation />
 
-      {/* Hero Section */}
-      <section className="py-20 md:py-28 bg-background relative overflow-hidden">
-        <AnimatedCurves />
+      <ServicesHero onOpenCalendly={() => setIsCalendlyOpen(true)} />
+      
+      {/* Intro section with subtle gradient background */}
+      <section className="py-24 relative overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-primary/[0.02] to-transparent" />
         <div className="container mx-auto px-6 relative z-10">
-          <div className="max-w-4xl mx-auto text-center">
-            <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-6 leading-tight">
-              We build intelligent automation systems that cut operational costs by{" "}
-              <span className="gradient-text">40%</span> while scaling your revenue — without hiring more staff
-            </h1>
-            <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto mb-8">
-              Comprehensive solutions combining AI automation, web development, SEO, and digital marketing to transform
-              growing businesses into industry leaders
-            </p>
-
-            <Button size="lg" className="mb-8" onClick={() => setIsCalendlyOpen(true)}>
-              Schedule Your Free Consultation
-            </Button>
-
-            <div className="grid grid-cols-2 gap-3 max-w-md mx-auto">
-              {heroChecklist.map((item, index) => (
-                <div key={index} className="flex items-center gap-2 text-sm text-muted-foreground text-start">
-                  <Check className="w-4 h-4 text-primary flex-shrink-0" />
-                  {item}
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Services Grid */}
-      <section className="py-16 md:py-24 bg-background">
-        <div className="container mx-auto px-6">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">
-              Our <span className="gradient-text">Core Services</span>
-            </h2>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              Six comprehensive solutions designed to transform every aspect of your business
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
-            {services.map((service, index) => (
-              <div
-                key={service.title}
-                className="bg-card rounded-2xl border border-border/50 hover:border-primary/30 transition-all duration-300 hover:shadow-xl hover:-translate-y-1 flex flex-col group cursor-pointer p-8"
-                style={{ animationDelay: `${index * 0.1}s` }}
-                onClick={() => setSelectedService(service)}
-              >
-                <h3 className="text-2xl font-bold mb-3">{service.title}</h3>
-                <p className="text-muted-foreground leading-relaxed mb-5 text-sm">{service.description}</p>
-
-                <ul className="space-y-2 mb-5">
-                  {service.features.map((feature) => (
-                    <li key={feature} className="flex items-center gap-2 text-sm text-muted-foreground">
-                      <CheckCircle className="w-4 h-4 text-primary flex-shrink-0" />
-                      {feature}
-                    </li>
-                  ))}
-                </ul>
-
-                <span className="text-primary font-medium mt-auto group-hover:underline">View more →</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Social Proof Section */}
-      <section className="py-16 md:py-24 bg-muted/30">
-        <div className="container mx-auto px-6">
-          <div
-            ref={socialProofRef.ref}
-            className={`transition-all duration-700 ${socialProofRef.isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}
+          <motion.div 
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="text-center max-w-4xl mx-auto"
           >
-            <div className="text-center mb-12">
-              <h2 className="text-3xl md:text-4xl font-bold mb-4">
-                Trusted by <span className="gradient-text">Forward-Thinking</span> Businesses
-              </h2>
-            </div>
-
-            {/* Desktop Testimonials Grid */}
-            <div className="hidden md:grid md:grid-cols-3 gap-6 mb-12">
-              {testimonials.map((testimonial, index) => (
-                <div
-                  key={index}
-                  className="bg-card p-8 rounded-2xl border border-border/50 flex flex-col"
-                  style={{
-                    transitionDelay: `${index * 150}ms`,
-                    opacity: socialProofRef.isVisible ? 1 : 0,
-                    transform: socialProofRef.isVisible ? "translateY(0)" : "translateY(20px)",
-                    transition: "all 0.5s ease-out",
-                  }}
-                >
-                  <Quote className="w-10 h-10 text-primary/20 mb-4" />
-                  <p className="text-muted-foreground leading-relaxed mb-6 flex-grow italic">"{testimonial.quote}"</p>
-                  <div className="flex items-center justify-between">
-                    <div>
-                      <div className="font-bold text-foreground">{testimonial.name}</div>
-                      <div className="text-sm text-muted-foreground">{testimonial.title}</div>
-                    </div>
-                    <div className="bg-primary/10 text-primary text-xs font-semibold px-3 py-1.5 rounded-full">
-                      {testimonial.badge}
-                    </div>
-                  </div>
-                  {/* Placeholder for client logo */}
-                  <div className="mt-4 pt-4 border-t border-border/50">
-                    <div className="h-8 w-24 bg-muted rounded flex items-center justify-center text-xs text-muted-foreground">
-                      Client Logo
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            {/* Mobile Testimonials Carousel */}
-            <div className="md:hidden mb-12">
-              <div className="relative">
-                <div className="bg-card p-6 rounded-2xl border border-border/50">
-                  <Quote className="w-8 h-8 text-primary/20 mb-4" />
-                  <p className="text-muted-foreground leading-relaxed mb-6 italic text-sm">
-                    "{testimonials[currentTestimonial].quote}"
-                  </p>
-                  <div className="flex items-center justify-between">
-                    <div>
-                      <div className="font-bold text-foreground text-sm">{testimonials[currentTestimonial].name}</div>
-                      <div className="text-xs text-muted-foreground">{testimonials[currentTestimonial].title}</div>
-                    </div>
-                    <div className="bg-primary/10 text-primary text-xs font-semibold px-2 py-1 rounded-full">
-                      {testimonials[currentTestimonial].badge}
-                    </div>
-                  </div>
-                </div>
-
-                <div className="flex justify-center gap-4 mt-6">
-                  <button
-                    onClick={prevTestimonial}
-                    className="p-2 rounded-full bg-muted hover:bg-muted/80 transition-colors"
-                    aria-label="Previous testimonial"
-                  >
-                    <ChevronLeft className="w-5 h-5" />
-                  </button>
-                  <div className="flex items-center gap-2">
-                    {testimonials.map((_, index) => (
-                      <button
-                        key={index}
-                        onClick={() => setCurrentTestimonial(index)}
-                        className={`w-2 h-2 rounded-full transition-colors ${
-                          index === currentTestimonial ? "bg-primary" : "bg-muted-foreground/30"
-                        }`}
-                        aria-label={`Go to testimonial ${index + 1}`}
-                      />
-                    ))}
-                  </div>
-                  <button
-                    onClick={nextTestimonial}
-                    className="p-2 rounded-full bg-muted hover:bg-muted/80 transition-colors"
-                    aria-label="Next testimonial"
-                  >
-                    <ChevronRight className="w-5 h-5" />
-                  </button>
-                </div>
-              </div>
-            </div>
-
-            <p className="text-center text-muted-foreground mb-8">
-              Join <span className="font-semibold text-foreground">127+</span> companies that have transformed their
-              operations with Scalgent
+            <p className="text-xl md:text-2xl text-muted-foreground leading-relaxed font-light">
+              Scalgent delivers automation-first solutions supported by development, marketing, and integrated systems. 
+              Each service is designed to work together to solve operational challenges and support long-term growth.
             </p>
-
-            {/* Scrolling Logo Bar */}
-            <div className="overflow-hidden">
-              <div className="flex gap-8 animate-[scroll_20s_linear_infinite]">
-                {[...Array(8)].map((_, i) => (
-                  <div
-                    key={i}
-                    className="flex-shrink-0 h-12 w-32 bg-muted rounded-lg flex items-center justify-center text-xs text-muted-foreground"
-                  >
-                    Client Logo {i + 1}
-                  </div>
-                ))}
-                {/* Duplicate for seamless loop */}
-                {[...Array(8)].map((_, i) => (
-                  <div
-                    key={`dup-${i}`}
-                    className="flex-shrink-0 h-12 w-32 bg-muted rounded-lg flex items-center justify-center text-xs text-muted-foreground"
-                  >
-                    Client Logo {i + 1}
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
+          </motion.div>
         </div>
       </section>
 
-      {/* Process Section */}
-      <section className="py-16 md:py-24 bg-background">
-        <div className="container mx-auto px-6">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4">
-              Our <span className="gradient-text">Process</span>
-            </h2>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              A proven 5-step approach to transforming your business operations
-            </p>
+      <ServicesGrid services={services} onSelectService={setSelectedService} />
+      
+      {/* FAST Methodology Section - Redesigned for visual continuity */}
+      <section className="py-32 md:py-48 relative overflow-hidden border-y border-border/30">
+        <div className="absolute inset-0 bg-gradient-to-br from-primary/[0.03] via-transparent to-secondary/[0.03]" />
+        <div className="container mx-auto px-6 relative z-10">
+          <div className="max-w-4xl mb-24">
+            <motion.h2 
+              initial={{ opacity: 0, x: -20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              className="text-3xl md:text-5xl font-bold mb-6 tracking-tight"
+            >
+              The <span className="gradient-text">FAST</span> approach.
+            </motion.h2>
+            <motion.p 
+              initial={{ opacity: 0, x: -20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.1 }}
+              className="text-lg text-muted-foreground"
+            >
+              Our battle-tested framework for transforming operational friction into scalable systems.
+            </motion.p>
           </div>
 
-          <div className="grid md:grid-cols-5 gap-6">
-            {processSteps.map((step, index) => (
-              <div key={step.title} className="text-center relative">
-                <div className="mb-4 inline-flex p-4 rounded-full bg-gradient-to-br from-primary/10 to-accent/10">
-                  <step.icon className="w-6 h-6 text-primary" />
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-12 md:gap-8">
+            {[
+              { letter: "F", title: "Find", desc: "Identify bottlenecks and friction points in your current workflows." },
+              { letter: "A", title: "Automate", desc: "Replace manual, repetitive work with intelligent AI and system flows." },
+              { letter: "S", title: "Scale", desc: "Increase capacity and output without increasing headcount or friction." },
+              { letter: "T", title: "Thrive", desc: "Sustainable long-term growth with stable and resilient operations." },
+            ].map((item, idx) => (
+              <motion.div 
+                key={item.letter}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: idx * 0.15 + 0.2 }}
+                className="relative group h-full"
+              >
+                <div className="text-6xl md:text-8xl font-black text-primary/5 absolute -top-10 -left-6 group-hover:text-primary/10 transition-colors pointer-events-none">
+                  {item.letter}
                 </div>
-                <div className="text-sm font-bold text-primary mb-2">{step.number}</div>
-                <h3 className="text-lg font-bold mb-2">{step.title}</h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">{step.description}</p>
-
-                {/* Connector line */}
-                {index < processSteps.length - 1 && (
-                  <div className="hidden md:block absolute top-8 left-[60%] w-[80%] h-px bg-border" />
-                )}
-              </div>
+                <div className="relative pt-6">
+                   <div className="w-12 h-1 bg-gradient-to-r from-primary to-transparent mb-6" />
+                   <h3 className="text-xl font-bold mb-4">{item.title}</h3>
+                   <p className="text-muted-foreground leading-relaxed">{item.desc}</p>
+                </div>
+              </motion.div>
             ))}
           </div>
         </div>
       </section>
+
+      <ProcessSection />
+      
+      <TrustReliabilitySection />
+
+      <section className="py-32 relative overflow-hidden">
+        <div className="absolute inset-0 bg-primary/[0.02]" />
+        <div className="container mx-auto px-6 text-center relative z-10">
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            className="max-w-3xl mx-auto"
+          >
+            <h2 className="text-3xl md:text-5xl font-bold mb-8 tracking-tight">Ready to scale with clarity?</h2>
+            <p className="text-lg md:text-xl text-muted-foreground mb-12 font-light">
+              Our goal is to understand your business first. Schedule a strategy session to explore how we can support your long-term growth.
+            </p>
+            <Button size="lg" className="h-14 px-10 rounded-xl text-lg shadow-xl shadow-primary/10 hover:shadow-2xl transition-all" onClick={() => setIsCalendlyOpen(true)}>
+              Schedule 30-min consultation
+            </Button>
+          </motion.div>
+        </div>
+      </section>
+
+      <TestimonialsSection testimonials={testimonials} />
 
       <Footer />
 
-      {/* Service Modal */}
-      <ServiceModal isOpen={!!selectedService} onClose={() => setSelectedService(null)} service={selectedService} />
-
-      {/* Calendly Modal */}
+      <ServiceModal 
+        isOpen={!!selectedService} 
+        onClose={() => setSelectedService(null)} 
+        onOpenCalendly={() => setIsCalendlyOpen(true)}
+        service={selectedService} 
+      />
       <CalendlyModal isOpen={isCalendlyOpen} onClose={() => setIsCalendlyOpen(false)} />
     </div>
   );

@@ -70,68 +70,6 @@ const AnimatedCurves = () => {
     return waves;
   };
 
-  // Generate intersecting smooth waves
-  const generateIntersectingWaves = (baseY: number, count: number, direction: number = 1) => {
-    const waves = [];
-    for (let i = 0; i < count; i++) {
-      const yOffset = baseY + i * 2.5;
-      const amplitude = 50 * direction;
-      const wavelength = 450;
-      const opacity = 0.55 - (i / count) * 0.2;
-
-      waves.push(
-        <path
-          key={`intersect-${baseY}-${i}`}
-          d={`M-100,${yOffset}
-              C${wavelength * 0.2},${yOffset + amplitude} ${wavelength * 0.4},${yOffset - amplitude} ${wavelength * 0.6},${yOffset}
-              S${wavelength * 0.8},${yOffset + amplitude} ${wavelength},${yOffset}
-              S${wavelength * 1.2},${yOffset - amplitude} ${wavelength * 1.4},${yOffset}
-              S${wavelength * 1.6},${yOffset + amplitude} ${wavelength * 1.8},${yOffset}
-              S${wavelength * 2},${yOffset - amplitude} ${wavelength * 2.2},${yOffset}
-              S${wavelength * 2.4},${yOffset + amplitude} ${wavelength * 2.6},${yOffset}`}
-          fill="none"
-          stroke={i % 2 === 0 ? "url(#gradient2)" : "url(#gradient3)"}
-          strokeWidth="1"
-          opacity={opacity}
-          strokeLinecap="round"
-          className="wave-line-alt"
-          style={{ "--wave-delay": `${i * 0.08}s` } as React.CSSProperties}
-        />,
-      );
-    }
-    return waves;
-  };
-
-  // Generate center flowing bundle
-  const generateCenterBundle = () => {
-    const lines = [];
-    for (let i = 0; i < 35; i++) {
-      const yBase = 200 + i * 5;
-      const amplitude = 35;
-      const wavelength = 500;
-      const opacity = 0.45 + (Math.sin(i * 0.3) + 1) * 0.15;
-
-      lines.push(
-        <path
-          key={`bundle-${i}`}
-          d={`M-100,${yBase}
-              Q${wavelength * 0.3},${yBase - amplitude * Math.sin(i * 0.2)} ${wavelength * 0.6},${yBase}
-              Q${wavelength * 0.9},${yBase + amplitude * Math.cos(i * 0.2)} ${wavelength * 1.2},${yBase}
-              Q${wavelength * 1.5},${yBase - amplitude * Math.sin(i * 0.2)} ${wavelength * 1.8},${yBase}
-              Q${wavelength * 2.1},${yBase + amplitude * Math.cos(i * 0.2)} ${wavelength * 2.4},${yBase}`}
-          fill="none"
-          stroke={i % 3 === 0 ? "url(#gradient1)" : i % 3 === 1 ? "url(#gradient2)" : "url(#gradient3)"}
-          strokeWidth="0.7"
-          opacity={opacity}
-          strokeLinecap="round"
-          className="wave-line-center"
-          style={{ "--wave-delay": `${i * 0.06}s` } as React.CSSProperties}
-        />,
-      );
-    }
-    return lines;
-  };
-
   return (
     <div className="absolute inset-0 overflow-hidden pointer-events-none">
       <svg
@@ -191,27 +129,6 @@ const AnimatedCurves = () => {
           }
         }
 
-        @keyframes smoothWaveAlt {
-          0%, 100% {
-            transform: translateY(0) translateX(0);
-          }
-          33% {
-            transform: translateY(10px) translateX(-5px);
-          }
-          66% {
-            transform: translateY(-10px) translateX(5px);
-          }
-        }
-
-        @keyframes smoothWaveCenter {
-          0%, 100% {
-            transform: scale(1) translateY(0);
-          }
-          50% {
-            transform: scale(1.02) translateY(-5px);
-          }
-        }
-
         @keyframes gentleGlow {
           0%, 100% {
             opacity: 0.4;
@@ -226,35 +143,6 @@ const AnimatedCurves = () => {
         .wave-line {
           animation: smoothWave 8s ease-in-out infinite;
           animation-delay: var(--wave-delay);
-        }
-
-        .wave-line-alt {
-          animation: smoothWaveAlt 10s ease-in-out infinite;
-          animation-delay: var(--wave-delay);
-        }
-
-        .wave-line-center {
-          animation: smoothWaveCenter 12s ease-in-out infinite;
-          animation-delay: var(--wave-delay);
-        }
-
-        .wave-group-1 {
-          animation: smoothWave 7s ease-in-out infinite;
-        }
-
-        .wave-group-2 {
-          animation: smoothWaveAlt 9s ease-in-out infinite;
-          animation-delay: -2s;
-        }
-
-        .wave-group-3 {
-          animation: smoothWaveCenter 11s ease-in-out infinite;
-          animation-delay: -4s;
-        }
-
-        .wave-group-4 {
-          animation: smoothWaveAlt 8.5s ease-in-out infinite;
-          animation-delay: -3s;
         }
 
         .wave-group-5 {

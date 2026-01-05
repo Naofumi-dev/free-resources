@@ -1,10 +1,10 @@
 import { useState } from "react";
 import { Mail, Linkedin, Check } from "lucide-react";
-import { NavLink } from "@/components/NavLink";
+import { NavLink } from "@/components/shared/NavLink";
 import { Button } from "@/components/ui/button";
 import logo from "@/assets/logo-new-white.png";
-import CalendlyModal from "@/components/CalendlyModal";
-import { Ripple } from "@/components/Ripple";
+import CalendlyModal from "@/components/shared/CalendlyModal";
+import { Ripple } from "@/components/shared/Ripple";
 const trustIndicators = ["No obligation", "30-minute strategy session", "Custom roadmap included", "Same-day response"];
 
 const Footer = () => {

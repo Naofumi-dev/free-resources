@@ -1,18 +1,13 @@
 import { useState, useEffect, useRef } from "react";
-import { ArrowUp, Sparkles, Zap, Settings, Users, BarChart3, Mail, Home } from "lucide-react";
-import Navigation from "@/components/Navigation";
-import Hero from "@/components/Hero";
-import ValueFraming from "@/components/ValueFraming";
-import Services from "@/components/Services";
-import Process from "@/components/Process";
-import Audience from "@/components/Audience";
-import ClientSuccess from "@/components/ClientSuccess";
-import Footer from "@/components/Footer";
+import { ArrowUp, Sparkles, Zap, Settings, Users, BarChart3, Mail, Home, Rocket } from "lucide-react";
+import { Navigation, Footer } from "@/components/shared";
+import { Hero, ValueFraming, FastMethodology, Services, Process, Audience, ClientSuccess } from "@/components/sections/home";
 import logoIcon from "@/assets/logo-icon.png";
 
 const sideNavItems = [
   { id: "hero", icon: Home, label: "Home" },
   { id: "value", icon: Sparkles, label: "Value" },
+  { id: "methodology", icon: Rocket, label: "Methodology" },
   { id: "services", icon: Zap, label: "Services" },
   { id: "process", icon: Settings, label: "Process" },
   { id: "audience", icon: Users, label: "Audience" },
@@ -119,11 +114,15 @@ const Index = () => {
         <div className="lg:sticky lg:top-0 lg:z-0" id="value">
           <ValueFraming />
         </div>
-        {/* Services overlaps Value */}
-        <section id="services" className="relative lg:z-10">
-          <Services />
+        {/* Methodology overlaps Value - the highlight section */}
+        <section id="methodology" className="relative lg:z-10">
+          <FastMethodology />
         </section>
       </div>
+
+      <section id="services">
+        <Services />
+      </section>
       <section id="process" className="">
         <Process />
       </section>
