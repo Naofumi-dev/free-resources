@@ -14,7 +14,7 @@ const CalendlyModal = ({ isOpen, onClose }: CalendlyModalProps) => {
         </DialogHeader>
         <div className="p-6 pt-4">
           <iframe
-            src="https://calendar.app.google/RPWB6sHWv1aaxLZt6"
+            src="https://api.leadconnectorhq.com/widget/bookings/free-ai-growth-consulting"
             width="100%"
             height="600"
             frameBorder="0"
