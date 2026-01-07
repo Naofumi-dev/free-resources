@@ -325,4 +325,17 @@ All colors MUST be HSL.
   .animate-border-glow {
     animation: border-glow 2s ease-in-out infinite;
   }
+
+  @keyframes grid {
+    0% {
+      transform: translateY(0);
+    }
+    100% {
+      transform: translateY(var(--cell-size));
+    }
+  }
+
+  .animate-grid {
+    animation: grid 15s linear infinite;
+  }
 }

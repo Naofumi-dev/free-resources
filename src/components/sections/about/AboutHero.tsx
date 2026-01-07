@@ -1,4 +1,6 @@
 import { motion } from "framer-motion";
+import { GridPattern } from "@/components/common";
+import { cn } from "@/lib/utils";
 
 const fadeInUp = {
   initial: { opacity: 0, y: 40 },
@@ -7,37 +9,33 @@ const fadeInUp = {
   transition: { duration: 0.8, ease: "easeOut" as const },
 };
 
-// Animated background with floating particles
-const FloatingParticles = () => {
-  return (
-    <div className="absolute inset-0 overflow-hidden pointer-events-none">
-      {[...Array(20)].map((_, i) => (
-        <motion.div
-          key={i}
-          className="absolute w-1 h-1 rounded-full bg-primary/20"
-          style={{
-            left: `${Math.random() * 100}%`,
-            top: `${Math.random() * 100}%`,
-          }}
-          animate={{
-            y: [0, -30, 0],
-            opacity: [0.2, 0.5, 0.2],
-          }}
-          transition={{
-            duration: 4 + Math.random() * 4,
-            repeat: Infinity,
-            delay: Math.random() * 2,
-          }}
-        />
-      ))}
-    </div>
-  );
-};
-
 const AboutHero = () => {
   return (
     <section className="relative min-h-[100vh] flex items-center justify-center overflow-hidden px-6 py-32">
-      <FloatingParticles />
+      <GridPattern
+        squares={[
+          [4, 4],
+          [5, 1],
+          [8, 2],
+          [5, 3],
+          [5, 5],
+          [10, 10],
+          [12, 13],
+          [15, 10],
+          [15, 15],
+          [25, 20],
+          [25, 20],
+          [25, 20],
+          [10, 15],
+          [18, 18],
+          [30, 22],
+          [28, 23],
+        ]}
+        className={cn(
+          "[mask-image:radial-gradient(circle_at_center,white,transparent)]",
+          "inset-x-0 inset-y-[-30%] h-[200%] skew-y-12",
+        )}
+      />
 
       {/* Subtle gradient orbs */}
       <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/5 rounded-full blur-3xl" />

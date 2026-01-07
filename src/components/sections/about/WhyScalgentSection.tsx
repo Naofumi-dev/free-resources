@@ -31,75 +31,15 @@ const reasons = [
   },
 ];
 
-// Animated illustration showing partnership concept
-const PartnershipIllustration = () => {
-  return (
-    <div className="relative w-full max-w-md aspect-square mx-auto">
-      {/* Central connection hub */}
-      <motion.div
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-20 h-20 rounded-full bg-primary/10 border-2 border-primary/30 flex items-center justify-center"
-        animate={{ scale: [1, 1.1, 1] }}
-        transition={{ duration: 3, repeat: Infinity }}
-      >
-        <motion.div
-          className="w-8 h-8 rounded-full bg-primary"
-          animate={{ scale: [0.8, 1, 0.8] }}
-          transition={{ duration: 2, repeat: Infinity }}
-        />
-      </motion.div>
-
-      {/* Orbiting elements representing partnership */}
-      {[0, 1, 2, 3].map((i) => (
-        <motion.div
-          key={i}
-          className="absolute top-1/2 left-1/2"
-          style={{ transformOrigin: "center center" }}
-          animate={{ rotate: 360 }}
-          transition={{ duration: 20 + i * 5, repeat: Infinity, ease: "linear" }}
-        >
-          <motion.div
-            className="w-10 h-10 rounded-xl bg-card border border-border shadow-sm flex items-center justify-center"
-            style={{
-              transform: `translateX(${80 + i * 30}px) translateY(-50%)`,
-            }}
-            animate={{ rotate: -360 }}
-            transition={{ duration: 20 + i * 5, repeat: Infinity, ease: "linear" }}
-          >
-            {i === 0 && <Target className="w-4 h-4 text-primary" />}
-            {i === 1 && <Users className="w-4 h-4 text-primary" />}
-            {i === 2 && <Layers className="w-4 h-4 text-primary" />}
-            {i === 3 && <Heart className="w-4 h-4 text-primary" />}
-          </motion.div>
-        </motion.div>
-      ))}
-
-      {/* Connecting lines */}
-      <svg className="absolute inset-0 w-full h-full" viewBox="0 0 400 400">
-        {[0, 1, 2, 3].map((i) => (
-          <motion.circle
-            key={i}
-            cx="200"
-            cy="200"
-            r={80 + i * 30}
-            fill="none"
-            stroke="hsl(var(--primary) / 0.1)"
-            strokeWidth="1"
-            strokeDasharray="4 4"
-            initial={{ pathLength: 0 }}
-            animate={{ pathLength: 1 }}
-            transition={{ duration: 2, delay: i * 0.2 }}
-          />
-        ))}
-      </svg>
-    </div>
-  );
-};
 
 const WhyScalgentSection = () => {
   return (
-    <section className="py-24 bg-card/50">
+    <section className="py-24 bg-[#f0f0f5] lg:min-h-screen lg:flex lg:items-center">
       <div className="container px-6">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+        <div 
+          className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center"
+          style={{ perspective: "1200px" }}
+        >
           {/* Content */}
           <motion.div {...fadeInUp}>
             <span className="text-primary font-mono text-xs font-semibold tracking-[0.2em] uppercase mb-6 block">
@@ -110,45 +50,48 @@ const WhyScalgentSection = () => {
               <br />
               <span className="text-muted-foreground">A partner in growth.</span>
             </h2>
-            <p className="text-lg text-muted-foreground font-light leading-relaxed mb-10">
+            <p className="text-lg text-muted-foreground font-light leading-relaxed">
               Unlike typical automation agencies that implement tools and move on, 
               we become an extension of your team — understanding your operations, 
               solving real problems, and building systems that support sustainable growth.
             </p>
+          </motion.div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-              {reasons.map((reason, i) => (
-                <motion.div
-                  key={reason.title}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: i * 0.1 }}
-                  className="group"
-                >
-                  <div className="flex items-start gap-4">
-                    <div className="flex-shrink-0 w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
+          {/* Reasons Card on the right */}
+          <motion.div
+            initial={{ opacity: 0, x: 50, rotateY: 0 }}
+            whileInView={{ opacity: 1, x: 0, rotateY: -15 }}
+            whileHover={{ 
+              rotateY: 0,
+              scale: 1.02,
+              z: 20
+            }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 0.8, ease: "easeOut" }}
+          >
+            <div className="bg-card p-8 md:p-10 rounded-[2.5rem] border-2 border-primary/20 shadow-2xl relative overflow-hidden">
+              <div className="absolute top-0 right-0 w-40 h-40 bg-gradient-to-bl from-primary/20 via-secondary/10 to-transparent rounded-bl-full" />
+              <div className="space-y-8 relative">
+                {reasons.map((reason, i) => (
+                  <motion.div
+                    key={reason.title}
+                    initial={{ opacity: 0, x: 20 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.5, delay: i * 0.1 + 0.3 }}
+                    className="flex items-start gap-4"
+                  >
+                    <div className="flex-shrink-0 w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">
                       <reason.icon className="w-5 h-5 text-primary" />
                     </div>
                     <div>
-                      <h3 className="font-semibold text-foreground mb-1">{reason.title}</h3>
+                      <h3 className="font-semibold text-foreground text-lg mb-1">{reason.title}</h3>
                       <p className="text-sm text-muted-foreground leading-relaxed">{reason.description}</p>
                     </div>
-                  </div>
-                </motion.div>
-              ))}
+                  </motion.div>
+                ))}
+              </div>
             </div>
-          </motion.div>
-
-          {/* Illustration */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-            className="hidden lg:block"
-          >
-            <PartnershipIllustration />
           </motion.div>
         </div>
       </div>
