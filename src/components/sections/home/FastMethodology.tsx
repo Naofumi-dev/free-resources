@@ -1,5 +1,6 @@
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef, useState } from "react";
+import SpaceshipAnimation from "./SpaceshipAnimation";
 
 const methodologySteps = [
   {
@@ -68,162 +69,6 @@ const FloatingParticles = () => {
   );
 };
 
-// Abstract flow illustration - represents continuous improvement cycle
-const FlowIllustration = ({ activeStep }: { activeStep: number | null }) => {
-  return (
-    <div className="relative w-full max-w-[280px] mx-auto">
-      <svg viewBox="0 0 280 200" className="w-full h-auto">
-        <defs>
-          <linearGradient id="flowGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="hsl(var(--primary))" />
-            <stop offset="100%" stopColor="hsl(var(--secondary))" />
-          </linearGradient>
-          <linearGradient id="flowGradientFade" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="hsl(var(--primary))" stopOpacity="0.6" />
-            <stop offset="50%" stopColor="hsl(var(--secondary))" stopOpacity="0.8" />
-            <stop offset="100%" stopColor="hsl(var(--primary))" stopOpacity="0.6" />
-          </linearGradient>
-          <filter id="flowGlow">
-            <feGaussianBlur stdDeviation="3" result="blur" />
-            <feMerge>
-              <feMergeNode in="blur" />
-              <feMergeNode in="SourceGraphic" />
-            </feMerge>
-          </filter>
-        </defs>
-
-        {/* Background wave path */}
-        <motion.path
-          d="M 20 100 Q 70 40, 140 100 T 260 100"
-          fill="none"
-          stroke="hsl(var(--border))"
-          strokeWidth="1"
-          strokeDasharray="4 4"
-        />
-
-        {/* Animated flowing line */}
-        <motion.path
-          d="M 20 100 Q 70 40, 140 100 T 260 100"
-          fill="none"
-          stroke="url(#flowGradient)"
-          strokeWidth="2"
-          strokeLinecap="round"
-          initial={{ pathLength: 0 }}
-          animate={{ pathLength: 1 }}
-          transition={{ duration: 2, ease: "easeInOut" }}
-        />
-
-        {/* Data flow particles along the path */}
-        {[0, 1, 2].map((i) => (
-          <motion.circle
-            key={`flow-particle-${i}`}
-            r="4"
-            fill="hsl(var(--primary))"
-            filter="url(#flowGlow)"
-            animate={{
-              offsetDistance: ["0%", "100%"],
-              opacity: [0, 1, 1, 0],
-            }}
-            transition={{
-              duration: 3,
-              delay: i * 1,
-              repeat: Infinity,
-              ease: "easeInOut",
-            }}
-            style={{
-              offsetPath: "path('M 20 100 Q 70 40, 140 100 T 260 100')",
-            }}
-          />
-        ))}
-
-        {/* Four step nodes along the curve */}
-        {[
-          { x: 40, y: 80, letter: "F", index: 0 },
-          { x: 100, y: 55, letter: "A", index: 1 },
-          { x: 170, y: 110, letter: "S", index: 2 },
-          { x: 240, y: 85, letter: "T", index: 3 },
-        ].map((node) => {
-          const isActive = activeStep === node.index;
-          return (
-            <g key={node.letter}>
-              {/* Pulse ring */}
-              <motion.circle
-                cx={node.x}
-                cy={node.y}
-                r="16"
-                fill="none"
-                stroke="url(#flowGradient)"
-                strokeWidth="1"
-                animate={{
-                  r: isActive ? [16, 22, 16] : 16,
-                  opacity: isActive ? [0.6, 0.2, 0.6] : 0.2,
-                }}
-                transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
-              />
-
-              {/* Node background */}
-              <motion.circle
-                cx={node.x}
-                cy={node.y}
-                r="14"
-                fill="hsl(var(--muted))"
-                stroke="url(#flowGradient)"
-                strokeWidth={isActive ? 2 : 1}
-                filter={isActive ? "url(#flowGlow)" : undefined}
-                animate={{ scale: isActive ? 1.15 : 1 }}
-                transition={{ duration: 0.3 }}
-                style={{ transformOrigin: `${node.x}px ${node.y}px` }}
-              />
-
-              {/* Letter */}
-              <text
-                x={node.x}
-                y={node.y}
-                textAnchor="middle"
-                dominantBaseline="central"
-                className="text-xs font-bold fill-foreground"
-              >
-                {node.letter}
-              </text>
-            </g>
-          );
-        })}
-
-        {/* Decorative arcs */}
-        <motion.path
-          d="M 60 140 Q 140 180, 220 140"
-          fill="none"
-          stroke="url(#flowGradientFade)"
-          strokeWidth="1"
-          strokeDasharray="6 4"
-          animate={{ strokeDashoffset: [0, -20] }}
-          transition={{ duration: 3, repeat: Infinity, ease: "linear" }}
-        />
-
-        {/* Small orbiting dots */}
-        {[0, 1].map((i) => (
-          <motion.circle
-            key={`orbit-${i}`}
-            r="2"
-            fill="hsl(var(--secondary))"
-            opacity={0.5}
-            animate={{
-              cx: [140 + Math.cos(i * Math.PI) * 60, 140 + Math.cos(i * Math.PI + Math.PI) * 60],
-              cy: [100 + Math.sin(i * Math.PI) * 30, 100 + Math.sin(i * Math.PI + Math.PI) * 30],
-            }}
-            transition={{
-              duration: 6 + i * 2,
-              repeat: Infinity,
-              ease: "linear",
-              repeatType: "reverse",
-            }}
-          />
-        ))}
-      </svg>
-    </div>
-  );
-};
-
 const FastMethodology = () => {
   const containerRef = useRef<HTMLDivElement>(null);
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
@@ -282,8 +127,8 @@ const FastMethodology = () => {
             >
               <motion.span
                 className="inline-block text-xs font-medium tracking-[0.4em] uppercase text-muted-foreground mb-4"
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
+                initial={{ opacity: 0, x: -20 }}
+                whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6, delay: 0.2 }}
               >
@@ -302,8 +147,8 @@ const FastMethodology = () => {
                       WebkitTextFillColor: "transparent",
                       backgroundClip: "text",
                     }}
-                    initial={{ opacity: 0, y: 30 }}
-                    whileInView={{ opacity: 1, y: 0 }}
+                    initial={{ opacity: 0, x: -30 }}
+                    whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.6, delay: 0.1 * i + 0.3, ease: [0.22, 1, 0.36, 1] }}
                   >
@@ -314,8 +159,8 @@ const FastMethodology = () => {
 
               <motion.p
                 className="text-sm md:text-base text-muted-foreground max-w-md leading-relaxed"
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
+                initial={{ opacity: 0, x: -30 }}
+                whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.8, delay: 0.8 }}
               >
@@ -323,15 +168,15 @@ const FastMethodology = () => {
               </motion.p>
             </motion.div>
 
-            {/* Flow Illustration */}
+            {/* Spaceship Illustration */}
             <motion.div
               className="hidden lg:block"
-              initial={{ opacity: 0, scale: 0.9 }}
-              whileInView={{ opacity: 1, scale: 1 }}
+              initial={{ opacity: 0, y: 100 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8, delay: 0.4 }}
             >
-              <FlowIllustration activeStep={hoveredIndex} />
+              <SpaceshipAnimation activeStep={hoveredIndex} />
             </motion.div>
           </div>
 
@@ -355,10 +200,10 @@ const FastMethodology = () => {
                 <motion.div
                   key={step.letter}
                   className="relative group cursor-pointer"
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
+                  initial={{ opacity: 0, x: -40 }}
+                  whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}
-                  transition={{ duration: 0.6, delay: index * 0.1 + 0.5 }}
+                  transition={{ duration: 0.6, delay: index * 0.15 + 0.5, ease: "easeOut" }}
                   onMouseEnter={() => setHoveredIndex(index)}
                   onMouseLeave={() => setHoveredIndex(null)}
                 >
