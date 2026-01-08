@@ -50,7 +50,7 @@ const Hero = () => {
                 className="text-base sm:text-lg px-6 sm:px-12 py-5 sm:py-6 h-auto w-full sm:w-auto"
                 onClick={() => setIsCalendlyOpen(true)}
               >
-                <span className="hidden sm:inline">Discover How AI Can Help Your Business</span>
+                <span className="hidden sm:inline">Discover How AI Helps Your Business</span>
                 <span className="sm:hidden">Automate Your Business</span>
               </Button>
             </div>
