@@ -50,7 +50,7 @@ const Hero = () => {
                 className="text-base sm:text-lg px-6 sm:px-12 py-5 sm:py-6 h-auto w-full sm:w-auto"
                 onClick={() => setIsCalendlyOpen(true)}
               >
-                <span className="hidden sm:inline">Request Free 30-min Consultation</span>
+                <span className="hidden sm:inline">See If AI Fits My Business</span>
                 <span className="sm:hidden">Free Consultation</span>
               </Button>
             </div>
