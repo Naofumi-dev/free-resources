@@ -17,11 +17,9 @@ const Footer = () => {
         <Ripple mainCircleSize={300} mainCircleOpacity={0.15} numCircles={10} className="z-0" />
         <div className="container mx-auto px-4 sm:px-6 py-12 sm:py-20 md:py-10 relative z-10">
           <div className="max-w-3xl mx-auto text-center">
-            <p className="text-base sm:text-lg text-white/80 mb-3 sm:mb-4">
-              Stop scaling manually. Build systems that work 24/7.
-            </p>
+            <p className="text-base sm:text-lg text-white/80 mb-3 sm:mb-4"></p>
             <h2 className="text-2xl sm:text-4xl md:text-5xl font-bold mb-3 sm:mb-4 text-white">
-              Join the top 5% of businesses gaining 3x revenue through AI systems now!
+              Ready to join the top 5% of businesses using AI systems to drive 3× revenue growth?
             </h2>
             <p className="text-base sm:text-lg text-white/80 mb-6 sm:mb-8">
               Let's discuss how AI-powered systems can support your business objectives.
