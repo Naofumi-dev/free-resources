@@ -17,7 +17,6 @@ const CalendlyModal = ({ isOpen, onClose }: CalendlyModalProps) => {
             src="https://api.leadconnectorhq.com/widget/bookings/free-ai-growth-consulting"
             width="100%"
             height="600"
-            frameBorder="0"
             title="Schedule a consultation"
             className="rounded-lg"
           />

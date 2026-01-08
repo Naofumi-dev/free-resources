@@ -18,10 +18,10 @@ const Footer = () => {
         <div className="container mx-auto px-4 sm:px-6 py-12 sm:py-20 md:py-10 relative z-10">
           <div className="max-w-3xl mx-auto text-center">
             <p className="text-base sm:text-lg text-white/80 mb-3 sm:mb-4">
-              AI-powered operations are no longer optional for growing businesses.
+              Stop scaling manually. Build systems that work 24/7.
             </p>
             <h2 className="text-2xl sm:text-4xl md:text-5xl font-bold mb-3 sm:mb-4 text-white">
-              They are the foundation of scalable, efficient growth.
+              Join the top 5% of businesses gaining 3x revenue through AI systems now!
             </h2>
             <p className="text-base sm:text-lg text-white/80 mb-6 sm:mb-8">
               Let's discuss how AI-powered systems can support your business objectives.
@@ -32,8 +32,7 @@ const Footer = () => {
               className="mb-6 sm:mb-8 bg-white text-primary hover:bg-white/90 text-sm sm:text-lg px-6 sm:px-12 py-4 sm:py-6 h-auto animate-cta-pulse w-full sm:w-auto"
               onClick={() => setIsCalendlyOpen(true)}
             >
-              <span className="sm:hidden">Free Consultation</span>
-              <span className="hidden sm:inline">Schedule Free 30-min Consultation</span>
+              <span>Build Your AI Strategy</span>
             </Button>
 
             {/* Trust Indicators */}
@@ -119,7 +118,7 @@ const Footer = () => {
               <h4 className="font-bold mb-4">Follow Us</h4>
               <div className="flex gap-4">
                 <a
-                  href="mailto:scalgent1@gmail.com"
+                  href="mailto:contact@scalgent.com"
                   className="p-2 rounded-full bg-muted text-[#10131a] hover:text-white hover:bg-primary/20 transition-colors"
                   aria-label="Email"
                 >

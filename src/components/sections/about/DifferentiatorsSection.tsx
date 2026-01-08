@@ -30,157 +30,174 @@ const differentiators = [
 ];
 
 
-// "Synergetic Architecture" - A constructive, layered assembly of a modular structure
+// "Partnership Nexus" - Visualizing two entities coming together to form a common, glowing core
 const DifferentiatorIllustration = () => {
   return (
     <div className="relative w-full max-w-md aspect-square mx-auto flex items-center justify-center pt-10">
       {/* Background illumination */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-primary/10 rounded-full blur-[100px] opacity-20" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 bg-primary/20 rounded-full blur-[120px] opacity-20" />
       
       <svg viewBox="0 0 400 400" className="w-full h-full text-slate-400 overflow-visible">
         <defs>
-          <linearGradient id="beamGradient" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stopColor="hsl(var(--primary))" stopOpacity="0.8" />
-            <stop offset="100%" stopColor="hsl(var(--primary))" stopOpacity="0.1" />
+          <linearGradient id="bridgeGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stopColor="currentColor" stopOpacity="0.2" />
+            <stop offset="50%" stopColor="hsl(var(--primary))" stopOpacity="0.8" />
+            <stop offset="100%" stopColor="currentColor" stopOpacity="0.2" />
           </linearGradient>
-          <filter id="layerShadow">
-            <feDropShadow dx="0" dy="8" stdDeviation="12" floodOpacity="0.05" />
+          <filter id="glow">
+            <feGaussianBlur stdDeviation="4" result="blur" />
+            <feComposite in="SourceGraphic" in2="blur" operator="over" />
           </filter>
         </defs>
 
-        {/* Blueprint Grid (Perspective) */}
-        <g transform="translate(200, 240) scale(1, 0.5)">
-           <circle r="180" fill="none" stroke="currentColor" strokeWidth="0.5" strokeDasharray="4 4" className="opacity-20" />
-           {Array.from({ length: 8 }).map((_, i) => (
-             <line 
-                key={i} 
-                x1="-180" y1={-180 + i * 51} x2="180" y2={-180 + i * 51} 
-                stroke="currentColor" strokeWidth="0.5" className="opacity-10" 
-             />
-           ))}
-           {Array.from({ length: 8 }).map((_, i) => (
-             <line 
-                key={`v-${i}`} 
-                x1={-180 + i * 51} y1="-180" x2={-180 + i * 51} y2="180" 
-                stroke="currentColor" strokeWidth="0.5" className="opacity-10" 
-             />
-           ))}
+        {/* The Connection Grid */}
+        <g transform="translate(200, 200) rotate(45)">
+          <rect x="-140" y="-140" width="280" height="280" fill="none" stroke="currentColor" strokeWidth="0.5" className="opacity-10" />
+          <line x1="-140" y1="0" x2="140" y2="0" stroke="currentColor" strokeWidth="0.5" className="opacity-10" />
+          <line x1="0" y1="-140" x2="0" y2="140" stroke="currentColor" strokeWidth="0.5" className="opacity-10" />
         </g>
 
-        {/* The Structure - Multi-layered construction */}
-        <g transform="translate(200, 220)">
-          {/* Bottom Plate */}
+        {/* Left Entity - The Business */}
+        <motion.g
+          initial={{ x: -20, opacity: 0 }}
+          whileInView={{ x: 0, opacity: 1 }}
+          transition={{ duration: 1 }}
+        >
+          {/* Base Platform */}
+          <path d="M 60,200 L 100,180 L 140,200 L 100,220 Z" fill="white" stroke="currentColor" strokeWidth="1" className="opacity-30" />
+          {/* Abstract Nodes */}
+          <motion.rect 
+            x="95" y="150" width="10" height="40" 
+            fill="currentColor" className="opacity-20"
+            animate={{ height: [40, 60, 40] }}
+            transition={{ duration: 3, repeat: Infinity }}
+          />
+          <circle cx="100" cy="150" r="4" fill="currentColor" className="opacity-40" />
+        </motion.g>
+
+        {/* Right Entity - Scalgent AI */}
+        <motion.g
+          initial={{ x: 20, opacity: 0 }}
+          whileInView={{ x: 0, opacity: 1 }}
+          transition={{ duration: 1 }}
+        >
+          {/* Base Platform */}
+          <path d="M 260,200 L 300,180 L 340,200 L 300,220 Z" fill="hsl(var(--primary))" stroke="hsl(var(--primary))" strokeWidth="1" className="opacity-20" />
+          {/* Abstract Nodes */}
+          <motion.rect 
+            x="295" y="150" width="10" height="60" 
+            fill="hsl(var(--primary))" className="opacity-40"
+            animate={{ height: [60, 40, 60] }}
+            transition={{ duration: 3, repeat: Infinity, delay: 0.5 }}
+          />
+          <circle cx="300" cy="150" r="6" fill="hsl(var(--primary))" className="shadow-lg" />
+        </motion.g>
+
+        {/* The Partnership Bridge */}
+        <g>
+          {/* Central Connecting Beams */}
           <motion.path
-            d="M -80,0 L 0,40 L 80,0 L 0,-40 Z"
-            fill="white"
-            stroke="currentColor"
-            strokeWidth="0.5"
-            className="opacity-40"
-            filter="url(#layerShadow)"
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 0.4, y: 0 }}
-            transition={{ duration: 1 }}
+            d="M 120,200 Q 200,140 280,200"
+            fill="none"
+            stroke="url(#bridgeGradient)"
+            strokeWidth="2"
+            strokeDasharray="10 10"
+            initial={{ pathLength: 0 }}
+            whileInView={{ pathLength: 1 }}
+            transition={{ duration: 2, delay: 0.5 }}
+          />
+          <motion.path
+            d="M 120,200 Q 200,260 280,200"
+            fill="none"
+            stroke="url(#bridgeGradient)"
+            strokeWidth="2"
+            strokeDasharray="10 10"
+            initial={{ pathLength: 0 }}
+            whileInView={{ pathLength: 1 }}
+            transition={{ duration: 2, delay: 0.5 }}
           />
 
-          {/* Middle Plate (Floating) */}
-          <motion.path
-            d="M -60,-40 L 0,-10 L 60,-40 L 0,-70 Z"
-            fill="white"
-            stroke="hsl(var(--primary))"
-            strokeWidth="1"
-            className="opacity-60"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 0.6, y: -20 }}
-            transition={{ duration: 1.5, delay: 0.5, repeat: Infinity, repeatType: "reverse", ease: "easeInOut" }}
-            filter="url(#layerShadow)"
-          />
-
-          {/* Top Plate (Core) */}
-          <motion.path
-            d="M -40,-80 L 0,-60 L 40,-80 L 0,-100 Z"
-            fill="hsl(var(--primary))"
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 1, scale: 1, y: -40 }}
-            transition={{ duration: 2, delay: 1, repeat: Infinity, repeatType: "reverse", ease: "easeInOut" }}
-            className="shadow-xl"
-          />
-
-          {/* Vertical Connecting Light Beams */}
-          {[
-            { x: 0, y: 40, toY: -100, delay: 0 },
-            { x: -80, y: 0, toY: -40, delay: 0.2 },
-            { x: 80, y: 0, toY: -40, delay: 0.2 },
-          ].map((beam, i) => (
-            <motion.line
+          {/* Flowing Data Particles */}
+          {[0, 1, 2].map((i) => (
+            <motion.circle
               key={i}
-              x1={beam.x} y1={beam.y} x2={beam.x} y2={beam.toY}
-              stroke="url(#beamGradient)"
-              strokeWidth="1"
-              strokeDasharray="4 4"
-              initial={{ pathLength: 0 }}
-              animate={{ pathLength: 1 }}
-              transition={{ duration: 2, delay: 1.5 }}
+              r="3"
+              fill="hsl(var(--primary))"
+              animate={{
+                cx: [120, 300],
+                cy: [200, 200],
+                opacity: [0, 1, 0],
+                scale: [0.5, 1, 0.5]
+              }}
+              transition={{
+                duration: 3,
+                repeat: Infinity,
+                delay: i * 1,
+                ease: "easeInOut"
+              }}
+              style={{ filter: "drop-shadow(0 0 8px hsl(var(--primary)))" }}
             />
           ))}
         </g>
 
-        {/* Sync Drawing Beams - The "Partnership" Action */}
-        <g transform="translate(200, 220)">
-          {/* Beam Left (Client Intent) */}
-          <motion.g
-            animate={{ 
-              x: [-120, -100, -120],
-              y: [0, -40, 0]
-            }}
-            transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-          >
-            <rect x="-2" y="0" width="4" height="60" fill="currentColor" className="opacity-20" />
-            <circle r="4" fill="currentColor" className="opacity-40" />
-            <motion.line 
-               x1="0" y1="0" x2="40" y2="-40" 
-               stroke="currentColor" strokeWidth="1" strokeDasharray="2 2"
-               className="opacity-30"
-            />
-          </motion.g>
-
-          {/* Beam Right (Scalgent Action) */}
-          <motion.g
-            animate={{ 
-              x: [120, 100, 120],
-              y: [0, -40, 0]
-            }}
-            transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
-          >
-            <rect x="-2" y="0" width="4" height="60" fill="hsl(var(--primary))" className="opacity-20" />
-            <circle r="4" fill="hsl(var(--primary))" />
-            <motion.line 
-               x1="0" y1="0" x2="-40" y2="-40" 
-               stroke="hsl(var(--primary))" strokeWidth="1" strokeDasharray="2 2"
-               className="opacity-30"
-            />
-          </motion.g>
-        </g>
-
-        {/* Connection Points (Nodes) */}
-        {[
-          { cx: 120, cy: 220 },
-          { cx: 280, cy: 220 },
-          { cx: 200, cy: 180 },
-          { cx: 200, cy: 120 },
-        ].map((node, i) => (
+        {/* Central Handshake Nexus */}
+        <motion.g
+          initial={{ scale: 0, opacity: 0 }}
+          whileInView={{ scale: 1, opacity: 1 }}
+          transition={{ type: "spring", damping: 10, delay: 1 }}
+        >
+          {/* Glowing Nexus Ring */}
           <motion.circle
-            key={i}
-            cx={node.cx}
-            cy={node.cy}
-            r="3"
-            fill="white"
+            cx="200"
+            cy="200"
+            r="45"
+            fill="hsl(var(--primary) / 0.05)"
             stroke="hsl(var(--primary))"
-            strokeWidth="1.5"
-            initial={{ scale: 0 }}
-            whileInView={{ scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ delay: 1 + i * 0.2 }}
-            animate={{ opacity: [0.5, 1, 0.5] }}
+            strokeWidth="1"
+            strokeDasharray="5 5"
+            animate={{ rotate: 360 }}
+            transition={{ duration: 10, repeat: Infinity, ease: "linear" }}
+          />
+          <motion.circle
+            cx="200"
+            cy="200"
+            r="55"
+            fill="none"
+            stroke="hsl(var(--primary))"
+            strokeWidth="0.5"
+            className="opacity-20"
+            animate={{ scale: [1, 1.2, 1] }}
+            transition={{ duration: 4, repeat: Infinity }}
+          />
+
+          {/* Icon Container */}
+          <foreignObject x="175" y="175" width="50" height="50">
+            <div className="w-full h-full flex items-center justify-center text-primary">
+              <Handshake className="w-10 h-10" style={{ filter: "drop-shadow(0 0 10px hsl(var(--primary)))" }} />
+            </div>
+          </foreignObject>
+        </motion.g>
+
+        {/* Floating Sync Particles */}
+        {Array.from({ length: 12 }).map((_, i) => (
+          <motion.circle
+            key={`p-${i}`}
+            r={Math.random() * 2}
+            fill="currentColor"
+            className="opacity-20"
+            initial={{ 
+              x: 150 + Math.random() * 100, 
+              y: 150 + Math.random() * 100 
+            }}
+            animate={{ 
+              y: [null, Math.random() * -40 + 20],
+              opacity: [0.1, 0.3, 0.1]
+            }}
+            transition={{ 
+              duration: 3 + Math.random() * 2, 
+              repeat: Infinity,
+              delay: Math.random() * 2
+            }}
           />
         ))}
       </svg>

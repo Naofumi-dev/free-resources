@@ -1,12 +1,16 @@
 import { motion } from "framer-motion";
 
 import kierImage from "@/assets/team/kier-siquete.jpg";
-import robertImage from "@/assets/team/robert-cabras.jpg";
+import aileenImage from "@/assets/team/aileen.png";
+import treskeImage from "@/assets/team/treske.png";
+import rtImage from "@/assets/team/rt.png";
+import jaysonImage from "@/assets/team/jayson-ramos.jpg";
+import choloImage from "@/assets/team/cholo-mercado.jpg";
 import armageddonImage from "@/assets/team/armageddon-vivas.jpg";
 import dawnImage from "@/assets/team/dawn-solomon.jpg";
 import arthurImage from "@/assets/team/arthur-kim-pisano.jpg";
-import choloImage from "@/assets/team/cholo-mercado.jpg";
-import jaysonImage from "@/assets/team/jayson-ramos.jpg";
+import renielImage from "@/assets/team/reniel.png";
+import robertImage from "@/assets/team/robert-cabras.jpg";
 
 interface TeamMember {
   name: string;
@@ -17,46 +21,70 @@ interface TeamMember {
 
 const team: TeamMember[] = [
   {
-    name: "Kier Siquete",
-    role: "Founder & CEO",
+    name: "Kier",
+    role: "Founder | CEO",
     image: kierImage,
     description: "Leads Scalgent's vision of building sustainable operational partnerships.",
   },
   {
-    name: "Robert Cabras",
-    role: "Operations Specialist",
-    image: robertImage,
-    description: "Designs systems that streamline workflows and enable teams to focus on growth.",
+    name: "Aileen",
+    role: "Chief Operating Officer (COO)",
+    image: aileenImage,
+    description: "Expert in turning messy manual workflows into simple, practical systems that enable growing teams to scale with confidence.",
   },
   {
-    name: "Armageddon Vivas",
-    role: "SEO & Digital Strategy",
+    name: "Treske",
+    role: "Full Stack Developer",
+    image: treskeImage,
+    description: "Delivers innovative, reliable web and AI automation solutions to help businesses operate smarter and stand out online.",
+  },
+  {
+    name: "RT",
+    role: "Client Acquisition Manager",
+    image: rtImage,
+    description: "Builds scalable automations to simplify workflows and is passionate about entrepreneurial system building and technology.",
+  },
+  {
+    name: "Jayson",
+    role: "Senior Automation Critic",
+    image: jaysonImage,
+    description: "Identifies inefficiencies and implements improvements that save time.",
+  },
+  {
+    name: "Cholo",
+    role: "Automation Engineer",
+    image: choloImage,
+    description: "BSIT student combining technical knowledge with practical n8n, Make, and Zapier solutions to eliminate repetitive tasks.",
+  },
+  {
+    name: "Armageddon",
+    role: "Technical SEO Specialist",
     image: armageddonImage,
-    description: "Builds visibility strategies that drive sustainable organic growth.",
+    description: "SEO Specialist turned Systems Engineer building systems to help you focus on revenue by automating manual reporting and chasing.",
   },
   {
-    name: "Dawn Solomon",
-    role: "Solutions Architect",
+    name: "Dawn",
+    role: "SEO Specialist",
     image: dawnImage,
-    description: "Creates tailored solutions for e-commerce and digital platforms.",
+    description: "Delivers AI automation and tech solutions that boost efficiency, specializing in WordPress, Shopify, and SEO performance.",
   },
   {
-    name: "Arthur Kim",
-    role: "Integration Specialist",
+    name: "Arthur",
+    role: "Automation Engineer",
     image: arthurImage,
     description: "Connects systems and tools to create seamless operational workflows.",
   },
   {
-    name: "Cholo Mercado",
-    role: "Technical Lead",
-    image: choloImage,
-    description: "Oversees technical architecture and ensures reliable system performance.",
+    name: "Reniel",
+    role: "Senior Digital Marketing Specialist",
+    image: renielImage,
+    description: "Facebook Ads and AI automation expert focused on building data-driven systems that turn traffic into real conversations.",
   },
   {
-    name: "Jayson Ramos",
-    role: "Process Analyst",
-    image: jaysonImage,
-    description: "Identifies inefficiencies and implements improvements that save time.",
+    name: "Robert",
+    role: "Research and Development",
+    image: robertImage,
+    description: "Designs systems that streamline workflows and enable teams to focus on growth.",
   },
 ];
 
@@ -83,8 +111,8 @@ const TeamSection = () => {
           </p>
         </motion.div>
 
-        {/* Team grid with thumbnails */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-7 gap-6 lg:gap-4">
+        {/* Team centered layout */}
+        <div className="flex flex-wrap justify-center gap-x-8 gap-y-16 lg:gap-x-12">
           {team.map((member, i) => (
             <motion.div
               key={member.name}
@@ -92,7 +120,7 @@ const TeamSection = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: i * 0.08 }}
-              className="group text-center"
+              className="group text-center w-full max-w-[280px] sm:w-[200px]"
             >
               {/* Thumbnail */}
               <div className="relative mb-4">

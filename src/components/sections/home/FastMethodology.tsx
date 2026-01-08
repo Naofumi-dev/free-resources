@@ -1,5 +1,5 @@
 import { motion, useScroll, useTransform } from "framer-motion";
-import { useRef, useState } from "react";
+import { useRef, useState, useEffect } from "react";
 import SpaceshipAnimation from "./SpaceshipAnimation";
 
 const methodologySteps = [
@@ -8,24 +8,28 @@ const methodologySteps = [
     title: "Find",
     subtitle: "Discovery",
     description: "Identify bottlenecks, manual work, and operational friction that slow teams down.",
+    color: "#ef4444", // Red
   },
   {
     letter: "A",
     title: "Automate",
     subtitle: "Implementation",
     description: "Replace repetitive and error-prone processes with reliable AI and workflow systems.",
+    color: "#a855f7", // Purple
   },
   {
     letter: "S",
     title: "Scale",
     subtitle: "Growth",
     description: "Increase capacity and output without increasing headcount or complexity.",
+    color: "#22c55e", // Green
   },
   {
     letter: "T",
     title: "Thrive",
     subtitle: "Sustainability",
     description: "Operate sustainably with stable systems that support long-term growth and resilience.",
+    color: "#06b6d4", // Turquoise/Cyan
   },
 ];
 
@@ -71,7 +75,14 @@ const FloatingParticles = () => {
 
 const FastMethodology = () => {
   const containerRef = useRef<HTMLDivElement>(null);
-  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % methodologySteps.length);
+    }, 2000);
+    return () => clearInterval(timer);
+  }, []);
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -176,90 +187,189 @@ const FastMethodology = () => {
               viewport={{ once: true }}
               transition={{ duration: 0.8, delay: 0.4 }}
             >
-              <SpaceshipAnimation activeStep={hoveredIndex} />
+              <SpaceshipAnimation activeStep={activeIndex} />
             </motion.div>
           </div>
 
           {/* Horizontal Timeline */}
           <div className="relative">
-            {/* Horizontal line */}
-            <div className="absolute top-6 left-0 right-0 h-px bg-border hidden md:block" />
-
-            {/* Animated progress line */}
-            <motion.div
-              className="absolute top-6 left-0 h-px bg-gradient-to-r from-primary to-secondary hidden md:block"
-              style={{ width: "100%" }}
-              initial={{ scaleX: 0 }}
-              whileInView={{ scaleX: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 1.5, delay: 0.5, ease: "easeOut" }}
-            />
 
             <div className="grid grid-cols-1 md:grid-cols-4 gap-8 md:gap-6">
-              {methodologySteps.map((step, index) => (
-                <motion.div
-                  key={step.letter}
-                  className="relative group cursor-pointer"
-                  initial={{ opacity: 0, x: -40 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.6, delay: index * 0.15 + 0.5, ease: "easeOut" }}
-                  onMouseEnter={() => setHoveredIndex(index)}
-                  onMouseLeave={() => setHoveredIndex(null)}
-                >
-                  {/* Timeline dot */}
+              {methodologySteps.map((step, index) => {
+                const isActive = activeIndex === index;
+                
+                return (
                   <motion.div
-                    className="w-12 h-12 rounded-full border-2 border-border bg-muted flex items-center justify-center mb-5"
-                    animate={{
-                      borderColor: hoveredIndex === index ? "hsl(var(--primary))" : "hsl(var(--border))",
-                      scale: hoveredIndex === index ? 1.1 : 1,
-                    }}
-                    transition={{ duration: 0.3 }}
+                    key={step.letter}
+                    className="relative group cursor-pointer"
+                    initial={{ opacity: 0, x: -40 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.6, delay: index * 0.15 + 0.5, ease: "easeOut" }}
                   >
-                    <motion.span
-                      className="text-lg font-bold"
-                      style={{
-                        background: `linear-gradient(135deg, hsl(var(--primary)), hsl(var(--secondary)))`,
-                        WebkitBackgroundClip: "text",
-                        WebkitTextFillColor: "transparent",
-                        backgroundClip: "text",
-                      }}
-                    >
-                      {step.letter}
-                    </motion.span>
-                  </motion.div>
+                    {/* Connecting Line (to next step) */}
+                    {index < methodologySteps.length - 1 && (
+                      <div 
+                        className="absolute top-6 h-px hidden md:block z-0 pointer-events-none"
+                        style={{ 
+                          left: 'calc(50px)', 
+                          width: 'calc(100% + 1.5rem - 48px)', // 1.5rem matches md:gap-6
+                          background: 'rgba(255,255,255,0.05)',
+                          transform: 'translateY(-0.5px)' // Center perfectly on the 1px line
+                        }}
+                      >
+                        <svg className="w-full h-2 overflow-visible">
+                          {isActive && (
+                            <>
+                              {/* Glowing Pulse Line */}
+                              <motion.line
+                                x1="0"
+                                y1="1"
+                                x2="100%"
+                                y2="1"
+                                stroke={step.color}
+                                strokeWidth="2"
+                                initial={{ pathLength: 0, opacity: 0 }}
+                                animate={{ 
+                                  pathLength: [0, 1], 
+                                  opacity: [0, 1, 1, 0] 
+                                }}
+                                transition={{ 
+                                  duration: 0.5, 
+                                  delay: 1.5,
+                                  ease: "easeInOut"
+                                }}
+                                style={{ 
+                                  filter: `drop-shadow(0 0 8px ${step.color})`,
+                                  strokeLinecap: "round"
+                                }}
+                              />
+                              {/* Traveling Energy Ball */}
+                              <motion.circle
+                                r="3"
+                                fill={step.color}
+                                initial={{ cx: "0%", cy: 1, opacity: 0 }}
+                                animate={{ 
+                                  cx: ["0%", "100%"],
+                                  opacity: [0, 1, 1, 0]
+                                }}
+                                transition={{ 
+                                  duration: 0.5, 
+                                  delay: 1.5,
+                                  ease: "easeInOut"
+                                }}
+                                style={{ filter: `drop-shadow(0 0 6px ${step.color})` }}
+                              />
+                            </>
+                          )}
+                        </svg>
+                      </div>
+                    )}
 
-                  {/* Content */}
-                  <div className="space-y-2">
-                    <div className="flex flex-col gap-1">
-                      <h3 className="text-lg md:text-xl font-bold text-foreground">
-                        {step.title}
-                      </h3>
-                      <span className="text-xs uppercase tracking-[0.15em] text-muted-foreground">
-                        {step.subtitle}
-                      </span>
+                    {/* Timeline dot */}
+                    <div className="relative mb-5 flex items-center justify-center w-12 h-12">
+                      {/* Outer Glowing Ring */}
+                      <motion.div
+                        className="absolute inset-x-0 inset-y-0 rounded-full border border-current opacity-0"
+                        animate={
+                          isActive 
+                            ? (index === methodologySteps.length - 1 
+                                ? { scale: [1, 1.4, 1.8, 1], opacity: [0, 0.3, 0.6, 0] } // Special glow up for last circle
+                                : { scale: [1, 1.4, 1], opacity: [0, 0.3, 0] }
+                              )
+                            : { scale: 1, opacity: 0 }
+                        }
+                        transition={{ 
+                          duration: index === methodologySteps.length - 1 && isActive ? 0.5 : 1.5, 
+                          repeat: index === methodologySteps.length - 1 ? 0 : Infinity,
+                          delay: index === methodologySteps.length - 1 && isActive ? 1.5 : 0
+                        }}
+                        style={{ color: step.color }}
+                      />
+
+                      {/* Regular Pulse for active state (except during last step's glow up) */}
+                      {isActive && index !== methodologySteps.length - 1 && (
+                        <motion.div
+                          className="absolute inset-x-0 inset-y-0 rounded-full border border-current opacity-0"
+                          animate={{ scale: [1, 1.4, 1], opacity: [0, 0.2, 0] }}
+                          transition={{ duration: 1.5, repeat: Infinity }}
+                          style={{ color: step.color }}
+                        />
+                      )}
+
+                      <motion.div
+                        className="w-12 h-12 rounded-full border-2 border-border bg-muted flex items-center justify-center relative z-10"
+                        animate={{
+                          borderColor: isActive ? step.color : "hsl(var(--border))",
+                          backgroundColor: isActive ? `${step.color}20` : "hsl(var(--muted))",
+                          scale: isActive ? 1.1 : 1,
+                          boxShadow: isActive ? (
+                            index === methodologySteps.length - 1 
+                              ? [`0 0 20px ${step.color}30`, `0 0 40px ${step.color}60`, `0 0 20px ${step.color}30`] // Glow up boxShadow
+                              : `0 0 20px ${step.color}30`
+                          ) : "none",
+                        }}
+                        transition={
+                          (index === methodologySteps.length - 1 && isActive) 
+                            ? { duration: 0.5, delay: 1.5 } 
+                            : { duration: 0.3 }
+                        }
+                      >
+                        <motion.span
+                          className="text-lg font-bold"
+                          animate={{
+                            color: isActive ? step.color : "hsl(var(--muted-foreground))",
+                          }}
+                          style={{
+                            background: isActive 
+                              ? "none" 
+                              : `linear-gradient(135deg, hsl(var(--primary)), hsl(var(--secondary)))`,
+                            WebkitBackgroundClip: isActive ? "none" : "text",
+                            WebkitTextFillColor: isActive ? "currentColor" : "transparent",
+                            backgroundClip: isActive ? "none" : "text",
+                          }}
+                        >
+                          {step.letter}
+                        </motion.span>
+                      </motion.div>
                     </div>
 
-                    <motion.p
-                      className="text-muted-foreground text-sm leading-relaxed"
-                      animate={{
-                        color: hoveredIndex === index ? "hsl(var(--foreground) / 0.8)" : undefined,
-                      }}
-                      transition={{ duration: 0.3 }}
-                    >
-                      {step.description}
-                    </motion.p>
-                  </div>
+                    {/* Content */}
+                    <div className="space-y-2">
+                      <div className="flex flex-col gap-1">
+                        <h3 
+                          className="text-lg md:text-xl font-bold transition-colors duration-300"
+                          style={{ color: isActive ? step.color : "hsl(var(--foreground))" }}
+                        >
+                          {step.title}
+                        </h3>
+                        <span className="text-xs uppercase tracking-[0.15em] text-muted-foreground">
+                          {step.subtitle}
+                        </span>
+                      </div>
 
-                  {/* Hover underline */}
-                  <motion.div
-                    className="absolute bottom-0 left-0 h-px bg-gradient-to-r from-primary/50 to-transparent"
-                    initial={{ width: 0 }}
-                    animate={{ width: hoveredIndex === index ? "80%" : 0 }}
-                    transition={{ duration: 0.4 }}
-                  />
-                </motion.div>
-              ))}
+                      <motion.p
+                        className="text-muted-foreground text-sm leading-relaxed"
+                        animate={{
+                          color: isActive ? "hsl(var(--foreground))" : "hsl(var(--muted-foreground))",
+                        }}
+                        transition={{ duration: 0.3 }}
+                      >
+                        {step.description}
+                      </motion.p>
+                    </div>
+
+                    {/* Hover/Active underline */}
+                    <motion.div
+                      className="absolute bottom-0 left-0 h-px"
+                      style={{ background: `linear-gradient(to right, ${step.color}80, transparent)` }}
+                      initial={{ width: 0 }}
+                      animate={{ width: isActive ? "80%" : 0 }}
+                      transition={{ duration: 0.4 }}
+                    />
+                  </motion.div>
+                );
+              })}
             </div>
           </div>
 

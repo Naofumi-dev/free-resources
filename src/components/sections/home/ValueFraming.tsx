@@ -97,6 +97,29 @@ const ValueFraming = () => {
               </div>
             </motion.div>
           </div>
+
+          {/* Jensen Huang Quote */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8, delay: 0.4 }}
+            className="mt-16 text-center"
+          >
+            <div className="inline-block relative">
+              <span className="absolute -top-4 -left-6 text-4xl text-primary/20 font-serif">"</span>
+              <p className="text-lg md:text-xl text-muted-foreground italic max-w-2xl font-light">
+                You're going to lose your job to someone who uses AI better than you
+              </p>
+              <span className="absolute -bottom-8 -right-6 text-4xl text-primary/20 font-serif">"</span>
+            </div>
+            <div className="mt-4 flex flex-col items-center">
+              <span className="h-px w-8 bg-primary/30 mb-2" />
+              <span className="text-sm font-medium tracking-widest uppercase text-foreground/60">
+                — Jensen Huang (Nvidia)
+              </span>
+            </div>
+          </motion.div>
         </div>
       </div>
     </section>

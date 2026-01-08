@@ -227,7 +227,7 @@ const FastMethodology = () => {
             initial={{ opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-primary font-mono text-xs font-semibold tracking-[0.4em] uppercase mb-6 block"
+            className="px-4 py-1.5 border border-primary/20 bg-primary/5 rounded-full text-primary font-mono text-[10px] font-semibold tracking-[0.4em] uppercase mb-8 inline-block"
           >
             The Framework
           </motion.span>
@@ -288,8 +288,16 @@ const FastMethodology = () => {
         </div>
 
         {/* Centered Subtext */}
-        <div className="text-center max-w-3xl mx-auto">
-          <div className="space-y-6 text-lg md:text-xl text-muted-foreground font-light leading-relaxed">
+        <motion.div 
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="text-center max-w-4xl mx-auto p-12 rounded-3xl border border-primary/10 bg-primary/[0.02] backdrop-blur-sm relative overflow-hidden group"
+        >
+          {/* Subtle Background Accent */}
+          <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-secondary/5 opacity-50 transition-opacity duration-1000" />
+          
+          <div className="space-y-6 text-lg md:text-xl text-muted-foreground font-light leading-relaxed relative z-10">
             <motion.p
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -309,7 +317,7 @@ const FastMethodology = () => {
               step is intentional, measurable, and built to scale with your business's unique trajectory.
             </motion.p>
           </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );
