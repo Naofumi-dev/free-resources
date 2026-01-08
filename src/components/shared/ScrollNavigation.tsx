@@ -69,9 +69,9 @@ const ScrollNavigation = ({ items, onScroll }: ScrollNavigationProps) => {
           isPastHero ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-4 pointer-events-none"
         }`}
       >
-        <button onClick={scrollToTop} className="hover:scale-110 transition-transform">
+        <a href="/" className="hover:scale-110 transition-transform">
           <img src={logoIcon} alt="Scalgent" className="h-10 w-auto" />
-        </button>
+        </a>
       </div>
 
       {/* Side Navigation - appears when past hero (lg screens only) */}

@@ -7,7 +7,7 @@ import {
   DifferentiatorsSection,
   TeamSection,
 } from "@/components/sections/about";
-import { Home, Sparkles, Target, Zap, Users } from "lucide-react";
+import { Home, Sparkles, Target, Zap, Users, Mail } from "lucide-react";
 
 const sideNavItems: NavItem[] = [
   { id: "hero", icon: Home, label: "About" },
@@ -15,6 +15,7 @@ const sideNavItems: NavItem[] = [
   { id: "mission", icon: Target, label: "Mission & Vision" },
   { id: "difference", icon: Zap, label: "Differentiators" },
   { id: "team", icon: Users, label: "Our Team" },
+  { id: "contact", icon: Mail, label: "Contact" },
 ];
 
 const About = () => {
@@ -54,7 +55,9 @@ const About = () => {
           <TeamSection />
         </section>
         
-        <Footer />
+        <section id="contact">
+          <Footer />
+        </section>
       </main>
     </div>
   );

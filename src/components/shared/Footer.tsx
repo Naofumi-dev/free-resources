@@ -30,7 +30,7 @@ const Footer = () => {
               className="mb-6 sm:mb-8 bg-white text-primary hover:bg-white/90 text-sm sm:text-lg px-6 sm:px-12 py-4 sm:py-6 h-auto animate-cta-pulse w-full sm:w-auto"
               onClick={() => setIsCalendlyOpen(true)}
             >
-              <span>Build Your AI Strategy</span>
+              <span>Build Your AI Strategy Now!</span>
             </Button>
 
             {/* Trust Indicators */}

@@ -11,7 +11,7 @@ import {
 } from "@/components/sections/services";
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
-import { Home, LayoutGrid, Rocket, Settings, BarChart3, ShieldCheck } from "lucide-react";
+import { Home, LayoutGrid, Rocket, Settings, BarChart3, ShieldCheck, Mail } from "lucide-react";
 import { useState } from "react";
 import GlobalOutcomesStats from "@/components/sections/services/GlobalOutcomesStats";
 
@@ -22,6 +22,7 @@ const sideNavItems: NavItem[] = [
   { id: "process", icon: Settings, label: "Process" },
   { id: "outcomes", icon: BarChart3, label: "Measured Outcomes" },
   { id: "trust", icon: ShieldCheck, label: "Trust & Reliability" },
+  { id: "contact", icon: Mail, label: "Contact" },
 ];
 
 const services: Service[] = [
@@ -98,24 +99,6 @@ const services: Service[] = [
     partnershipNote: "Integration ensures that your growth is supported by a stable and scalable technical backbone.",
   },
   {
-    title: "Custom Solutions",
-    description: "Bespoke automation systems and specialized software designed to solve unique operational challenges that off-the-shelf software can't address.",
-    features: ["Custom Development", "Bespoke Automations", "Specialized Integrations", "Unique Workflows"],
-    projects: [
-      {
-        title: "Industry-Specific Tool",
-        description: "Built custom software that became client's competitive edge.",
-        image: "/placeholder.svg",
-      },
-      {
-        title: "Proprietary System",
-        description: "Developed unique automation system saving $500K annually.",
-        image: "/placeholder.svg",
-      },
-    ],
-    partnershipNote: "We build the custom tools needed to maintain your competitive advantage as you scale.",
-  },
-  {
     title: "Strategic Operations",
     description: "Holistic operational consulting to identify bottlenecks and design long-term roadmaps for sustainable, automated business growth and maturity.",
     features: ["Operational Audits", "Growth Roadmapping", "Efficiency Consulting", "Technology Strategy"],
@@ -132,6 +115,24 @@ const services: Service[] = [
       },
     ],
     partnershipNote: "Strategic oversight ensures that every implementation serves your long-term business goals.",
+  },
+  {
+    title: "Custom Solutions",
+    description: "Bespoke automation systems and specialized software designed to solve unique operational challenges that off-the-shelf software can't address.",
+    features: ["Custom Development", "Bespoke Automations", "Specialized Integrations", "Unique Workflows"],
+    projects: [
+      {
+        title: "Industry-Specific Tool",
+        description: "Built custom software that became client's competitive edge.",
+        image: "/placeholder.svg",
+      },
+      {
+        title: "Proprietary System",
+        description: "Developed unique automation system saving $500K annually.",
+        image: "/placeholder.svg",
+      },
+    ],
+    partnershipNote: "We build the custom tools needed to maintain your competitive advantage as you scale.",
   },
 ];
 
@@ -216,7 +217,10 @@ const CoreServices = () => {
       </section>
 
 
-      <Footer />
+      <section id="contact">
+        <Footer />
+      </section>
+      
 
       <ServiceModal 
         isOpen={!!selectedService} 

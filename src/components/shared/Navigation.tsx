@@ -3,6 +3,7 @@ import { NavLink } from "@/components/shared/NavLink";
 import { Button } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
 import logo from "@/assets/logo-new.png";
+import CalendlyModal from "@/components/shared/CalendlyModal";
 
 interface NavigationProps {
   isPastHero?: boolean;
@@ -10,6 +11,7 @@ interface NavigationProps {
 
 const Navigation = ({ isPastHero = false }: NavigationProps) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isCalendlyOpen, setIsCalendlyOpen] = useState(false);
 
   const navLinks = [
     { to: "/", label: "Home" },
@@ -45,8 +47,12 @@ const Navigation = ({ isPastHero = false }: NavigationProps) => {
               ))}
             </div>
 
-            <Button variant="hero" size="lg" asChild>
-              <a href="#contact">Let's Talk</a>
+            <Button 
+              variant="hero" 
+              size="lg" 
+              onClick={() => setIsCalendlyOpen(true)}
+            >
+              Start Scaling
             </Button>
           </div>
         </div>
@@ -102,13 +108,17 @@ const Navigation = ({ isPastHero = false }: NavigationProps) => {
             variant="hero" 
             size="lg" 
             className="mt-8 text-lg px-8 py-6"
-            onClick={() => setIsMenuOpen(false)}
-            asChild
+            onClick={() => {
+              setIsMenuOpen(false);
+              setIsCalendlyOpen(true);
+            }}
           >
-            <a href="#contact">Let's Talk</a>
+            Start Scaling
           </Button>
         </div>
       </div>
+
+      <CalendlyModal isOpen={isCalendlyOpen} onClose={() => setIsCalendlyOpen(false)} />
     </>
   );
 };

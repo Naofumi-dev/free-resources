@@ -9,6 +9,7 @@ import CaseStudies from "./pages/CaseStudies";
 import ClientSuccessPage from "./pages/ClientSuccessPage";
 import CoreServices from "./pages/CoreServices";
 import NotFound from "./pages/NotFound";
+import ScrollToTop from "./components/shared/ScrollToTop";
 
 const queryClient = new QueryClient();
 
@@ -18,6 +19,7 @@ const App = () => (
       <Toaster />
       <Sonner />
       <BrowserRouter>
+        <ScrollToTop />
         <Routes>
           <Route path="/" element={<Index />} />
           <Route path="/about" element={<About />} />
