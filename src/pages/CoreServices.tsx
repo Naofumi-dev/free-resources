@@ -81,24 +81,6 @@ const services: Service[] = [
     partnershipNote: "We align your marketing with your operations to ensure lead quality and sales efficiency.",
   },
   {
-    title: "Integrated Solutions",
-    description: "Unifying your technical stack to ensure data flows seamlessly between your CRM, marketing platforms, and internal tools for a single source of truth.",
-    features: ["Multi-Channel Strategy", "Unified Analytics", "Cross-Platform Integration", "Holistic Optimization"],
-    projects: [
-      {
-        title: "CRM Integration",
-        description: "Connected 12 tools into unified system with real-time sync.",
-        image: "/placeholder.svg",
-      },
-      {
-        title: "Analytics Dashboard",
-        description: "Single dashboard showing all business metrics live.",
-        image: "/placeholder.svg",
-      },
-    ],
-    partnershipNote: "Integration ensures that your growth is supported by a stable and scalable technical backbone.",
-  },
-  {
     title: "Strategic Operations",
     description: "Holistic operational consulting to identify bottlenecks and design long-term roadmaps for sustainable, automated business growth and maturity.",
     features: ["Operational Audits", "Growth Roadmapping", "Efficiency Consulting", "Technology Strategy"],
