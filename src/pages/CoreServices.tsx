@@ -45,42 +45,6 @@ const services: Service[] = [
     partnershipNote: "Our automation-first approach serves as the foundation for all our operational improvements.",
   },
   {
-    title: "Web Development",
-    description: "High-performance, conversion-optimized websites built with React and Next.js that load in under 2 seconds and convert at least 35% better than industry averages.",
-    features: ["Custom Websites", "Landing Pages", "E-commerce", "Web Applications"],
-    projects: [
-      {
-        title: "SaaS Platform Rebuild",
-        description: "Redesigned platform that reduced bounce rate by 45%.",
-        image: "/placeholder.svg",
-      },
-      {
-        title: "Corporate Website",
-        description: "Modern website with CMS that increased inquiries by 80%.",
-        image: "/placeholder.svg",
-      },
-    ],
-    partnershipNote: "Your website is the digital hub where your automated systems and marketing efforts converge.",
-  },
-  {
-    title: "Digital Marketing",
-    description: "Data-driven multi-channel campaigns designed to generate qualified leads at 60% lower cost than traditional agencies, with full transparency and real-time tracking.",
-    features: ["Paid Advertising", "Social Media", "Email Marketing", "Analytics & Reporting"],
-    projects: [
-      {
-        title: "Lead Gen Campaign",
-        description: "Generated 500+ qualified leads per month at $12 CPL.",
-        image: "/placeholder.svg",
-      },
-      {
-        title: "Brand Awareness",
-        description: "Increased brand recognition by 200% in target market.",
-        image: "/placeholder.svg",
-      },
-    ],
-    partnershipNote: "We align your marketing with your operations to ensure lead quality and sales efficiency.",
-  },
-  {
     title: "Strategic Operations",
     description: "Holistic operational consulting to identify bottlenecks and design long-term roadmaps for sustainable, automated business growth and maturity.",
     features: ["Operational Audits", "Growth Roadmapping", "Efficiency Consulting", "Technology Strategy"],
