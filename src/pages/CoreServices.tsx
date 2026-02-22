@@ -27,7 +27,7 @@ const sideNavItems: NavItem[] = [
 
 const services: Service[] = [
   {
-    title: "AI Powered Automations",
+    title: "AI Powered Systems",
     description: "Custom AI workflows that handle repetitive tasks automatically—from lead qualification to customer onboarding. Save 15-20 hours per employee per week while eliminating human error.",
     features: ["Workflow Automation", "AI Chatbots", "Lead Scoring", "Process Optimization"],
     projects: [
