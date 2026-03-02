@@ -129,24 +129,11 @@ const GlobalOutcomes = () => {
             <div className="relative aspect-video rounded-3xl overflow-hidden shadow-2xl border border-border/50 bg-black group">
               <iframe
                 className="w-full h-full"
-                src="https://www.youtube.com/embed/xV-bOHvfbPQ"
-                title="What is Workflow Automation?"
+              src="https://www.youtube.com/embed/eDBAwYIpqkM"
+                title="Scalgent Video"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                 allowFullScreen
               ></iframe>
-            </div>
-            <div className="mt-6 flex flex-col md:flex-row justify-between items-center gap-4 text-muted-foreground">
-              <p className="text-sm font-light italic">
-                Visualization of modern workflow automation architectures.
-              </p>
-              <a 
-                href="https://www.youtube.com/@EyeonTech" 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="text-xs hover:text-primary transition-colors flex items-center gap-1.5 font-mono uppercase tracking-widest"
-              >
-                Credit: Eye on Tech <Globe className="w-3 h-3" />
-              </a>
             </div>
           </div>
         </div>
