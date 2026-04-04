@@ -653,7 +653,7 @@ const Process = () => {
   const [activeHighlight, setActiveHighlight] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
-  const pauseTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const pauseTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // Track scroll progress within the section
   useEffect(() => {
