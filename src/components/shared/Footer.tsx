@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import logo from "@/assets/logo-new-white.png";
 import CalendlyModal from "@/components/shared/CalendlyModal";
 import { Ripple } from "@/components/shared/Ripple";
-const trustIndicators = ["No obligation", "30-minute strategy session", "Custom roadmap included", "Same-day response"];
+const trustIndicators = ["No obligation", const trustIndicators = ["No obligation", "45-minute strategy session", "Custom roadmap included", "Same-day response"];, "Custom roadmap included", "Same-day response"];
 
 const Footer = () => {
   const [isCalendlyOpen, setIsCalendlyOpen] = useState(false);
