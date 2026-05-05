@@ -1,6 +1,5 @@
 import { motion } from "framer-motion";
-import { Check, ArrowRight } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Check } from "lucide-react";
 import { useState, useRef } from "react";
 
 export interface Service {
@@ -159,15 +158,6 @@ const ServicesGrid = ({ services, onSelectService }: ServicesGridProps) => {
                 </div>
 
                 <div className="mt-auto">
-                  <Button 
-                    variant={isAI ? "hero" : "outline"} 
-                    className="w-full h-10 rounded-2xl mb-10 text-base font-semibold group/btn"
-                    onClick={() => onSelectService(service)}
-                  >
-                    Read More
-                    <ArrowRight className="w-4 h-4 ml-2 group-hover/btn:translate-x-1 transition-transform" />
-                  </Button>
-
                   <div className="space-y-4">
                     <p className="text-xs font-mono font-bold uppercase tracking-wider text-muted-foreground/60">
                       Key Capabilities
