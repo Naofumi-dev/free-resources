@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 
 const heroChecklist = [
   "No obligation, no pressure",
-  "45-minute strategy session",,
+  "45-minute strategy session",
   "Custom roadmap included",
   "Same-day response",
 ];
@@ -52,7 +52,7 @@ const ServicesHero = ({ onOpenCalendly }: ServicesHeroProps) => {
             className="flex flex-col items-center"
           >
             <Button size="lg" className="mb-10 text-lg py-7 px-10 group" onClick={onOpenCalendly}>
-              Schedule 30-min consultation
+              Schedule 45-min consultation
               <motion.span 
                 className="inline-block ml-2"
                 animate={{ x: [0, 4, 0] }}
