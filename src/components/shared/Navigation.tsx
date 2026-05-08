@@ -17,6 +17,7 @@ const Navigation = ({ isPastHero = false }: NavigationProps) => {
     { to: "/", label: "Home" },
     { to: "/about", label: "About" },
     { to: "/core-services", label: "Services" },
+    { to: "/free-resources", label: "Free Resources" },
   ];
 
   return (

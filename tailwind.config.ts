@@ -52,9 +52,9 @@ export default {
         "soft-gray": "hsl(var(--soft-gray))",
       },
       fontFamily: {
-        sans: ['Neue Montreal', 'system-ui', 'sans-serif'],
-        heading: ['Visby CF', 'sans-serif'],
-        subheading: ['Neue Montreal', 'sans-serif'],
+        sans: ['Manrope', 'system-ui', 'sans-serif'],
+        heading: ['Outfit', 'sans-serif'],
+        subheading: ['Manrope', 'sans-serif'],
       },
       borderRadius: {
         lg: "var(--radius)",
